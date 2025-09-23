@@ -123,7 +123,7 @@ export default function ItemDetailPage() {
                     <Plus className="h-4 w-4" />
                 </Button>
             </div>
-            <Button onClick={handleAddToCart} className="flex-grow bg-accent text-accent-foreground hover:bg-accent/90">
+            <Button onClick={handleAddToCart} size="lg" className="flex-grow bg-accent text-accent-foreground hover:bg-accent/90">
                 Add to Cart - ${(item.price * quantity).toFixed(2)}
             </Button>
          </div>
