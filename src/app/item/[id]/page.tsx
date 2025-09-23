@@ -71,7 +71,7 @@ export default function ItemDetailPage() {
         </div>
       )}
 
-      <div className="p-6">
+      <div className="p-6 bg-card">
         <h1 className="font-headline text-3xl font-bold">{item.name}</h1>
         <div className="flex items-center gap-2 mt-2">
             <div className="flex items-center">
@@ -112,7 +112,7 @@ export default function ItemDetailPage() {
         </div>
       </div>
       
-      <div className="sticky bottom-0 bg-background p-4 border-t shadow-lg-top">
+      <div className="sticky bottom-0 bg-card p-4 border-t shadow-lg-top">
          <div className="flex items-center justify-between w-full gap-4">
             <div className="flex items-center gap-2">
                 <Button variant="outline" size="icon" onClick={() => setQuantity(q => Math.max(1, q-1))}>

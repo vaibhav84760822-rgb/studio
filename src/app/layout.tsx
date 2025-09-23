@@ -30,13 +30,13 @@ export default function RootLayout({
       </head>
       <body
         className={cn(
-          'font-body antialiased h-full bg-secondary'
+          'font-body antialiased h-full bg-background'
         )}
       >
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <FavoritesProvider>
             <CartProvider>
-              <main className="relative mx-auto flex h-full max-w-md flex-col border-x bg-background shadow-lg">
+              <main className="relative mx-auto flex h-full max-w-md flex-col border-x bg-card shadow-lg">
                 <div className="flex-1 overflow-y-auto pb-20">{children}</div>
                 <BottomNav />
                 <Toaster />
