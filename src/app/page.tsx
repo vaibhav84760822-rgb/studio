@@ -4,6 +4,7 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import {
@@ -24,68 +25,33 @@ import {
 } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import {
-  Sheet,
-  SheetContent,
-  SheetDescription,
-  SheetFooter,
-  SheetHeader,
-  SheetTitle,
-} from '@/components/ui/sheet';
-import { Textarea } from '@/components/ui/textarea';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { menuData } from '@/lib/menu-data';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { useCart } from '@/context/cart-context';
 import { useFavorites } from '@/context/favorites-context';
 import { BiteSizedLogo } from '@/components/icons';
-import { Plus, Minus, ShoppingCart, Search, Star, Heart, Flame } from 'lucide-react';
+import { ShoppingCart, Search, Heart } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import type { FoodItem as FoodItemType } from '@/lib/types';
 import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area';
-import { Separator } from '@/components/ui/separator';
 
 const categories = [
-  'All',
-  ...new Set(menuData.map(item => item.category)),
+  'Food',
   'Favorites'
 ];
 
 export default function MenuPage() {
-  const [selectedItem, setSelectedItem] = useState<FoodItemType | null>(null);
   const { addItem } = useCart();
   const { favoriteIds, toggleFavorite, isFavorite } = useFavorites();
-  const [quantity, setQuantity] = useState(1);
-  const [specialInstructions, setSpecialInstructions] = useState('');
   const [isLoginDialogOpen, setIsLoginDialogOpen] = useState(false);
   const [loginStep, setLoginStep] = useState<'phone' | 'otp'>('phone');
   const [phoneNumber, setPhoneNumber] = useState('');
   const [otp, setOtp] = useState('');
   const [searchTerm, setSearchTerm] = useState('');
   const { toast } = useToast();
-  const [activeTab, setActiveTab] = useState('All');
+  const [activeTab, setActiveTab] = useState('Food');
 
-  const handleOpenSheet = (item: FoodItemType) => {
-    setSelectedItem(item);
-    setQuantity(1);
-    setSpecialInstructions('');
-  };
-
-  const handleCloseSheet = () => {
-    setSelectedItem(null);
-  };
-
-  const handleAddToCartFromSheet = () => {
-    if (selectedItem) {
-      addItem({ ...selectedItem, quantity, specialInstructions });
-      toast({
-        title: 'Added to cart!',
-        description: `${quantity}x ${selectedItem.name}`,
-      });
-      handleCloseSheet();
-    }
-  };
-  
   const handleAddToCartFromCard = (item: FoodItemType) => {
     addItem({ ...item, quantity: 1 });
     toast({
@@ -127,16 +93,12 @@ export default function MenuPage() {
     if (!matchesSearchTerm) {
       return false;
     }
-
-    if (activeTab === 'All') {
-      return true;
-    }
     
     if (activeTab === 'Favorites') {
       return isFavorite(item.id);
     }
 
-    return item.category === activeTab;
+    return item.category === activeTab || activeTab === 'Food';
   });
 
   return (
@@ -187,9 +149,9 @@ export default function MenuPage() {
                 className="relative"
               >
                 <Card 
-                  className="overflow-hidden transition-all duration-300 ease-in-out hover:shadow-xl hover:scale-[1.02] cursor-pointer h-full flex flex-col"
+                  className="overflow-hidden transition-all duration-300 ease-in-out hover:shadow-xl hover:scale-[1.02] h-full flex flex-col"
                 >
-                  <div onClick={() => handleOpenSheet(item)} className="flex-grow flex flex-col">
+                  <Link href={`/item/${item.id}`} className="flex-grow flex flex-col cursor-pointer">
                     <CardHeader className="p-0">
                       {placeholder && (
                         <div className="aspect-[4/3] w-full overflow-hidden">
@@ -207,19 +169,11 @@ export default function MenuPage() {
                     </CardHeader>
                     <CardContent className="p-4 flex-grow">
                       <CardTitle className="font-headline text-lg">{item.name}</CardTitle>
-                      <div className="flex items-center gap-2 mt-1">
-                        <div className="flex items-center">
-                          {[...Array(5)].map((_, i) => (
-                            <Star key={i} className={`w-4 h-4 ${i < Math.round(item.rating) ? 'text-primary fill-primary' : 'text-muted-foreground/50'}`} />
-                          ))}
-                        </div>
-                         <span className="text-xs text-muted-foreground font-medium">({item.reviews} reviews)</span>
-                      </div>
                       <CardDescription className="mt-1 text-sm h-10 overflow-hidden">
                         {item.description}
                       </CardDescription>
                     </CardContent>
-                  </div>
+                  </Link>
                   <CardFooter className="flex items-center justify-between p-4 pt-0 mt-auto">
                     <p className="text-lg font-bold text-primary">${item.price.toFixed(2)}</p>
                     <Button 
@@ -260,89 +214,6 @@ export default function MenuPage() {
             {activeTab === 'Favorites' && <p className="text-sm text-muted-foreground mt-2">Click the heart icon on any item to save it here!</p>}
         </div>
       )}
-
-      <Sheet open={!!selectedItem} onOpenChange={handleCloseSheet}>
-        <SheetContent className="flex flex-col">
-          {selectedItem && (
-            <>
-              <SheetHeader>
-                {(() => {
-                  const placeholder = PlaceHolderImages.find(p => p.id === selectedItem.image);
-                  if (placeholder) {
-                    return (
-                      <div className="aspect-[4/3] w-full overflow-hidden rounded-lg">
-                        <Image
-                          src={placeholder.imageUrl}
-                          alt={selectedItem.name}
-                          width={400}
-                          height={300}
-                          data-ai-hint={placeholder.imageHint}
-                          className="object-cover w-full h-full"
-                        />
-                      </div>
-                    );
-                  }
-                  return null;
-                })()}
-                <SheetTitle className="font-headline text-2xl mt-4">{selectedItem.name}</SheetTitle>
-                <div className="flex items-center gap-2 mt-1">
-                    <div className="flex items-center">
-                    {[...Array(5)].map((_, i) => (
-                        <Star key={i} className={`w-5 h-5 ${i < Math.round(selectedItem.rating) ? 'text-primary fill-primary' : 'text-muted-foreground/50'}`} />
-                    ))}
-                    </div>
-                    <span className="text-sm text-muted-foreground font-medium">({selectedItem.reviews} reviews)</span>
-                </div>
-                <SheetDescription>{selectedItem.description}</SheetDescription>
-              </SheetHeader>
-              <div className="flex-grow py-4 space-y-6">
-                <div>
-                    <h3 className="mb-2 font-medium text-foreground">Special Instructions</h3>
-                    <Textarea
-                    placeholder="e.g. no onions, extra pickles"
-                    value={specialInstructions}
-                    onChange={(e) => setSpecialInstructions(e.target.value)}
-                    />
-                </div>
-                {selectedItem.nutrition && (
-                  <div>
-                    <h3 className="text-md font-semibold font-headline mb-3 flex items-center gap-2"><Flame className="w-5 h-5 text-primary"/>Nutritional Info</h3>
-                    <div className="grid grid-cols-2 gap-x-6 gap-y-2 text-sm bg-muted/50 p-4 rounded-lg">
-                      <div className="font-medium text-foreground">Calories</div>
-                      <div className="text-right text-muted-foreground">{selectedItem.nutrition.calories}kcal</div>
-                      
-                      <div className="font-medium text-foreground">Protein</div>
-                      <div className="text-right text-muted-foreground">{selectedItem.nutrition.protein}</div>
-
-                      <div className="font-medium text-foreground">Carbs</div>
-                      <div className="text-right text-muted-foreground">{selectedItem.nutrition.carbs}</div>
-                      
-                      <div className="font-medium text-foreground">Fat</div>
-                      <div className="text-right text-muted-foreground">{selectedItem.nutrition.fat}</div>
-                    </div>
-                  </div>
-                )}
-              </div>
-              <SheetFooter className="mt-auto">
-                 <div className="flex items-center justify-between w-full gap-4">
-                    <div className="flex items-center gap-2">
-                        <Button variant="outline" size="icon" onClick={() => setQuantity(q => Math.max(1, q-1))}>
-                            <Minus className="h-4 w-4" />
-                        </Button>
-                        <span className="text-lg font-bold w-10 text-center">{quantity}</span>
-                        <Button variant="outline" size="icon" onClick={() => setQuantity(q => q+1)}>
-                            <Plus className="h-4 w-4" />
-                        </Button>
-                    </div>
-                    <Button onClick={handleAddToCartFromSheet} className="flex-grow bg-accent text-accent-foreground hover:bg-accent/90">
-                        Add to Cart - ${(selectedItem.price * quantity).toFixed(2)}
-                    </Button>
-                 </div>
-              </SheetFooter>
-            </>
-          )}
-        </SheetContent>
-      </Sheet>
 
       <Dialog open={isLoginDialogOpen} onOpenChange={setIsLoginDialogOpen}>
         <DialogContent className="sm:max-w-[425px]">
