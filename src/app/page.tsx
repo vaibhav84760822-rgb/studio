@@ -39,10 +39,11 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { useCart } from '@/context/cart-context';
 import { useFavorites } from '@/context/favorites-context';
 import { BiteSizedLogo } from '@/components/icons';
-import { Plus, Minus, ShoppingCart, Search, Star, Heart } from 'lucide-react';
+import { Plus, Minus, ShoppingCart, Search, Star, Heart, Flame } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import type { FoodItem as FoodItemType } from '@/lib/types';
 import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area';
+import { Separator } from '@/components/ui/separator';
 
 const categories = [
   'All',
@@ -266,13 +267,33 @@ export default function MenuPage() {
                 </div>
                 <SheetDescription>{selectedItem.description}</SheetDescription>
               </SheetHeader>
-              <div className="flex-grow py-4">
-                <h3 className="mb-2 font-medium text-foreground">Special Instructions</h3>
-                <Textarea
-                  placeholder="e.g. no onions, extra pickles"
-                  value={specialInstructions}
-                  onChange={(e) => setSpecialInstructions(e.target.value)}
-                />
+              <div className="flex-grow py-4 space-y-6">
+                <div>
+                    <h3 className="mb-2 font-medium text-foreground">Special Instructions</h3>
+                    <Textarea
+                    placeholder="e.g. no onions, extra pickles"
+                    value={specialInstructions}
+                    onChange={(e) => setSpecialInstructions(e.target.value)}
+                    />
+                </div>
+                {selectedItem.nutrition && (
+                  <div>
+                    <h3 className="text-md font-semibold font-headline mb-3 flex items-center gap-2"><Flame className="w-5 h-5 text-primary"/>Nutritional Info</h3>
+                    <div className="grid grid-cols-2 gap-x-6 gap-y-2 text-sm bg-muted/50 p-4 rounded-lg">
+                      <div className="font-medium text-foreground">Calories</div>
+                      <div className="text-right text-muted-foreground">{selectedItem.nutrition.calories}kcal</div>
+                      
+                      <div className="font-medium text-foreground">Protein</div>
+                      <div className="text-right text-muted-foreground">{selectedItem.nutrition.protein}</div>
+
+                      <div className="font-medium text-foreground">Carbs</div>
+                      <div className="text-right text-muted-foreground">{selectedItem.nutrition.carbs}</div>
+                      
+                      <div className="font-medium text-foreground">Fat</div>
+                      <div className="text-right text-muted-foreground">{selectedItem.nutrition.fat}</div>
+                    </div>
+                  </div>
+                )}
               </div>
               <SheetFooter className="mt-auto">
                  <div className="flex items-center justify-between w-full gap-4">

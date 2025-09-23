@@ -8,6 +8,12 @@ export interface FoodItem {
   category: string;
   rating: number;
   reviews: number;
+  nutrition: {
+    calories: number;
+    protein: string;
+    carbs: string;
+    fat: string;
+  };
 }
 
 export interface CartItem extends FoodItem {

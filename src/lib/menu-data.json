@@ -9,7 +9,8 @@
       "image": "burger",
       "category": "Food",
       "rating": 4.5,
-      "reviews": 213
+      "reviews": 213,
+      "nutrition": { "calories": 550, "protein": "28g", "carbs": "45g", "fat": "29g" }
     },
     {
       "id": "2",
@@ -19,7 +20,8 @@
       "image": "pizza",
       "category": "Food",
       "rating": 4.8,
-      "reviews": 432
+      "reviews": 432,
+      "nutrition": { "calories": 1120, "protein": "45g", "carbs": "120g", "fat": "50g" }
     },
     {
       "id": "3",
@@ -29,7 +31,8 @@
       "image": "fries",
       "category": "Food",
       "rating": 4.2,
-      "reviews": 654
+      "reviews": 654,
+      "nutrition": { "calories": 400, "protein": "5g", "carbs": "50g", "fat": "20g" }
     },
     {
       "id": "4",
@@ -39,7 +42,8 @@
       "image": "salad",
       "category": "Food",
       "rating": 4.1,
-      "reviews": 123
+      "reviews": 123,
+      "nutrition": { "calories": 150, "protein": "3g", "carbs": "15g", "fat": "8g" }
     },
     {
       "id": "5",
@@ -47,9 +51,10 @@
       "description": "Choose from a selection of popular sodas to quench your thirst.",
       "price": 1.99,
       "image": "soda",
-      "category": "Drinks",
+      "category": "Food",
       "rating": 4.9,
-      "reviews": 890
+      "reviews": 890,
+      "nutrition": { "calories": 150, "protein": "0g", "carbs": "40g", "fat": "0g" }
     },
     {
       "id": "6",
@@ -57,9 +62,10 @@
       "description": "A thick and creamy milkshake made with real ice cream and rich chocolate syrup, topped with whipped cream.",
       "price": 5.49,
       "image": "milkshake",
-      "category": "Drinks",
+      "category": "Food",
       "rating": 4.7,
-      "reviews": 321
+      "reviews": 321,
+      "nutrition": { "calories": 600, "protein": "10g", "carbs": "80g", "fat": "25g" }
     },
     {
       "id": "7",
@@ -69,7 +75,8 @@
       "image": "tenders",
       "category": "Food",
       "rating": 4.6,
-      "reviews": 289
+      "reviews": 289,
+      "nutrition": { "calories": 450, "protein": "30g", "carbs": "25g", "fat": "25g" }
     },
     {
       "id": "8",
@@ -79,7 +86,8 @@
       "image": "momos",
       "category": "Food",
       "rating": 4.8,
-      "reviews": 189
+      "reviews": 189,
+      "nutrition": { "calories": 250, "protein": "10g", "carbs": "35g", "fat": "8g" }
     },
     {
       "id": "9",
@@ -89,7 +97,8 @@
       "image": "sushi-roll",
       "category": "Food",
       "rating": 4.7,
-      "reviews": 240
+      "reviews": 240,
+      "nutrition": { "calories": 350, "protein": "20g", "carbs": "40g", "fat": "12g" }
     },
     {
       "id": "10",
@@ -99,7 +108,8 @@
       "image": "flatbread",
       "category": "Food",
       "rating": 4.5,
-      "reviews": 198
+      "reviews": 198,
+      "nutrition": { "calories": 600, "protein": "25g", "carbs": "70g", "fat": "25g" }
     },
     {
       "id": "11",
@@ -109,7 +119,8 @@
       "image": "chicken-wrap",
       "category": "Food",
       "rating": 4.4,
-      "reviews": 178
+      "reviews": 178,
+      "nutrition": { "calories": 500, "protein": "35g", "carbs": "40g", "fat": "22g" }
     },
     {
       "id": "12",
@@ -119,7 +130,8 @@
       "image": "beef-tacos",
       "category": "Food",
       "rating": 4.6,
-      "reviews": 312
+      "reviews": 312,
+      "nutrition": { "calories": 600, "protein": "30g", "carbs": "35g", "fat": "38g" }
     },
     {
       "id": "13",
@@ -129,7 +141,8 @@
       "image": "veggie-stir-fry",
       "category": "Food",
       "rating": 4.3,
-      "reviews": 156
+      "reviews": 156,
+      "nutrition": { "calories": 400, "protein": "10g", "carbs": "70g", "fat": "10g" }
     },
     {
       "id": "14",
@@ -139,7 +152,8 @@
       "image": "mac-cheese-bites",
       "category": "Food",
       "rating": 4.5,
-      "reviews": 231
+      "reviews": 231,
+      "nutrition": { "calories": 450, "protein": "15g", "carbs": "40g", "fat": "25g" }
     },
     {
       "id": "15",
@@ -149,7 +163,8 @@
       "image": "onion-rings",
       "category": "Food",
       "rating": 4.2,
-      "reviews": 345
+      "reviews": 345,
+      "nutrition": { "calories": 480, "protein": "6g", "carbs": "55g", "fat": "28g" }
     },
     {
       "id": "16",
@@ -159,7 +174,8 @@
       "image": "tomato-soup",
       "category": "Food",
       "rating": 4.1,
-      "reviews": 188
+      "reviews": 188,
+      "nutrition": { "calories": 200, "protein": "4g", "carbs": "25g", "fat": "10g" }
     },
     {
       "id": "17",
@@ -169,7 +185,8 @@
       "image": "club-sandwich",
       "category": "Food",
       "rating": 4.6,
-      "reviews": 298
+      "reviews": 298,
+      "nutrition": { "calories": 700, "protein": "40g", "carbs": "50g", "fat": "38g" }
     },
     {
       "id": "18",
@@ -179,7 +196,8 @@
       "image": "cheesecake",
       "category": "Food",
       "rating": 4.9,
-      "reviews": 512
+      "reviews": 512,
+      "nutrition": { "calories": 450, "protein": "8g", "carbs": "40g", "fat": "30g" }
     },
     {
       "id": "19",
@@ -187,9 +205,10 @@
       "description": "Chilled coffee served over ice, with your choice of milk and sweetener.",
       "price": 3.5,
       "image": "iced-coffee",
-      "category": "Drinks",
+      "category": "Food",
       "rating": 4.4,
-      "reviews": 431
+      "reviews": 431,
+      "nutrition": { "calories": 120, "protein": "2g", "carbs": "25g", "fat": "2g" }
     },
     {
       "id": "20",
@@ -197,9 +216,10 @@
       "description": "A refreshing yogurt-based drink blended with sweet mangoes.",
       "price": 4.75,
       "image": "mango-lassi",
-      "category": "Drinks",
+      "category": "Food",
       "rating": 4.8,
-      "reviews": 288
+      "reviews": 288,
+      "nutrition": { "calories": 250, "protein": "8g", "carbs": "45g", "fat": "5g" }
     },
     {
       "id": "21",
@@ -209,7 +229,8 @@
       "image": "garlic-bread",
       "category": "Food",
       "rating": 4.3,
-      "reviews": 310
+      "reviews": 310,
+      "nutrition": { "calories": 350, "protein": "8g", "carbs": "45g", "fat": "15g" }
     },
     {
       "id": "22",
@@ -219,7 +240,8 @@
       "image": "spring-rolls",
       "category": "Food",
       "rating": 4.2,
-      "reviews": 215
+      "reviews": 215,
+      "nutrition": { "calories": 300, "protein": "5g", "carbs": "40g", "fat": "15g" }
     },
     {
       "id": "23",
@@ -229,7 +251,8 @@
       "image": "pad-thai",
       "category": "Food",
       "rating": 4.7,
-      "reviews": 388
+      "reviews": 388,
+      "nutrition": { "calories": 800, "protein": "30g", "carbs": "100g", "fat": "30g" }
     },
     {
       "id": "24",
@@ -239,7 +262,8 @@
       "image": "fish-chips",
       "category": "Food",
       "rating": 4.5,
-      "reviews": 321
+      "reviews": 321,
+      "nutrition": { "calories": 900, "protein": "40g", "carbs": "80g", "fat": "45g" }
     },
     {
       "id": "25",
@@ -249,7 +273,8 @@
       "image": "brownie-sundae",
       "category": "Food",
       "rating": 4.8,
-      "reviews": 412
+      "reviews": 412,
+      "nutrition": { "calories": 700, "protein": "10g", "carbs": "90g", "fat": "35g" }
     },
     {
       "id": "26",
@@ -259,7 +284,8 @@
       "image": "mushroom-risotto",
       "category": "Food",
       "rating": 4.6,
-      "reviews": 210
+      "reviews": 210,
+      "nutrition": { "calories": 600, "protein": "15g", "carbs": "80g", "fat": "25g" }
     },
     {
       "id": "27",
@@ -269,7 +295,8 @@
       "image": "bbq-ribs",
       "category": "Food",
       "rating": 4.7,
-      "reviews": 380
+      "reviews": 380,
+      "nutrition": { "calories": 800, "protein": "50g", "carbs": "40g", "fat": "50g" }
     },
     {
       "id": "28",
@@ -277,9 +304,10 @@
       "description": "House-made lemonade, perfectly sweet and tart.",
       "price": 2.99,
       "image": "lemonade",
-      "category": "Drinks",
+      "category": "Food",
       "rating": 4.5,
-      "reviews": 300
+      "reviews": 300,
+      "nutrition": { "calories": 120, "protein": "0g", "carbs": "30g", "fat": "0g" }
     },
     {
       "id": "29",
@@ -289,7 +317,8 @@
       "image": "spinach-dip",
       "category": "Food",
       "rating": 4.6,
-      "reviews": 255
+      "reviews": 255,
+      "nutrition": { "calories": 550, "protein": "20g", "carbs": "30g", "fat": "40g" }
     },
     {
       "id": "30",
@@ -299,7 +328,8 @@
       "image": "calamari",
       "category": "Food",
       "rating": 4.4,
-      "reviews": 190
+      "reviews": 190,
+      "nutrition": { "calories": 400, "protein": "20g", "carbs": "30g", "fat": "20g" }
     },
     {
       "id": "31",
@@ -309,7 +339,8 @@
       "image": "french-onion-soup",
       "category": "Food",
       "rating": 4.7,
-      "reviews": 220
+      "reviews": 220,
+      "nutrition": { "calories": 350, "protein": "15g", "carbs": "25g", "fat": "20g" }
     },
     {
       "id": "32",
@@ -319,7 +350,8 @@
       "image": "shrimp-scampi",
       "category": "Food",
       "rating": 4.8,
-      "reviews": 290
+      "reviews": 290,
+      "nutrition": { "calories": 700, "protein": "35g", "carbs": "70g", "fat": "30g" }
     },
     {
       "id": "33",
@@ -329,7 +361,8 @@
       "image": "chicken-alfredo",
       "category": "Food",
       "rating": 4.6,
-      "reviews": 350
+      "reviews": 350,
+      "nutrition": { "calories": 1100, "protein": "50g", "carbs": "80g", "fat": "60g" }
     },
     {
       "id": "34",
@@ -339,7 +372,8 @@
       "image": "ny-strip-steak",
       "category": "Food",
       "rating": 4.9,
-      "reviews": 420
+      "reviews": 420,
+      "nutrition": { "calories": 900, "protein": "80g", "carbs": "40g", "fat": "50g" }
     },
     {
       "id": "35",
@@ -349,7 +383,8 @@
       "image": "grilled-salmon",
       "category": "Food",
       "rating": 4.7,
-      "reviews": 310
+      "reviews": 310,
+      "nutrition": { "calories": 600, "protein": "50g", "carbs": "10g", "fat": "40g" }
     },
     {
       "id": "36",
@@ -359,7 +394,8 @@
       "image": "lobster-bisque",
       "category": "Food",
       "rating": 4.8,
-      "reviews": 180
+      "reviews": 180,
+      "nutrition": { "calories": 400, "protein": "15g", "carbs": "15g", "fat": "30g" }
     },
     {
       "id": "37",
@@ -369,7 +405,8 @@
       "image": "tiramisu",
       "category": "Food",
       "rating": 4.9,
-      "reviews": 350
+      "reviews": 350,
+      "nutrition": { "calories": 500, "protein": "8g", "carbs": "50g", "fat": "30g" }
     },
     {
       "id": "38",
@@ -379,7 +416,8 @@
       "image": "lava-cake",
       "category": "Food",
       "rating": 4.8,
-      "reviews": 390
+      "reviews": 390,
+      "nutrition": { "calories": 600, "protein": "8g", "carbs": "70g", "fat": "35g" }
     },
     {
       "id": "39",
@@ -387,9 +425,10 @@
       "description": "A refreshing cocktail made with white rum, fresh mint, lime juice, sugar, and soda water.",
       "price": 10.5,
       "image": "mojito",
-      "category": "Drinks",
+      "category": "Food",
       "rating": 4.7,
-      "reviews": 230
+      "reviews": 230,
+      "nutrition": { "calories": 180, "protein": "0g", "carbs": "25g", "fat": "0g" }
     },
     {
       "id": "40",
@@ -397,9 +436,10 @@
       "description": "A classic cocktail with tequila, lime juice, and triple sec, served in a salt-rimmed glass.",
       "price": 11,
       "image": "margarita",
-      "category": "Drinks",
+      "category": "Food",
       "rating": 4.6,
-      "reviews": 280
+      "reviews": 280,
+      "nutrition": { "calories": 250, "protein": "0g", "carbs": "30g", "fat": "0g" }
     },
     {
       "id": "41",
@@ -409,7 +449,8 @@
       "image": "chicken-wings",
       "category": "Food",
       "rating": 4.5,
-      "reviews": 450
+      "reviews": 450,
+      "nutrition": { "calories": 800, "protein": "60g", "carbs": "5g", "fat": "60g" }
     },
     {
       "id": "42",
@@ -419,7 +460,8 @@
       "image": "pulled-pork-sandwich",
       "category": "Food",
       "rating": 4.6,
-      "reviews": 290
+      "reviews": 290,
+      "nutrition": { "calories": 750, "protein": "40g", "carbs": "60g", "fat": "40g" }
     },
     {
       "id": "43",
@@ -429,7 +471,8 @@
       "image": "caprese-salad",
       "category": "Food",
       "rating": 4.7,
-      "reviews": 150
+      "reviews": 150,
+      "nutrition": { "calories": 300, "protein": "15g", "carbs": "10g", "fat": "25g" }
     },
     {
       "id": "44",
@@ -439,7 +482,8 @@
       "image": "ramen",
       "category": "Food",
       "rating": 4.8,
-      "reviews": 410
+      "reviews": 410,
+      "nutrition": { "calories": 800, "protein": "40g", "carbs": "90g", "fat": "30g" }
     },
     {
       "id": "45",
@@ -449,7 +493,8 @@
       "image": "pho",
       "category": "Food",
       "rating": 4.7,
-      "reviews": 320
+      "reviews": 320,
+      "nutrition": { "calories": 600, "protein": "35g", "carbs": "70g", "fat": "20g" }
     },
     {
       "id": "46",
@@ -459,7 +504,8 @@
       "image": "chicken-katsu",
       "category": "Food",
       "rating": 4.6,
-      "reviews": 280
+      "reviews": 280,
+      "nutrition": { "calories": 700, "protein": "40g", "carbs": "60g", "fat": "35g" }
     },
     {
       "id": "47",
@@ -469,7 +515,8 @@
       "image": "poutine",
       "category": "Food",
       "rating": 4.4,
-      "reviews": 210
+      "reviews": 210,
+      "nutrition": { "calories": 700, "protein": "25g", "carbs": "60g", "fat": "40g" }
     },
     {
       "id": "48",
@@ -479,7 +526,8 @@
       "image": "apple-pie",
       "category": "Food",
       "rating": 4.7,
-      "reviews": 330
+      "reviews": 330,
+      "nutrition": { "calories": 400, "protein": "4g", "carbs": "60g", "fat": "18g" }
     },
     {
       "id": "49",
@@ -489,7 +537,8 @@
       "image": "hot-dog",
       "category": "Food",
       "rating": 4.2,
-      "reviews": 180
+      "reviews": 180,
+      "nutrition": { "calories": 350, "protein": "15g", "carbs": "30g", "fat": "20g" }
     },
     {
       "id": "50",
@@ -499,7 +548,8 @@
       "image": "pretzel",
       "category": "Food",
       "rating": 4.3,
-      "reviews": 150
+      "reviews": 150,
+      "nutrition": { "calories": 300, "protein": "8g", "carbs": "60g", "fat": "4g" }
     },
     {
       "id": "51",
@@ -509,7 +559,8 @@
       "image": "ice-cream-sundae",
       "category": "Food",
       "rating": 4.6,
-      "reviews": 280
+      "reviews": 280,
+      "nutrition": { "calories": 500, "protein": "8g", "carbs": "60g", "fat": "25g" }
     },
     {
       "id": "52",
@@ -519,7 +570,8 @@
       "image": "pancakes",
       "category": "Food",
       "rating": 4.5,
-      "reviews": 320
+      "reviews": 320,
+      "nutrition": { "calories": 600, "protein": "15g", "carbs": "100g", "fat": "15g" }
     },
     {
       "id": "53",
@@ -529,7 +581,8 @@
       "image": "waffles",
       "category": "Food",
       "rating": 4.6,
-      "reviews": 290
+      "reviews": 290,
+      "nutrition": { "calories": 500, "protein": "10g", "carbs": "70g", "fat": "20g" }
     },
     {
       "id": "54",
@@ -539,7 +592,8 @@
       "image": "omelette",
       "category": "Food",
       "rating": 4.4,
-      "reviews": 250
+      "reviews": 250,
+      "nutrition": { "calories": 450, "protein": "30g", "carbs": "10g", "fat": "30g" }
     },
     {
       "id": "55",
@@ -547,9 +601,10 @@
       "description": "A single or double shot of rich, concentrated coffee.",
       "price": 3.25,
       "image": "espresso",
-      "category": "Drinks",
+      "category": "Food",
       "rating": 4.9,
-      "reviews": 500
+      "reviews": 500,
+      "nutrition": { "calories": 5, "protein": "0g", "carbs": "1g", "fat": "0g" }
     },
     {
       "id": "56",
@@ -557,9 +612,10 @@
       "description": "A coffee drink made with espresso and steamed milk.",
       "price": 4.5,
       "image": "latte",
-      "category": "Drinks",
+      "category": "Food",
       "rating": 4.7,
-      "reviews": 450
+      "reviews": 450,
+      "nutrition": { "calories": 150, "protein": "8g", "carbs": "15g", "fat": "7g" }
     },
     {
       "id": "57",
@@ -567,9 +623,10 @@
       "description": "A soothing cup of Japanese green tea.",
       "price": 2.75,
       "image": "green-tea",
-      "category": "Drinks",
+      "category": "Food",
       "rating": 4.6,
-      "reviews": 200
+      "reviews": 200,
+      "nutrition": { "calories": 0, "protein": "0g", "carbs": "0g", "fat": "0g" }
     },
     {
       "id": "58",
@@ -577,9 +634,10 @@
       "description": "Freshly squeezed orange juice.",
       "price": 4.25,
       "image": "orange-juice",
-      "category": "Drinks",
+      "category": "Food",
       "rating": 4.8,
-      "reviews": 300
+      "reviews": 300,
+      "nutrition": { "calories": 120, "protein": "2g", "carbs": "28g", "fat": "0g" }
     },
     {
       "id": "59",
@@ -589,7 +647,8 @@
       "image": "croissant",
       "category": "Food",
       "rating": 4.7,
-      "reviews": 380
+      "reviews": 380,
+      "nutrition": { "calories": 250, "protein": "5g", "carbs": "30g", "fat": "12g" }
     },
     {
       "id": "60",
@@ -599,7 +658,8 @@
       "image": "bagel-cream-cheese",
       "category": "Food",
       "rating": 4.5,
-      "reviews": 280
+      "reviews": 280,
+      "nutrition": { "calories": 400, "protein": "12g", "carbs": "60g", "fat": "12g" }
     },
     {
       "id": "61",
@@ -609,7 +669,8 @@
       "image": "avocado-toast",
       "category": "Food",
       "rating": 4.6,
-      "reviews": 310
+      "reviews": 310,
+      "nutrition": { "calories": 350, "protein": "8g", "carbs": "35g", "fat": "20g" }
     },
     {
       "id": "62",
@@ -619,7 +680,8 @@
       "image": "muffin",
       "category": "Food",
       "rating": 4.3,
-      "reviews": 180
+      "reviews": 180,
+      "nutrition": { "calories": 380, "protein": "5g", "carbs": "50g", "fat": "18g" }
     },
     {
       "id": "63",
@@ -629,7 +691,8 @@
       "image": "cinnamon-roll",
       "category": "Food",
       "rating": 4.8,
-      "reviews": 350
+      "reviews": 350,
+      "nutrition": { "calories": 450, "protein": "6g", "carbs": "60g", "fat": "20g" }
     },
     {
       "id": "64",
@@ -639,7 +702,8 @@
       "image": "donut",
       "category": "Food",
       "rating": 4.4,
-      "reviews": 250
+      "reviews": 250,
+      "nutrition": { "calories": 250, "protein": "3g", "carbs": "30g", "fat": "14g" }
     },
     {
       "id": "65",
@@ -647,9 +711,10 @@
       "description": "A refreshing smoothie made with your choice of fruits and yogurt.",
       "price": 6.75,
       "image": "smoothie",
-      "category": "Drinks",
+      "category": "Food",
       "rating": 4.7,
-      "reviews": 290
+      "reviews": 290,
+      "nutrition": { "calories": 300, "protein": "5g", "carbs": "60g", "fat": "5g" }
     },
     {
       "id": "66",
@@ -659,7 +724,8 @@
       "image": "gyoza",
       "category": "Food",
       "rating": 4.6,
-      "reviews": 220
+      "reviews": 220,
+      "nutrition": { "calories": 350, "protein": "15g", "carbs": "40g", "fat": "15g" }
     },
     {
       "id": "67",
@@ -669,7 +735,8 @@
       "image": "edamame",
       "category": "Food",
       "rating": 4.3,
-      "reviews": 180
+      "reviews": 180,
+      "nutrition": { "calories": 120, "protein": "11g", "carbs": "10g", "fat": "5g" }
     },
     {
       "id": "68",
@@ -679,7 +746,8 @@
       "image": "biryani",
       "category": "Food",
       "rating": 4.8,
-      "reviews": 420
+      "reviews": 420,
+      "nutrition": { "calories": 700, "protein": "35g", "carbs": "80g", "fat": "25g" }
     },
     {
       "id": "69",
@@ -689,7 +757,8 @@
       "image": "samosa",
       "category": "Food",
       "rating": 4.5,
-      "reviews": 280
+      "reviews": 280,
+      "nutrition": { "calories": 300, "protein": "5g", "carbs": "40g", "fat": "15g" }
     },
     {
       "id": "70",
@@ -699,7 +768,8 @@
       "image": "butter-chicken",
       "category": "Food",
       "rating": 4.9,
-      "reviews": 510
+      "reviews": 510,
+      "nutrition": { "calories": 800, "protein": "45g", "carbs": "30g", "fat": "55g" }
     },
     {
       "id": "71",
@@ -709,7 +779,8 @@
       "image": "naan-bread",
       "category": "Food",
       "rating": 4.6,
-      "reviews": 320
+      "reviews": 320,
+      "nutrition": { "calories": 300, "protein": "8g", "carbs": "50g", "fat": "8g" }
     },
     {
       "id": "72",
@@ -719,7 +790,8 @@
       "image": "falafel-wrap",
       "category": "Food",
       "rating": 4.5,
-      "reviews": 250
+      "reviews": 250,
+      "nutrition": { "calories": 500, "protein": "15g", "carbs": "70g", "fat": "20g" }
     },
     {
       "id": "73",
@@ -729,7 +801,8 @@
       "image": "hummus-pita",
       "category": "Food",
       "rating": 4.4,
-      "reviews": 210
+      "reviews": 210,
+      "nutrition": { "calories": 350, "protein": "12g", "carbs": "45g", "fat": "15g" }
     },
     {
       "id": "74",
@@ -739,7 +812,8 @@
       "image": "gyro",
       "category": "Food",
       "rating": 4.6,
-      "reviews": 290
+      "reviews": 290,
+      "nutrition": { "calories": 600, "protein": "30g", "carbs": "50g", "fat": "30g" }
     },
     {
       "id": "75",
@@ -749,7 +823,8 @@
       "image": "kebab",
       "category": "Food",
       "rating": 4.7,
-      "reviews": 310
+      "reviews": 310,
+      "nutrition": { "calories": 650, "protein": "50g", "carbs": "40g", "fat": "30g" }
     },
     {
       "id": "76",
@@ -759,7 +834,8 @@
       "image": "lasagna",
       "category": "Food",
       "rating": 4.8,
-      "reviews": 380
+      "reviews": 380,
+      "nutrition": { "calories": 800, "protein": "45g", "carbs": "70g", "fat": "40g" }
     },
     {
       "id": "77",
@@ -769,7 +845,8 @@
       "image": "spaghetti-meatballs",
       "category": "Food",
       "rating": 4.5,
-      "reviews": 320
+      "reviews": 320,
+      "nutrition": { "calories": 750, "protein": "35g", "carbs": "90g", "fat": "30g" }
     },
     {
       "id": "78",
@@ -779,7 +856,8 @@
       "image": "clam-chowder",
       "category": "Food",
       "rating": 4.6,
-      "reviews": 210
+      "reviews": 210,
+      "nutrition": { "calories": 400, "protein": "15g", "carbs": "30g", "fat": "25g" }
     },
     {
       "id": "79",
@@ -789,7 +867,8 @@
       "image": "nachos",
       "category": "Food",
       "rating": 4.4,
-      "reviews": 290
+      "reviews": 290,
+      "nutrition": { "calories": 1000, "protein": "30g", "carbs": "100g", "fat": "55g" }
     },
     {
       "id": "80",
@@ -799,7 +878,8 @@
       "image": "quesadilla",
       "category": "Food",
       "rating": 4.5,
-      "reviews": 260
+      "reviews": 260,
+      "nutrition": { "calories": 600, "protein": "35g", "carbs": "40g", "fat": "35g" }
     },
     {
       "id": "81",
@@ -809,7 +889,8 @@
       "image": "burrito",
       "category": "Food",
       "rating": 4.6,
-      "reviews": 340
+      "reviews": 340,
+      "nutrition": { "calories": 900, "protein": "45g", "carbs": "100g", "fat": "35g" }
     },
     {
       "id": "82",
@@ -819,7 +900,8 @@
       "image": "churros",
       "category": "Food",
       "rating": 4.7,
-      "reviews": 310
+      "reviews": 310,
+      "nutrition": { "calories": 400, "protein": "5g", "carbs": "50g", "fat": "20g" }
     },
     {
       "id": "83",
@@ -829,7 +911,8 @@
       "image": "gelato",
       "category": "Food",
       "rating": 4.8,
-      "reviews": 280
+      "reviews": 280,
+      "nutrition": { "calories": 250, "protein": "5g", "carbs": "30g", "fat": "12g" }
     },
     {
       "id": "84",
@@ -839,7 +922,8 @@
       "image": "macarons",
       "category": "Food",
       "rating": 4.9,
-      "reviews": 350
+      "reviews": 350,
+      "nutrition": { "calories": 300, "protein": "5g", "carbs": "40g", "fat": "15g" }
     },
     {
       "id": "85",
@@ -849,7 +933,8 @@
       "image": "cannoli",
       "category": "Food",
       "rating": 4.7,
-      "reviews": 260
+      "reviews": 260,
+      "nutrition": { "calories": 350, "protein": "8g", "carbs": "30g", "fat": "20g" }
     },
     {
       "id": "86",
@@ -859,7 +944,8 @@
       "image": "crab-cakes",
       "category": "Food",
       "rating": 4.6,
-      "reviews": 230
+      "reviews": 230,
+      "nutrition": { "calories": 400, "protein": "25g", "carbs": "20g", "fat": "25g" }
     },
     {
       "id": "87",
@@ -869,7 +955,8 @@
       "image": "fish-tacos",
       "category": "Food",
       "rating": 4.7,
-      "reviews": 290
+      "reviews": 290,
+      "nutrition": { "calories": 600, "protein": "30g", "carbs": "40g", "fat": "30g" }
     },
     {
       "id": "88",
@@ -879,7 +966,8 @@
       "image": "lobster-roll",
       "category": "Food",
       "rating": 4.8,
-      "reviews": 320
+      "reviews": 320,
+      "nutrition": { "calories": 500, "protein": "25g", "carbs": "30g", "fat": "30g" }
     },
     {
       "id": "89",
@@ -889,7 +977,8 @@
       "image": "oysters",
       "category": "Food",
       "rating": 4.5,
-      "reviews": 180
+      "reviews": 180,
+      "nutrition": { "calories": 100, "protein": "10g", "carbs": "5g", "fat": "4g" }
     },
     {
       "id": "90",
@@ -899,7 +988,8 @@
       "image": "ceviche",
       "category": "Food",
       "rating": 4.6,
-      "reviews": 160
+      "reviews": 160,
+      "nutrition": { "calories": 250, "protein": "20g", "carbs": "20g", "fat": "10g" }
     },
     {
       "id": "91",
@@ -909,7 +999,8 @@
       "image": "paella",
       "category": "Food",
       "rating": 4.8,
-      "reviews": 310
+      "reviews": 310,
+      "nutrition": { "calories": 900, "protein": "50g", "carbs": "100g", "fat": "35g" }
     },
     {
       "id": "92",
@@ -919,7 +1010,8 @@
       "image": "dim-sum",
       "category": "Food",
       "rating": 4.7,
-      "reviews": 280
+      "reviews": 280,
+      "nutrition": { "calories": 500, "protein": "20g", "carbs": "60g", "fat": "20g" }
     },
     {
       "id": "93",
@@ -929,7 +1021,8 @@
       "image": "korean-bbq",
       "category": "Food",
       "rating": 4.9,
-      "reviews": 450
+      "reviews": 450,
+      "nutrition": { "calories": 1200, "protein": "80g", "carbs": "50g", "fat": "70g" }
     },
     {
       "id": "94",
@@ -939,7 +1032,8 @@
       "image": "bibimbap",
       "category": "Food",
       "rating": 4.7,
-      "reviews": 320
+      "reviews": 320,
+      "nutrition": { "calories": 700, "protein": "30g", "carbs": "90g", "fat": "25g" }
     },
     {
       "id": "95",
@@ -949,7 +1043,8 @@
       "image": "kimchi-fried-rice",
       "category": "Food",
       "rating": 4.6,
-      "reviews": 290
+      "reviews": 290,
+      "nutrition": { "calories": 600, "protein": "25g", "carbs": "80g", "fat": "20g" }
     },
     {
       "id": "96",
@@ -959,7 +1054,8 @@
       "image": "banh-mi",
       "category": "Food",
       "rating": 4.7,
-      "reviews": 260
+      "reviews": 260,
+      "nutrition": { "calories": 550, "protein": "25g", "carbs": "60g", "fat": "20g" }
     },
     {
       "id": "97",
@@ -969,7 +1065,8 @@
       "image": "curry",
       "category": "Food",
       "rating": 4.8,
-      "reviews": 380
+      "reviews": 380,
+      "nutrition": { "calories": 800, "protein": "40g", "carbs": "60g", "fat": "45g" }
     },
     {
       "id": "98",
@@ -979,7 +1076,8 @@
       "image": "tom-yum-soup",
       "category": "Food",
       "rating": 4.6,
-      "reviews": 210
+      "reviews": 210,
+      "nutrition": { "calories": 300, "protein": "20g", "carbs": "25g", "fat": "15g" }
     },
     {
       "id": "99",
@@ -989,7 +1087,8 @@
       "image": "satay",
       "category": "Food",
       "rating": 4.7,
-      "reviews": 240
+      "reviews": 240,
+      "nutrition": { "calories": 400, "protein": "30g", "carbs": "10g", "fat": "25g" }
     },
     {
       "id": "100",
@@ -999,7 +1098,8 @@
       "image": "empanadas",
       "category": "Food",
       "rating": 4.5,
-      "reviews": 220
+      "reviews": 220,
+      "nutrition": { "calories": 500, "protein": "20g", "carbs": "40g", "fat": "30g" }
     },
     {
       "id": "101",
@@ -1009,7 +1109,8 @@
       "image": "arepas",
       "category": "Food",
       "rating": 4.6,
-      "reviews": 200
+      "reviews": 200,
+      "nutrition": { "calories": 450, "protein": "15g", "carbs": "50g", "fat": "20g" }
     },
     {
       "id": "102",
@@ -1019,7 +1120,8 @@
       "image": "tamales",
       "category": "Food",
       "rating": 4.4,
-      "reviews": 180
+      "reviews": 180,
+      "nutrition": { "calories": 350, "protein": "12g", "carbs": "40g", "fat": "18g" }
     },
     {
       "id": "103",
@@ -1029,7 +1131,8 @@
       "image": "gumbo",
       "category": "Food",
       "rating": 4.8,
-      "reviews": 350
+      "reviews": 350,
+      "nutrition": { "calories": 700, "protein": "40g", "carbs": "60g", "fat": "35g" }
     },
     {
       "id": "104",
@@ -1039,7 +1142,8 @@
       "image": "jambalaya",
       "category": "Food",
       "rating": 4.7,
-      "reviews": 310
+      "reviews": 310,
+      "nutrition": { "calories": 750, "protein": "45g", "carbs": "80g", "fat": "30g" }
     },
     {
       "id": "105",
@@ -1049,7 +1153,8 @@
       "image": "cornbread",
       "category": "Food",
       "rating": 4.5,
-      "reviews": 250
+      "reviews": 250,
+      "nutrition": { "calories": 250, "protein": "4g", "carbs": "40g", "fat": "8g" }
     },
     {
       "id": "106",
@@ -1059,7 +1164,8 @@
       "image": "fried-chicken",
       "category": "Food",
       "rating": 4.6,
-      "reviews": 420
+      "reviews": 420,
+      "nutrition": { "calories": 400, "protein": "30g", "carbs": "15g", "fat": "25g" }
     },
     {
       "id": "107",
@@ -1069,7 +1175,8 @@
       "image": "mashed-potatoes",
       "category": "Food",
       "rating": 4.3,
-      "reviews": 310
+      "reviews": 310,
+      "nutrition": { "calories": 250, "protein": "4g", "carbs": "35g", "fat": "10g" }
     },
     {
       "id": "108",
@@ -1079,7 +1186,8 @@
       "image": "coleslaw",
       "category": "Food",
       "rating": 4.1,
-      "reviews": 190
+      "reviews": 190,
+      "nutrition": { "calories": 150, "protein": "1g", "carbs": "15g", "fat": "10g" }
     },
     {
       "id": "109",
@@ -1089,7 +1197,8 @@
       "image": "macaroni-salad",
       "category": "Food",
       "rating": 4.2,
-      "reviews": 160
+      "reviews": 160,
+      "nutrition": { "calories": 300, "protein": "6g", "carbs": "35g", "fat": "15g" }
     },
     {
       "id": "110",
@@ -1099,7 +1208,8 @@
       "image": "potato-salad",
       "category": "Food",
       "rating": 4.3,
-      "reviews": 180
+      "reviews": 180,
+      "nutrition": { "calories": 350, "protein": "5g", "carbs": "25g", "fat": "25g" }
     },
     {
       "id": "111",
@@ -1109,7 +1219,8 @@
       "image": "grilled-cheese-sandwich",
       "category": "Food",
       "rating": 4.5,
-      "reviews": 280
+      "reviews": 280,
+      "nutrition": { "calories": 400, "protein": "18g", "carbs": "35g", "fat": "20g" }
     },
     {
       "id": "112",
@@ -1119,7 +1230,8 @@
       "image": "blt-sandwich",
       "category": "Food",
       "rating": 4.6,
-      "reviews": 250
+      "reviews": 250,
+      "nutrition": { "calories": 500, "protein": "20g", "carbs": "40g", "fat": "30g" }
     },
     {
       "id": "113",
@@ -1129,7 +1241,8 @@
       "image": "tuna-melt",
       "category": "Food",
       "rating": 4.4,
-      "reviews": 210
+      "reviews": 210,
+      "nutrition": { "calories": 550, "protein": "30g", "carbs": "35g", "fat": "30g" }
     },
     {
       "id": "114",
@@ -1139,7 +1252,8 @@
       "image": "reuben-sandwich",
       "category": "Food",
       "rating": 4.7,
-      "reviews": 290
+      "reviews": 290,
+      "nutrition": { "calories": 700, "protein": "35g", "carbs": "40g", "fat": "45g" }
     },
     {
       "id": "115",
@@ -1149,7 +1263,8 @@
       "image": "philly-cheesesteak",
       "category": "Food",
       "rating": 4.8,
-      "reviews": 350
+      "reviews": 350,
+      "nutrition": { "calories": 800, "protein": "45g", "carbs": "50g", "fat": "45g" }
     },
     {
       "id": "116",
@@ -1159,7 +1274,8 @@
       "image": "meatball-sub",
       "category": "Food",
       "rating": 4.6,
-      "reviews": 280
+      "reviews": 280,
+      "nutrition": { "calories": 750, "protein": "40g", "carbs": "70g", "fat": "35g" }
     },
     {
       "id": "117",
@@ -1169,7 +1285,8 @@
       "image": "chicken-parmesan",
       "category": "Food",
       "rating": 4.7,
-      "reviews": 390
+      "reviews": 390,
+      "nutrition": { "calories": 900, "protein": "50g", "carbs": "80g", "fat": "45g" }
     },
     {
       "id": "118",
@@ -1179,7 +1296,8 @@
       "image": "eggplant-parmesan",
       "category": "Food",
       "rating": 4.5,
-      "reviews": 260
+      "reviews": 260,
+      "nutrition": { "calories": 700, "protein": "20g", "carbs": "70g", "fat": "40g" }
     },
     {
       "id": "119",
@@ -1189,7 +1307,8 @@
       "image": "stuffed-bell-peppers",
       "category": "Food",
       "rating": 4.4,
-      "reviews": 220
+      "reviews": 220,
+      "nutrition": { "calories": 500, "protein": "30g", "carbs": "40g", "fat": "25g" }
     },
     {
       "id": "120",
@@ -1199,7 +1318,8 @@
       "image": "shepherds-pie",
       "category": "Food",
       "rating": 4.6,
-      "reviews": 290
+      "reviews": 290,
+      "nutrition": { "calories": 700, "protein": "35g", "carbs": "50g", "fat": "40g" }
     },
     {
       "id": "121",
@@ -1209,7 +1329,8 @@
       "image": "chicken-pot-pie",
       "category": "Food",
       "rating": 4.7,
-      "reviews": 310
+      "reviews": 310,
+      "nutrition": { "calories": 800, "protein": "30g", "carbs": "70g", "fat": "45g" }
     },
     {
       "id": "122",
@@ -1219,7 +1340,8 @@
       "image": "beef-stew",
       "category": "Food",
       "rating": 4.8,
-      "reviews": 340
+      "reviews": 340,
+      "nutrition": { "calories": 600, "protein": "45g", "carbs": "40g", "fat": "30g" }
     },
     {
       "id": "123",
@@ -1229,7 +1351,8 @@
       "image": "chili",
       "category": "Food",
       "rating": 4.5,
-      "reviews": 280
+      "reviews": 280,
+      "nutrition": { "calories": 600, "protein": "40g", "carbs": "50g", "fat": "30g" }
     },
     {
       "id": "124",
@@ -1239,7 +1362,8 @@
       "image": "split-pea-soup",
       "category": "Food",
       "rating": 4.3,
-      "reviews": 150
+      "reviews": 150,
+      "nutrition": { "calories": 300, "protein": "20g", "carbs": "40g", "fat": "8g" }
     },
     {
       "id": "125",
@@ -1249,7 +1373,8 @@
       "image": "minestrone-soup",
       "category": "Food",
       "rating": 4.4,
-      "reviews": 170
+      "reviews": 170,
+      "nutrition": { "calories": 250, "protein": "10g", "carbs": "40g", "fat": "5g" }
     },
     {
       "id": "126",
@@ -1259,7 +1384,8 @@
       "image": "gazpacho",
       "category": "Food",
       "rating": 4.2,
-      "reviews": 120
+      "reviews": 120,
+      "nutrition": { "calories": 100, "protein": "2g", "carbs": "20g", "fat": "2g" }
     },
     {
       "id": "127",
@@ -1269,7 +1395,8 @@
       "image": "bruschetta",
       "category": "Food",
       "rating": 4.6,
-      "reviews": 230
+      "reviews": 230,
+      "nutrition": { "calories": 250, "protein": "6g", "carbs": "30g", "fat": "12g" }
     },
     {
       "id": "128",
@@ -1279,7 +1406,8 @@
       "image": "fruit-tart",
       "category": "Food",
       "rating": 4.8,
-      "reviews": 310
+      "reviews": 310,
+      "nutrition": { "calories": 350, "protein": "4g", "carbs": "45g", "fat": "18g" }
     }
   ]
 }
