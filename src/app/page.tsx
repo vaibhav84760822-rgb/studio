@@ -75,7 +75,7 @@ export default function MenuPage() {
     setSelectedItem(null);
   };
 
-  const handleAddToCart = () => {
+  const handleAddToCartFromSheet = () => {
     if (selectedItem) {
       addItem({ ...selectedItem, quantity, specialInstructions });
       toast({
@@ -86,6 +86,14 @@ export default function MenuPage() {
     }
   };
   
+  const handleAddToCartFromCard = (item: FoodItemType) => {
+    addItem({ ...item, quantity: 1 });
+    toast({
+      title: 'Added to cart!',
+      description: `1x ${item.name}`,
+    });
+  }
+
   const handleOpenLoginDialog = () => {
     setLoginStep('phone');
     setPhoneNumber('');
@@ -168,41 +176,50 @@ export default function MenuPage() {
                 className="relative"
               >
                 <Card 
-                  onClick={() => handleOpenSheet(item)}
                   className="overflow-hidden transition-all duration-300 ease-in-out hover:shadow-xl hover:scale-[1.02] cursor-pointer h-full flex flex-col"
                 >
-                  <CardHeader className="p-0">
-                    {placeholder && (
-                      <div className="aspect-[4/3] w-full overflow-hidden">
-                        <Image
-                          src={placeholder.imageUrl}
-                          alt={item.name}
-                          width={400}
-                          height={300}
-                          data-ai-hint={placeholder.imageHint}
-                          className="object-cover w-full h-full transition-transform duration-300 group-hover:scale-105"
-                          priority={index < 4}
-                        />
+                  <div onClick={() => handleOpenSheet(item)} className="flex-grow flex flex-col">
+                    <CardHeader className="p-0">
+                      {placeholder && (
+                        <div className="aspect-[4/3] w-full overflow-hidden">
+                          <Image
+                            src={placeholder.imageUrl}
+                            alt={item.name}
+                            width={400}
+                            height={300}
+                            data-ai-hint={placeholder.imageHint}
+                            className="object-cover w-full h-full transition-transform duration-300 group-hover:scale-105"
+                            priority={index < 4}
+                          />
+                        </div>
+                      )}
+                    </CardHeader>
+                    <CardContent className="p-4 flex-grow">
+                      <CardTitle className="font-headline text-lg">{item.name}</CardTitle>
+                      <div className="flex items-center gap-2 mt-1">
+                        <div className="flex items-center">
+                          {[...Array(5)].map((_, i) => (
+                            <Star key={i} className={`w-4 h-4 ${i < Math.round(item.rating) ? 'text-primary fill-primary' : 'text-muted-foreground/50'}`} />
+                          ))}
+                        </div>
+                         <span className="text-xs text-muted-foreground font-medium">({item.reviews} reviews)</span>
                       </div>
-                    )}
-                  </CardHeader>
-                  <CardContent className="p-4 flex-grow">
-                    <CardTitle className="font-headline text-lg">{item.name}</CardTitle>
-                    <div className="flex items-center gap-2 mt-1">
-                      <div className="flex items-center">
-                        {[...Array(5)].map((_, i) => (
-                          <Star key={i} className={`w-4 h-4 ${i < Math.round(item.rating) ? 'text-primary fill-primary' : 'text-muted-foreground/50'}`} />
-                        ))}
-                      </div>
-                       <span className="text-xs text-muted-foreground font-medium">({item.reviews} reviews)</span>
-                    </div>
-                    <CardDescription className="mt-1 text-sm h-10 overflow-hidden">
-                      {item.description}
-                    </CardDescription>
-                  </CardContent>
+                      <CardDescription className="mt-1 text-sm h-10 overflow-hidden">
+                        {item.description}
+                      </CardDescription>
+                    </CardContent>
+                  </div>
                   <CardFooter className="flex items-center justify-between p-4 pt-0 mt-auto">
                     <p className="text-lg font-bold text-primary">${item.price.toFixed(2)}</p>
-                    <Button variant="ghost" size="icon" className="text-accent hover:bg-accent/10">
+                    <Button 
+                      variant="ghost" 
+                      size="icon" 
+                      className="text-accent hover:bg-accent/10"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handleAddToCartFromCard(item);
+                      }}
+                    >
                         <ShoppingCart className="w-5 h-5"/>
                     </Button>
                   </CardFooter>
@@ -306,7 +323,7 @@ export default function MenuPage() {
                             <Plus className="h-4 w-4" />
                         </Button>
                     </div>
-                    <Button onClick={handleAddToCart} className="flex-grow bg-accent text-accent-foreground hover:bg-accent/90">
+                    <Button onClick={handleAddToCartFromSheet} className="flex-grow bg-accent text-accent-foreground hover:bg-accent/90">
                         Add to Cart - ${(selectedItem.price * quantity).toFixed(2)}
                     </Button>
                  </div>
