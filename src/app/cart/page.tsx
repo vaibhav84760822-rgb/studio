@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { Minus, Plus, Trash2, ShoppingCart, LocateFixed } from 'lucide-react';
+import { Minus, Plus, Trash2, ShoppingCart, LocateFixed, Tag, X } from 'lucide-react';
 import AiRecommendations from '@/components/ai-recommendations';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useForm } from 'react-hook-form';
@@ -24,15 +24,27 @@ import {
 } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
+import { useState } from 'react';
+import { useToast } from '@/hooks/use-toast';
 
 const deliverySchema = z.object({
   fullName: z.string().min(2, { message: 'Name must be at least 2 characters.' }),
   address: z.string().min(10, { message: 'Please enter a valid address.' }),
 });
 
+const PROMO_CODES = {
+  'SAVE10': { type: 'percentage', value: 0.1 },
+  '5OFF': { type: 'fixed', value: 5 },
+};
+
 export default function CartPage() {
   const { items, updateQuantity, removeItem, totalPrice, itemCount, clearCart, setLatestOrderId } = useCart();
   const router = useRouter();
+  const { toast } = useToast();
+
+  const [promoCode, setPromoCode] = useState('');
+  const [appliedPromo, setAppliedPromo] = useState<{ code: string; discount: number } | null>(null);
+  const [promoError, setPromoError] = useState('');
 
   const form = useForm<z.infer<typeof deliverySchema>>({
     resolver: zodResolver(deliverySchema),
@@ -50,6 +62,38 @@ export default function CartPage() {
     clearCart();
     router.push(`/order/${orderId}`);
   };
+
+  const handleApplyPromo = () => {
+    const code = promoCode.toUpperCase() as keyof typeof PROMO_CODES;
+    const promo = PROMO_CODES[code];
+    if (promo) {
+      let discount = 0;
+      if (promo.type === 'percentage') {
+        discount = totalPrice * promo.value;
+      } else {
+        discount = promo.value;
+      }
+      setAppliedPromo({ code, discount });
+      setPromoError('');
+      setPromoCode('');
+      toast({
+        title: 'Promo Applied!',
+        description: `You saved $${discount.toFixed(2)}`,
+      })
+    } else {
+      setPromoError('Invalid promo code.');
+      setAppliedPromo(null);
+    }
+  };
+
+  const handleRemovePromo = () => {
+    setAppliedPromo(null);
+    setPromoError('');
+  };
+
+  const subtotal = totalPrice;
+  const taxesAndFees = subtotal * 0.1;
+  const finalTotal = subtotal + taxesAndFees - (appliedPromo?.discount || 0);
 
   return (
     <div className="p-4">
@@ -122,19 +166,56 @@ export default function CartPage() {
             </CardContent>
           </Card>
           
+          <div className="mt-8">
+            <h2 className="text-lg font-semibold font-headline mb-2">Promo Code</h2>
+            {appliedPromo ? (
+              <div className="flex items-center justify-between p-3 rounded-md bg-green-100 dark:bg-green-900/30 border border-green-200 dark:border-green-800">
+                <div className="flex items-center gap-2">
+                  <Tag className="h-5 w-5 text-green-600 dark:text-green-400" />
+                   <p className="text-sm font-medium text-green-800 dark:text-green-300">
+                      Code <span className="font-bold">{appliedPromo.code}</span> applied!
+                   </p>
+                </div>
+                <Button onClick={handleRemovePromo} variant="ghost" size="icon" className="h-7 w-7 text-green-600 hover:bg-green-200 dark:text-green-400 dark:hover:bg-green-800">
+                    <X className="h-4 w-4" />
+                </Button>
+              </div>
+            ) : (
+              <div className="flex gap-2">
+                <Input
+                  placeholder="Enter code"
+                  value={promoCode}
+                  onChange={(e) => {
+                    setPromoCode(e.target.value);
+                    setPromoError('');
+                  }}
+                  className="flex-grow"
+                />
+                <Button onClick={handleApplyPromo} className="bg-primary/20 text-primary-foreground hover:bg-primary/30">Apply</Button>
+              </div>
+            )}
+            {promoError && <p className="text-sm text-destructive mt-2">{promoError}</p>}
+          </div>
+
           <div className="mt-6 space-y-2">
              <div className="flex justify-between text-lg font-medium">
                 <span>Subtotal</span>
-                <span>${totalPrice.toFixed(2)}</span>
+                <span>${subtotal.toFixed(2)}</span>
             </div>
              <div className="flex justify-between text-muted-foreground">
                 <span>Taxes & Fees</span>
-                <span>${(totalPrice * 0.1).toFixed(2)}</span>
+                <span>${taxesAndFees.toFixed(2)}</span>
             </div>
+            {appliedPromo && (
+              <div className="flex justify-between text-green-600 dark:text-green-400 font-medium">
+                <span>Discount ({appliedPromo.code})</span>
+                <span>-${appliedPromo.discount.toFixed(2)}</span>
+              </div>
+            )}
             <Separator className="my-2"/>
              <div className="flex justify-between text-xl font-bold">
                 <span>Total</span>
-                <span>${(totalPrice * 1.1).toFixed(2)}</span>
+                <span>${finalTotal > 0 ? finalTotal.toFixed(2) : '0.00'}</span>
             </div>
           </div>
 
@@ -178,8 +259,8 @@ export default function CartPage() {
                       </FormItem>
                     )}
                   />
-                  <Button type="submit" size="lg" className="w-full bg-accent text-accent-foreground hover:bg-accent/90 text-lg py-6 mt-4">
-                    Place Order
+                  <Button type="submit" size="lg" className="w-full bg-accent text-accent-foreground hover:bg-accent/90 text-lg py-6 mt-4" disabled={finalTotal <= 0 && appliedPromo !== null}>
+                    {finalTotal <= 0 && appliedPromo !== null ? 'Enjoy your free meal!' : 'Place Order' }
                   </Button>
                 </form>
               </Form>
@@ -190,3 +271,5 @@ export default function CartPage() {
     </div>
   );
 }
+
+    
