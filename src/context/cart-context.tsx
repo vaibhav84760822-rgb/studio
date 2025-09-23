@@ -65,17 +65,14 @@ export const CartProvider = ({ children }: { children: React.ReactNode }) => {
 
   const addItem = useCallback((itemToAdd: FoodItem & { quantity: number; specialInstructions?: string }) => {
     setItems((prevItems) => {
-      // An item is unique based on its ID and special instructions.
       const specialInstructions = itemToAdd.specialInstructions || '';
       const existingItemIndex = prevItems.findIndex(item => item.id === itemToAdd.id && (item.specialInstructions || '') === specialInstructions);
-
+  
       if (existingItemIndex > -1) {
-        // If it exists, just update the quantity
         const newItems = [...prevItems];
         newItems[existingItemIndex].quantity += itemToAdd.quantity;
         return newItems;
       } else {
-        // If it's a new unique item (different instructions or new food item), add it with a unique cartItemId.
         const cartItemId = `${itemToAdd.id}-${specialInstructions}-${Date.now()}`;
         return [...prevItems, { ...itemToAdd, specialInstructions, cartItemId }];
       }

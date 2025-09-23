@@ -3,7 +3,7 @@
 
 import { useEffect, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
-import { CheckCircle2, PartyPopper } from 'lucide-react';
+import { PartyPopper } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import OrderStatusTracker from '@/components/order-status-tracker';
 import { motion, AnimatePresence } from 'framer-motion';

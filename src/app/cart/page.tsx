@@ -32,7 +32,7 @@ import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 const deliverySchema = z.object({
   fullName: z.string().min(2, { message: 'Name must be at least 2 characters.' }),
   address: z.string().min(10, { message: 'Please enter a valid address.' }),
-  paymentMethod: z.enum(['card', 'paypal', 'cod'], {
+  paymentMethod: z.enum(['card', 'upi', 'wallet', 'cod'], {
     required_error: 'You need to select a payment method.',
   }),
 });
@@ -304,12 +304,21 @@ export default function CartPage() {
                                 <CreditCard className="w-5 h-5"/> Credit/Debit Card
                               </FormLabel>
                             </FormItem>
-                            <FormItem className="flex items-center space-x-3 space-y-0 p-3 rounded-md border has-[:checked]:border-primary">
+                             <FormItem className="flex items-center space-x-3 space-y-0 p-3 rounded-md border has-[:checked]:border-primary">
                               <FormControl>
-                                <RadioGroupItem value="paypal" />
+                                <RadioGroupItem value="upi" />
                               </FormControl>
                               <FormLabel className="font-normal flex items-center gap-3">
-                                <Wallet className="w-5 h-5"/> PayPal
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"><path fill="currentColor" d="M14.22 3.829c-1.334 0-2.34.45-3.01.99l.78 1.4c.489-.38 1.25-.71 2.29-.71c1.47 0 2.29.83 2.29 1.95v.23c0 .5-.16 1.05-.48 1.62c-.31.54-.78 1.16-1.39 1.84c-.58.65-1.12 1.3-1.63 1.96c-.49.65-1.03 1.4-1.03 2.54v.38h2.38v-.38c0-.66.19-1.2.53-1.74c.33-.52.79-1.12 1.38-1.82c.58-.68 1.13-1.35 1.6-1.96c.6-.76 1.1-1.74 1.1-2.82c0-2.1-1.55-3.69-4.2-3.69m-5.46 2.92v2.17H5.97v1.4h2.79v4.25H5.97v1.4h6.05v-1.4h-2.79v-4.25h2.79v-1.4H8.76z"/></svg>
+                                UPI
+                              </FormLabel>
+                            </FormItem>
+                            <FormItem className="flex items-center space-x-3 space-y-0 p-3 rounded-md border has-[:checked]:border-primary">
+                              <FormControl>
+                                <RadioGroupItem value="wallet" />
+                              </FormControl>
+                              <FormLabel className="font-normal flex items-center gap-3">
+                                <Wallet className="w-5 h-5"/> Wallet
                               </FormLabel>
                             </FormItem>
                             <FormItem className="flex items-center space-x-3 space-y-0 p-3 rounded-md border has-[:checked]:border-primary">
