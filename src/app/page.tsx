@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import { useState } from 'react';
@@ -36,8 +37,9 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { menuData } from '@/lib/menu-data';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { useCart } from '@/context/cart-context';
+import { useFavorites } from '@/context/favorites-context';
 import { BiteSizedLogo } from '@/components/icons';
-import { Plus, Minus, ShoppingCart, Search, Star } from 'lucide-react';
+import { Plus, Minus, ShoppingCart, Search, Star, Heart } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import type { FoodItem as FoodItemType } from '@/lib/types';
 import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area';
@@ -45,11 +47,13 @@ import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area';
 const categories = [
   'All',
   ...new Set(menuData.map(item => item.category)),
+  'Favorites'
 ];
 
 export default function MenuPage() {
   const [selectedItem, setSelectedItem] = useState<FoodItemType | null>(null);
   const { addItem } = useCart();
+  const { favoriteIds, toggleFavorite, isFavorite } = useFavorites();
   const [quantity, setQuantity] = useState(1);
   const [specialInstructions, setSpecialInstructions] = useState('');
   const [isLoginDialogOpen, setIsLoginDialogOpen] = useState(false);
@@ -107,11 +111,13 @@ export default function MenuPage() {
     });
   };
 
-  const filteredMenu = menuData.filter(item =>
-    (activeTab === 'All' || item.category === activeTab) &&
-    (item.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    item.description.toLowerCase().includes(searchTerm.toLowerCase()))
-  );
+  const filteredMenu = menuData.filter(item => {
+    const isInSelectedCategory = activeTab === 'All' || item.category === activeTab || (activeTab === 'Favorites' && isFavorite(item.id));
+    const matchesSearchTerm = item.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+    item.description.toLowerCase().includes(searchTerm.toLowerCase());
+
+    return isInSelectedCategory && matchesSearchTerm;
+  });
 
   return (
     <div className="p-4">
@@ -150,6 +156,7 @@ export default function MenuPage() {
         <AnimatePresence>
           {filteredMenu.map((item, index) => {
             const placeholder = PlaceHolderImages.find(p => p.id === item.image);
+            const itemIsFavorite = isFavorite(item.id);
             return (
               <motion.div
                 key={item.id}
@@ -157,10 +164,12 @@ export default function MenuPage() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.3, delay: index * 0.05 }}
-                onClick={() => handleOpenSheet(item)}
-                className="cursor-pointer"
+                className="relative"
               >
-                <Card className="overflow-hidden transition-all duration-300 ease-in-out hover:shadow-xl hover:scale-[1.02]">
+                <Card 
+                  onClick={() => handleOpenSheet(item)}
+                  className="overflow-hidden transition-all duration-300 ease-in-out hover:shadow-xl hover:scale-[1.02] cursor-pointer h-full flex flex-col"
+                >
                   <CardHeader className="p-0">
                     {placeholder && (
                       <div className="aspect-[4/3] w-full overflow-hidden">
@@ -176,7 +185,7 @@ export default function MenuPage() {
                       </div>
                     )}
                   </CardHeader>
-                  <CardContent className="p-4">
+                  <CardContent className="p-4 flex-grow">
                     <CardTitle className="font-headline text-lg">{item.name}</CardTitle>
                     <div className="flex items-center gap-2 mt-1">
                       <div className="flex items-center">
@@ -190,13 +199,24 @@ export default function MenuPage() {
                       {item.description}
                     </CardDescription>
                   </CardContent>
-                  <CardFooter className="flex items-center justify-between p-4 pt-0">
+                  <CardFooter className="flex items-center justify-between p-4 pt-0 mt-auto">
                     <p className="text-lg font-bold text-primary">${item.price.toFixed(2)}</p>
                     <Button variant="ghost" size="icon" className="text-accent hover:bg-accent/10">
                         <ShoppingCart className="w-5 h-5"/>
                     </Button>
                   </CardFooter>
                 </Card>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="absolute top-2 right-2 rounded-full bg-background/70 hover:bg-background text-rose-500 hover:text-rose-600 w-8 h-8"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    toggleFavorite(item.id);
+                  }}
+                >
+                  <Heart className={`w-5 h-5 ${itemIsFavorite ? 'fill-current' : ''}`} />
+                </Button>
               </motion.div>
             );
           })}
@@ -204,8 +224,11 @@ export default function MenuPage() {
       </div>
 
       {filteredMenu.length === 0 && (
-        <div className="text-center py-12">
-          <p className="text-lg font-semibold text-muted-foreground">No items match your search.</p>
+         <div className="text-center py-12">
+            <p className="text-lg font-semibold text-muted-foreground">
+                {activeTab === 'Favorites' ? "You haven't favorited any items yet." : "No items match your search."}
+            </p>
+            {activeTab === 'Favorites' && <p className="text-sm text-muted-foreground mt-2">Click the heart icon on any item to save it here!</p>}
         </div>
       )}
 

@@ -5,6 +5,7 @@ import { cn } from '@/lib/utils';
 import { Toaster } from '@/components/ui/toaster';
 import { CartProvider } from '@/context/cart-context';
 import BottomNav from '@/components/bottom-nav';
+import { FavoritesProvider } from '@/context/favorites-context';
 
 export const metadata: Metadata = {
   title: 'BiteSized',
@@ -31,13 +32,15 @@ export default function RootLayout({
           'font-body antialiased h-full bg-secondary'
         )}
       >
-        <CartProvider>
-          <main className="relative mx-auto flex h-full max-w-md flex-col border-x bg-background shadow-lg">
-            <div className="flex-1 overflow-y-auto pb-20">{children}</div>
-            <BottomNav />
-            <Toaster />
-          </main>
-        </CartProvider>
+        <FavoritesProvider>
+          <CartProvider>
+            <main className="relative mx-auto flex h-full max-w-md flex-col border-x bg-background shadow-lg">
+              <div className="flex-1 overflow-y-auto pb-20">{children}</div>
+              <BottomNav />
+              <Toaster />
+            </main>
+          </CartProvider>
+        </FavoritesProvider>
       </body>
     </html>
   );
