@@ -73,7 +73,7 @@ export default function MenuPage() {
     event.preventDefault();
     setIsLoginDialogOpen(false);
     toast({
-      title: 'Login Successful',
+      title: 'Sign In Successful',
       description: 'Welcome back!',
     });
   };
@@ -85,7 +85,7 @@ export default function MenuPage() {
         <h1 className="text-2xl font-bold font-headline text-foreground">
           Today's Menu
         </h1>
-        <Button variant="outline" onClick={() => setIsLoginDialogOpen(true)}>Login</Button>
+        <Button variant="outline" onClick={() => setIsLoginDialogOpen(true)}>Sign In</Button>
       </header>
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
         <AnimatePresence>
@@ -187,7 +187,7 @@ export default function MenuPage() {
         <DialogContent className="sm:max-w-[425px]">
             <form onSubmit={handleLogin}>
                 <DialogHeader>
-                    <DialogTitle>Login</DialogTitle>
+                    <DialogTitle>Sign In</DialogTitle>
                     <DialogDescription>
                     Enter your credentials to access your account.
                     </DialogDescription>
@@ -207,7 +207,7 @@ export default function MenuPage() {
                     </div>
                 </div>
                 <DialogFooter>
-                    <Button type="submit" className="w-full bg-accent text-accent-foreground hover:bg-accent/90">Login</Button>
+                    <Button type="submit" className="w-full bg-accent text-accent-foreground hover:bg-accent/90">Sign In</Button>
                 </DialogFooter>
             </form>
         </DialogContent>
