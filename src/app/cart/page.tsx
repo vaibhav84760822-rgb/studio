@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { Minus, Plus, Trash2, ShoppingCart, LocateFixed, Tag, X } from 'lucide-react';
+import { Minus, Plus, Trash2, ShoppingCart, LocateFixed, Tag, X, CreditCard, Wallet, Landmark } from 'lucide-react';
 import AiRecommendations from '@/components/ai-recommendations';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useForm } from 'react-hook-form';
@@ -17,6 +17,7 @@ import { z } from 'zod';
 import {
   Form,
   FormControl,
+  FormDescription,
   FormField,
   FormItem,
   FormLabel,
@@ -26,10 +27,14 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { useState } from 'react';
 import { useToast } from '@/hooks/use-toast';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 
 const deliverySchema = z.object({
   fullName: z.string().min(2, { message: 'Name must be at least 2 characters.' }),
   address: z.string().min(10, { message: 'Please enter a valid address.' }),
+  paymentMethod: z.enum(['card', 'paypal', 'cod'], {
+    required_error: 'You need to select a payment method.',
+  }),
 });
 
 const PROMO_CODES = {
@@ -56,7 +61,7 @@ export default function CartPage() {
 
   const handlePlaceOrder = (values: z.infer<typeof deliverySchema>) => {
     const orderId = Date.now().toString();
-    // In a real app, you would save the delivery info with the order
+    // In a real app, you would save the delivery and payment info with the order
     console.log('Order placed for:', values);
     setLatestOrderId(orderId);
     clearCart();
@@ -225,40 +230,86 @@ export default function CartPage() {
 
           <Card className="mt-8">
             <CardContent className="p-6">
-              <h2 className="text-xl font-bold font-headline mb-4">Delivery Details</h2>
+              <h2 className="text-xl font-bold font-headline mb-4">Checkout</h2>
               <Form {...form}>
-                <form onSubmit={form.handleSubmit(handlePlaceOrder)} className="space-y-4">
+                <form onSubmit={form.handleSubmit(handlePlaceOrder)} className="space-y-6">
+                  <div className="space-y-4">
+                    <FormField
+                      control={form.control}
+                      name="fullName"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Full Name</FormLabel>
+                          <FormControl>
+                            <Input placeholder="John Doe" {...field} />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                    <FormField
+                      control={form.control}
+                      name="address"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Full Address</FormLabel>
+                          <FormControl>
+                            <div className="relative">
+                              <Textarea placeholder="123 Main St, Anytown, USA" {...field} className="pr-10" />
+                               <Button type="button" variant="ghost" size="icon" className="absolute top-2 right-2 text-muted-foreground h-7 w-7">
+                                  <LocateFixed className="h-4 w-4" />
+                               </Button>
+                            </div>
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                  </div>
+
                   <FormField
                     control={form.control}
-                    name="fullName"
+                    name="paymentMethod"
                     render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Full Name</FormLabel>
+                      <FormItem className="space-y-3">
+                        <FormLabel>Payment Method</FormLabel>
                         <FormControl>
-                          <Input placeholder="John Doe" {...field} />
+                          <RadioGroup
+                            onValueChange={field.onChange}
+                            defaultValue={field.value}
+                            className="flex flex-col space-y-1"
+                          >
+                            <FormItem className="flex items-center space-x-3 space-y-0 p-3 rounded-md border has-[:checked]:border-primary">
+                              <FormControl>
+                                <RadioGroupItem value="card" />
+                              </FormControl>
+                              <FormLabel className="font-normal flex items-center gap-3">
+                                <CreditCard className="w-5 h-5"/> Credit/Debit Card
+                              </FormLabel>
+                            </FormItem>
+                            <FormItem className="flex items-center space-x-3 space-y-0 p-3 rounded-md border has-[:checked]:border-primary">
+                              <FormControl>
+                                <RadioGroupItem value="paypal" />
+                              </FormControl>
+                              <FormLabel className="font-normal flex items-center gap-3">
+                                <Wallet className="w-5 h-5"/> PayPal
+                              </FormLabel>
+                            </FormItem>
+                            <FormItem className="flex items-center space-x-3 space-y-0 p-3 rounded-md border has-[:checked]:border-primary">
+                              <FormControl>
+                                <RadioGroupItem value="cod" />
+                              </FormControl>
+                              <FormLabel className="font-normal flex items-center gap-3">
+                                <Landmark className="w-5 h-5"/> Cash on Delivery
+                              </FormLabel>
+                            </FormItem>
+                          </RadioGroup>
                         </FormControl>
                         <FormMessage />
                       </FormItem>
                     )}
                   />
-                  <FormField
-                    control={form.control}
-                    name="address"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Full Address</FormLabel>
-                        <FormControl>
-                          <div className="relative">
-                            <Textarea placeholder="123 Main St, Anytown, USA" {...field} className="pr-10" />
-                             <Button type="button" variant="ghost" size="icon" className="absolute top-2 right-2 text-muted-foreground h-7 w-7">
-                                <LocateFixed className="h-4 w-4" />
-                             </Button>
-                          </div>
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
+
                   <Button type="submit" size="lg" className="w-full bg-accent text-accent-foreground hover:bg-accent/90 text-lg py-6 mt-4" disabled={finalTotal <= 0 && appliedPromo !== null}>
                     {finalTotal <= 0 && appliedPromo !== null ? 'Enjoy your free meal!' : 'Place Order' }
                   </Button>
