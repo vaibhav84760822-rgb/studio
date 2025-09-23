@@ -31,15 +31,21 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { useCart } from '@/context/cart-context';
 import { useFavorites } from '@/context/favorites-context';
 import { BiteSizedLogo } from '@/components/icons';
-import { ShoppingCart, Search, Heart } from 'lucide-react';
+import { Search, Heart, Plus } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import type { FoodItem as FoodItemType } from '@/lib/types';
 import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area';
 import { ThemeToggle } from '@/components/theme-toggle';
 
 const categories = [
-  'Food',
-  'Favorites'
+  'All',
+  'Appetizers',
+  'Burgers',
+  'Pizza',
+  'Salads',
+  'Sides',
+  'Desserts',
+  'Drinks'
 ];
 
 export default function MenuPage() {
@@ -51,7 +57,7 @@ export default function MenuPage() {
   const [otp, setOtp] = useState('');
   const [searchTerm, setSearchTerm] = useState('');
   const { toast } = useToast();
-  const [activeTab, setActiveTab] = useState('Food');
+  const [activeTab, setActiveTab] = useState('All');
 
   const handleAddToCartFromCard = (item: FoodItemType) => {
     addItem({ ...item, quantity: 1 });
@@ -99,7 +105,7 @@ export default function MenuPage() {
       return isFavorite(item.id);
     }
 
-    return item.category === activeTab || activeTab === 'Food';
+    return item.category === activeTab || activeTab === 'All';
   });
 
   return (
@@ -189,7 +195,7 @@ export default function MenuPage() {
                         handleAddToCartFromCard(item);
                       }}
                     >
-                        <ShoppingCart className="w-5 h-5"/>
+                        <Plus className="w-5 h-5"/>
                     </Button>
                   </CardFooter>
                 </Card>
