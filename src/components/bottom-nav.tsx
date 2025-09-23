@@ -2,10 +2,11 @@
 'use client';
 
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { Home, ShoppingCart, Receipt } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useCart } from '@/context/cart-context';
+import { useToast } from '@/hooks/use-toast';
 
 const navItems = [
   { href: '/', icon: Home, label: 'Menu' },
@@ -15,8 +16,21 @@ const navItems = [
 
 export default function BottomNav() {
   const pathname = usePathname();
+  const router = useRouter();
+  const { toast } = useToast();
   const { itemCount, latestOrderId } = useCart();
 
+  const handleOrdersClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (!latestOrderId) {
+      e.preventDefault();
+      toast({
+        title: 'No Orders Yet',
+        description: 'You can see your order status here after placing an order.',
+      });
+      router.push('/cart');
+    }
+  };
+  
   const getHref = (href: string) => {
     if (href === '/order/latest') {
       return latestOrderId ? `/order/${latestOrderId}` : '/cart';
@@ -29,12 +43,14 @@ export default function BottomNav() {
       <div className="flex h-full items-center justify-around">
         {navItems.map(({ href, icon: Icon, label }) => {
           const finalHref = getHref(href);
-          const isActive = (href === '/' && pathname === '/') || (href !== '/' && pathname.startsWith(href));
+          const isOrderLink = href === '/order/latest';
+          const isActive = (href === '/' && pathname === '/') || (href !== '/' && pathname.startsWith(href.split('/latest')[0]));
 
           return (
             <Link
               key={label}
               href={finalHref}
+              onClick={isOrderLink ? handleOrdersClick : undefined}
               className={cn(
                 'flex flex-col items-center justify-center gap-1 p-2 transition-colors duration-200',
                 isActive ? 'text-primary' : 'text-muted-foreground hover:text-foreground'
