@@ -1,3 +1,166 @@
-export default function Home() {
-  return <></>;
+
+'use client';
+
+import { useState } from 'react';
+import Image from 'next/image';
+import { AnimatePresence, motion } from 'framer-motion';
+import { Button } from '@/components/ui/button';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetFooter,
+  SheetHeader,
+  SheetTitle,
+} from '@/components/ui/sheet';
+import { Textarea } from '@/components/ui/textarea';
+import { menuData } from '@/lib/menu-data';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { useCart } from '@/context/cart-context';
+import { BiteSizedLogo } from '@/components/icons';
+import { Plus, Minus, ShoppingCart } from 'lucide-react';
+import { useToast } from '@/hooks/use-toast';
+import type { FoodItem as FoodItemType } from '@/lib/types';
+
+export default function MenuPage() {
+  const [selectedItem, setSelectedItem] = useState<FoodItemType | null>(null);
+  const { addItem } = useCart();
+  const [quantity, setQuantity] = useState(1);
+  const [specialInstructions, setSpecialInstructions] = useState('');
+  const { toast } = useToast();
+
+  const handleOpenSheet = (item: FoodItemType) => {
+    setSelectedItem(item);
+    setQuantity(1);
+    setSpecialInstructions('');
+  };
+
+  const handleCloseSheet = () => {
+    setSelectedItem(null);
+  };
+
+  const handleAddToCart = () => {
+    if (selectedItem) {
+      addItem({ ...selectedItem, quantity, specialInstructions });
+      toast({
+        title: 'Added to cart!',
+        description: `${quantity}x ${selectedItem.name}`,
+      });
+      handleCloseSheet();
+    }
+  };
+
+  return (
+    <div className="p-4">
+      <header className="flex items-center justify-between mb-6">
+        <BiteSizedLogo className="h-8 w-auto text-primary" />
+        <h1 className="text-2xl font-bold font-headline text-foreground">
+          Today's Menu
+        </h1>
+      </header>
+      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+        <AnimatePresence>
+          {menuData.map((item, index) => {
+            const placeholder = PlaceHolderImages.find(p => p.id === item.image);
+            return (
+              <motion.div
+                key={item.id}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.3, delay: index * 0.05 }}
+                onClick={() => handleOpenSheet(item)}
+                className="cursor-pointer"
+              >
+                <Card className="overflow-hidden transition-all duration-300 ease-in-out hover:shadow-xl hover:scale-[1.02]">
+                  <CardHeader className="p-0">
+                    {placeholder && (
+                      <div className="aspect-[4/3] w-full overflow-hidden">
+                        <Image
+                          src={placeholder.imageUrl}
+                          alt={item.name}
+                          width={400}
+                          height={300}
+                          data-ai-hint={placeholder.imageHint}
+                          className="object-cover w-full h-full transition-transform duration-300 group-hover:scale-105"
+                        />
+                      </div>
+                    )}
+                  </CardHeader>
+                  <CardContent className="p-4">
+                    <CardTitle className="font-headline text-lg">{item.name}</CardTitle>
+                    <CardDescription className="mt-1 text-sm h-10 overflow-hidden">
+                      {item.description}
+                    </CardDescription>
+                  </CardContent>
+                  <CardFooter className="flex items-center justify-between p-4 pt-0">
+                    <p className="text-lg font-bold text-primary">${item.price.toFixed(2)}</p>
+                    <Button variant="ghost" size="icon" className="text-accent hover:bg-accent/10">
+                        <ShoppingCart className="w-5 h-5"/>
+                    </Button>
+                  </CardFooter>
+                </Card>
+              </motion.div>
+            );
+          })}
+        </AnimatePresence>
+      </div>
+
+      <Sheet open={!!selectedItem} onOpenChange={handleCloseSheet}>
+        <SheetContent className="flex flex-col">
+          {selectedItem && (
+            <>
+              <SheetHeader>
+                {PlaceHolderImages.find(p => p.id === selectedItem.image) && (
+                   <div className="aspect-[4/3] w-full overflow-hidden rounded-lg">
+                    <Image
+                      src={PlaceHolderImages.find(p => p.id === selectedItem.image)!.imageUrl}
+                      alt={selectedItem.name}
+                      width={400}
+                      height={300}
+                      data-ai-hint={PlaceHolderImages.find(p => p.id === selectedItem.image)!.imageHint}
+                      className="object-cover w-full h-full"
+                    />
+                  </div>
+                )}
+                <SheetTitle className="font-headline text-2xl mt-4">{selectedItem.name}</SheetTitle>
+                <SheetDescription>{selectedItem.description}</SheetDescription>
+              </SheetHeader>
+              <div className="flex-grow py-4">
+                <h3 className="mb-2 font-medium text-foreground">Special Instructions</h3>
+                <Textarea
+                  placeholder="e.g. no onions, extra pickles"
+                  value={specialInstructions}
+                  onChange={(e) => setSpecialInstructions(e.target.value)}
+                />
+              </div>
+              <SheetFooter className="mt-auto">
+                 <div className="flex items-center justify-between w-full gap-4">
+                    <div className="flex items-center gap-2">
+                        <Button variant="outline" size="icon" onClick={() => setQuantity(q => Math.max(1, q-1))}>
+                            <Minus className="h-4 w-4" />
+                        </Button>
+                        <span className="text-lg font-bold w-10 text-center">{quantity}</span>
+                        <Button variant="outline" size="icon" onClick={() => setQuantity(q => q+1)}>
+                            <Plus className="h-4 w-4" />
+                        </Button>
+                    </div>
+                    <Button onClick={handleAddToCart} className="flex-grow bg-accent text-accent-foreground hover:bg-accent/90">
+                        Add to Cart - ${(selectedItem.price * quantity).toFixed(2)}
+                    </Button>
+                 </div>
+              </SheetFooter>
+            </>
+          )}
+        </SheetContent>
+      </Sheet>
+    </div>
+  );
 }

@@ -1,3 +1,40 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "burger",
+      "description": "A juicy classic burger.",
+      "imageUrl": "https://images.unsplash.com/photo-1619810816144-223f5b027aea?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxqdWljeSUyMGJ1cmdlcnxlbnwwfHx8fDE3NTg1ODc0ODJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "juicy burger"
+    },
+    {
+      "id": "pizza",
+      "description": "A delicious pepperoni pizza.",
+      "imageUrl": "https://images.unsplash.com/photo-1564128442383-9201fcc740eb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxwZXBwZXJvbmklMjBwaXp6YXxlbnwwfHx8fDE3NTg1MTAyMDl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "pepperoni pizza"
+    },
+    {
+      "id": "fries",
+      "description": "Crispy golden french fries.",
+      "imageUrl": "https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxmcmVuY2glMjBmcmllc3xlbnwwfHx8fDE3NTg1ODg0Nzl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "french fries"
+    },
+    {
+      "id": "salad",
+      "description": "A fresh and healthy garden salad.",
+      "imageUrl": "https://images.unsplash.com/photo-1745220342795-41ac46344ed8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8aGVhbHRoeSUyMHNhbGFkfGVufDB8fHx8MTc1ODU5NDc3OXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "healthy salad"
+    },
+    {
+      "id": "soda",
+      "description": "A refreshing can of soda.",
+      "imageUrl": "https://images.unsplash.com/photo-1630404365865-97ff92feba6a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzb2RhJTIwY2FufGVufDB8fHx8MTc1ODU4ODQ3OXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "soda can"
+    },
+    {
+      "id": "milkshake",
+      "description": "A creamy chocolate milkshake.",
+      "imageUrl": "https://images.unsplash.com/photo-1653852883277-c4b4b9e020e5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxjaG9jb2xhdGUlMjBtaWxrc2hha2V8ZW58MHx8fHwxNzU4NTk0Nzc5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "chocolate milkshake"
+    }
+  ]
 }
