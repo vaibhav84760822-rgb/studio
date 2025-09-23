@@ -237,18 +237,24 @@ export default function MenuPage() {
           {selectedItem && (
             <>
               <SheetHeader>
-                {PlaceHolderImages.find(p => p.id === selectedItem.image) && (
-                   <div className="aspect-[4/3] w-full overflow-hidden rounded-lg">
-                    <Image
-                      src={PlaceHolderImages.find(p => p.id === selectedItem.image)!.imageUrl}
-                      alt={selectedItem.name}
-                      width={400}
-                      height={300}
-                      data-ai-hint={PlaceHolderImages.find(p => p.id === selectedItem.image)!.imageHint}
-                      className="object-cover w-full h-full"
-                    />
-                  </div>
-                )}
+                {(() => {
+                  const placeholder = PlaceHolderImages.find(p => p.id === selectedItem.image);
+                  if (placeholder) {
+                    return (
+                      <div className="aspect-[4/3] w-full overflow-hidden rounded-lg">
+                        <Image
+                          src={placeholder.imageUrl}
+                          alt={selectedItem.name}
+                          width={400}
+                          height={300}
+                          data-ai-hint={placeholder.imageHint}
+                          className="object-cover w-full h-full"
+                        />
+                      </div>
+                    );
+                  }
+                  return null;
+                })()}
                 <SheetTitle className="font-headline text-2xl mt-4">{selectedItem.name}</SheetTitle>
                 <div className="flex items-center gap-2 mt-1">
                     <div className="flex items-center">
@@ -356,5 +362,3 @@ export default function MenuPage() {
     </div>
   );
 }
-
-    
