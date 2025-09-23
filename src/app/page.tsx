@@ -35,6 +35,7 @@ import { ShoppingCart, Search, Heart } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import type { FoodItem as FoodItemType } from '@/lib/types';
 import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area';
+import { ThemeToggle } from '@/components/theme-toggle';
 
 const categories = [
   'Food',
@@ -108,7 +109,10 @@ export default function MenuPage() {
         <h1 className="text-2xl font-bold font-headline text-foreground">
           Today's Menu
         </h1>
-        <Button variant="outline" onClick={handleOpenLoginDialog}>Sign In</Button>
+        <div className="flex items-center gap-2">
+            <ThemeToggle />
+            <Button variant="outline" onClick={handleOpenLoginDialog}>Sign In</Button>
+        </div>
       </header>
 
       <div className="relative mb-6">
@@ -167,9 +171,9 @@ export default function MenuPage() {
                         </div>
                       )}
                     </CardHeader>
-                    <CardContent className="p-4 flex-grow">
+                    <CardContent className="p-4 flex-grow flex flex-col">
                       <CardTitle className="font-headline text-lg">{item.name}</CardTitle>
-                      <CardDescription className="mt-1 text-sm h-10 overflow-hidden">
+                      <CardDescription className="mt-1 text-sm flex-grow">
                         {item.description}
                       </CardDescription>
                     </CardContent>
