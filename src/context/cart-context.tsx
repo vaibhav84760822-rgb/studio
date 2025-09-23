@@ -7,8 +7,8 @@ import type { CartItem, FoodItem } from '@/lib/types';
 interface CartContextType {
   items: CartItem[];
   addItem: (item: FoodItem & { quantity: number; specialInstructions?: string }) => void;
-  removeItem: (itemId: string, specialInstructions?: string) => void;
-  updateQuantity: (itemId: string, quantity: number, specialInstructions?: string) => void;
+  removeItem: (cartItemId: string) => void;
+  updateQuantity: (cartItemId: string, quantity: number) => void;
   clearCart: () => void;
   totalPrice: number;
   itemCount: number;
@@ -65,31 +65,29 @@ export const CartProvider = ({ children }: { children: React.ReactNode }) => {
 
   const addItem = useCallback((itemToAdd: FoodItem & { quantity: number; specialInstructions?: string }) => {
     setItems((prevItems) => {
-      const uniqueItemId = `${itemToAdd.id}-${itemToAdd.specialInstructions || ''}`;
-      const existingItemIndex = prevItems.findIndex(item => `${item.id}-${item.specialInstructions || ''}` === uniqueItemId);
+      const cartItemId = `${itemToAdd.id}-${itemToAdd.specialInstructions || ''}-${Date.now()}`;
+      const existingItemIndex = prevItems.findIndex(item => item.id === itemToAdd.id && item.specialInstructions === (itemToAdd.specialInstructions || ''));
 
       if (existingItemIndex > -1) {
         const newItems = [...prevItems];
         newItems[existingItemIndex].quantity += itemToAdd.quantity;
         return newItems;
       }
-      return [...prevItems, { ...itemToAdd, cartItemId: uniqueItemId }];
+      return [...prevItems, { ...itemToAdd, cartItemId }];
     });
   }, []);
 
-  const removeItem = useCallback((itemId: string, specialInstructions: string = '') => {
-    const uniqueItemId = `${itemId}-${specialInstructions}`;
-    setItems((prevItems) => prevItems.filter((item) => `${item.id}-${item.specialInstructions || ''}` !== uniqueItemId));
+  const removeItem = useCallback((cartItemId: string) => {
+    setItems((prevItems) => prevItems.filter((item) => item.cartItemId !== cartItemId));
   }, []);
 
-  const updateQuantity = useCallback((itemId: string, quantity: number, specialInstructions: string = '') => {
-    const uniqueItemId = `${itemId}-${specialInstructions}`;
+  const updateQuantity = useCallback((cartItemId: string, quantity: number) => {
     if (quantity <= 0) {
-      removeItem(itemId, specialInstructions);
+      removeItem(cartItemId);
     } else {
       setItems((prevItems) =>
         prevItems.map((item) =>
-          `${item.id}-${item.specialInstructions || ''}` === uniqueItemId ? { ...item, quantity } : item
+          item.cartItemId === cartItemId ? { ...item, quantity } : item
         )
       );
     }

@@ -147,18 +147,18 @@ export default function CartPage() {
                           <h3 class="font-semibold">{item.name}</h3>
                           {item.specialInstructions && <p class="text-xs text-muted-foreground italic mt-1">"{item.specialInstructions}"</p>}
                           <div class="flex items-center gap-2 mt-2">
-                            <Button variant="outline" size="icon" class="h-7 w-7" onClick={() => updateQuantity(item.id, item.quantity - 1, item.specialInstructions)}>
+                            <Button variant="outline" size="icon" class="h-7 w-7" onClick={() => updateQuantity(item.cartItemId!, item.quantity - 1)}>
                                 <Minus class="h-4 w-4" />
                             </Button>
                             <span class="font-bold text-center w-5">{item.quantity}</span>
-                            <Button variant="outline" size="icon" class="h-7 w-7" onClick={() => updateQuantity(item.id, item.quantity + 1, item.specialInstructions)}>
+                            <Button variant="outline" size="icon" class="h-7 w-7" onClick={() => updateQuantity(item.cartItemId!, item.quantity + 1)}>
                                 <Plus class="h-4 w-4" />
                             </Button>
                           </div>
                         </div>
                         <div class="text-right">
                           <p class="font-bold text-lg">${(item.price * item.quantity).toFixed(2)}</p>
-                          <Button variant="ghost" size="icon" class="text-muted-foreground hover:text-destructive h-7 w-7 mt-1" onClick={() => removeItem(item.id, item.specialInstructions)}>
+                          <Button variant="ghost" size="icon" class="text-muted-foreground hover:text-destructive h-7 w-7 mt-1" onClick={() => removeItem(item.cartItemId!)}>
                             <Trash2 class="h-4 w-4" />
                           </Button>
                         </div>
