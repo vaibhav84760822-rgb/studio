@@ -8,16 +8,44 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { Minus, Plus, Trash2, ShoppingCart } from 'lucide-react';
+import { Minus, Plus, Trash2, ShoppingCart, LocateFixed } from 'lucide-react';
 import AiRecommendations from '@/components/ai-recommendations';
 import { AnimatePresence, motion } from 'framer-motion';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { z } from 'zod';
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from '@/components/ui/form';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
+
+const deliverySchema = z.object({
+  fullName: z.string().min(2, { message: 'Name must be at least 2 characters.' }),
+  address: z.string().min(10, { message: 'Please enter a valid address.' }),
+});
 
 export default function CartPage() {
   const { items, updateQuantity, removeItem, totalPrice, itemCount, clearCart, setLatestOrderId } = useCart();
   const router = useRouter();
 
-  const handlePlaceOrder = () => {
+  const form = useForm<z.infer<typeof deliverySchema>>({
+    resolver: zodResolver(deliverySchema),
+    defaultValues: {
+      fullName: '',
+      address: '',
+    },
+  });
+
+  const handlePlaceOrder = (values: z.infer<typeof deliverySchema>) => {
     const orderId = Date.now().toString();
+    // In a real app, you would save the delivery info with the order
+    console.log('Order placed for:', values);
     setLatestOrderId(orderId);
     clearCart();
     router.push(`/order/${orderId}`);
@@ -114,11 +142,49 @@ export default function CartPage() {
             <AiRecommendations />
           </div>
 
-          <div className="mt-8">
-            <Button onClick={handlePlaceOrder} size="lg" className="w-full bg-accent text-accent-foreground hover:bg-accent/90 text-lg py-6">
-              Place Order
-            </Button>
-          </div>
+          <Card className="mt-8">
+            <CardContent className="p-6">
+              <h2 className="text-xl font-bold font-headline mb-4">Delivery Details</h2>
+              <Form {...form}>
+                <form onSubmit={form.handleSubmit(handlePlaceOrder)} className="space-y-4">
+                  <FormField
+                    control={form.control}
+                    name="fullName"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Full Name</FormLabel>
+                        <FormControl>
+                          <Input placeholder="John Doe" {...field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <FormField
+                    control={form.control}
+                    name="address"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Full Address</FormLabel>
+                        <FormControl>
+                          <div className="relative">
+                            <Textarea placeholder="123 Main St, Anytown, USA" {...field} className="pr-10" />
+                             <Button type="button" variant="ghost" size="icon" className="absolute top-2 right-2 text-muted-foreground h-7 w-7">
+                                <LocateFixed className="h-4 w-4" />
+                             </Button>
+                          </div>
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <Button type="submit" size="lg" className="w-full bg-accent text-accent-foreground hover:bg-accent/90 text-lg py-6 mt-4">
+                    Place Order
+                  </Button>
+                </form>
+              </Form>
+            </CardContent>
+          </Card>
         </>
       )}
     </div>

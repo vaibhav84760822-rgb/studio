@@ -12,11 +12,14 @@ export default function OrderStatusPage() {
   const params = useParams();
   const router = useRouter();
   const [showConfirmation, setShowConfirmation] = useState(true);
+  const [orderTime, setOrderTime] = useState('');
 
   useEffect(() => {
     const timer = setTimeout(() => {
       setShowConfirmation(false);
     }, 4000); // Show confirmation for 4 seconds
+    
+    setOrderTime(new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true }));
 
     return () => clearTimeout(timer);
   }, []);
@@ -36,10 +39,15 @@ export default function OrderStatusPage() {
             <PartyPopper className="w-20 h-20 text-primary mx-auto mb-6" />
             <h1 className="text-3xl font-bold font-headline text-foreground mb-2">Order Confirmed!</h1>
             <p className="text-muted-foreground mb-4">Thank you for your purchase.</p>
-            <p className="text-sm text-foreground">
-              Your order ID is <span className="font-semibold text-primary">#{params.id}</span>.
-            </p>
-            <p className="text-sm text-muted-foreground mt-2">We're preparing your food now.</p>
+            <div className="text-sm text-foreground space-y-1">
+              <p>
+                Order ID: <span className="font-semibold text-primary">#{params.id}</span>
+              </p>
+              <p>
+                Order Time: <span className="font-semibold">{orderTime}</span>
+              </p>
+            </div>
+            <p className="text-sm text-muted-foreground mt-4">We're preparing your food now.</p>
           </motion.div>
         ) : (
           <motion.div
