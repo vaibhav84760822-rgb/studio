@@ -44,4 +44,11 @@ export const menuData: FoodItem[] = [
     price: 5.49,
     image: 'milkshake',
   },
+  {
+    id: '7',
+    name: 'Crispy Chicken Tenders',
+    description: 'Golden-fried chicken tenders served with your choice of dipping sauce.',
+    price: 7.99,
+    image: 'tenders',
+  },
 ];

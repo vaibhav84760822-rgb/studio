@@ -35,6 +35,12 @@
       "description": "A creamy chocolate milkshake.",
       "imageUrl": "https://images.unsplash.com/photo-1653852883277-c4b4b9e020e5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxjaG9jb2xhdGUlMjBtaWxrc2hha2V8ZW58MHx8fHwxNzU4NTk0Nzc5fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "chocolate milkshake"
+    },
+    {
+      "id": "tenders",
+      "description": "Crispy chicken tenders.",
+      "imageUrl": "https://images.unsplash.com/photo-1605291581926-df4bf7ee3e89?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxjaGlja2VuJTIwdGVuZGVyc3xlbnwwfHx8fDE3NTg2MDg4Nzl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "chicken tenders"
     }
   ]
 }
