@@ -149,7 +149,7 @@ export default function MenuPage() {
                 className="relative"
               >
                 <Card 
-                  className="overflow-hidden transition-all duration-300 ease-in-out hover:shadow-xl hover:scale-[1.02] h-full flex flex-col"
+                  className="overflow-hidden transition-all duration-300 ease-in-out hover:shadow-xl group h-full flex flex-col"
                 >
                   <Link href={`/item/${item.id}`} className="flex-grow flex flex-col cursor-pointer">
                     <CardHeader className="p-0">
