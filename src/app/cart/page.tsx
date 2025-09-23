@@ -64,13 +64,21 @@ export default function CartPage() {
   const finalTotal = subtotal + taxesAndFees - (appliedPromo?.discount || 0);
 
   const handlePlaceOrder = (values: z.infer<typeof deliverySchema>) => {
-    if (finalTotal <= 0 && !appliedPromo) {
+    if (finalTotal < 0) {
       toast({
         title: 'Error',
-        description: 'Cannot place an order with zero total without a promo code.',
+        description: 'Cannot place an order with a negative total.',
         variant: 'destructive'
       });
       return;
+    }
+    if (finalTotal === 0 && !appliedPromo) {
+        toast({
+            title: 'Error',
+            description: 'Cannot place an order with zero total without a promo code.',
+            variant: 'destructive'
+        });
+        return;
     }
     const orderId = Date.now().toString();
     // In a real app, you would save the delivery and payment info with the order
@@ -319,7 +327,7 @@ export default function CartPage() {
                     )}
                   />
 
-                  <Button type="submit" size="lg" className="w-full bg-accent text-accent-foreground hover:bg-accent/90 text-lg py-6 mt-4" disabled={finalTotal <= 0 && appliedPromo !== null}>
+                  <Button type="submit" size="lg" className="w-full bg-accent text-accent-foreground hover:bg-accent/90 text-lg py-6 mt-4" disabled={finalTotal < 0}>
                     {finalTotal <= 0 && appliedPromo !== null ? 'Enjoy your free meal!' : 'Place Order' }
                   </Button>
                 </form>
@@ -331,3 +339,5 @@ export default function CartPage() {
     </div>
   );
 }
+
+    
