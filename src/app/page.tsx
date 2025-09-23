@@ -40,6 +40,7 @@ import { BiteSizedLogo } from '@/components/icons';
 import { Plus, Minus, ShoppingCart, Search } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import type { FoodItem as FoodItemType } from '@/lib/types';
+import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area';
 
 const categories = [
   'All',
@@ -134,11 +135,14 @@ export default function MenuPage() {
       </div>
 
       <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full mb-6">
-        <TabsList className="grid w-full grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 xl:grid-cols-7">
-            {categories.map(category => (
-                <TabsTrigger key={category} value={category}>{category}</TabsTrigger>
-            ))}
-        </TabsList>
+        <ScrollArea className="w-full whitespace-nowrap">
+            <TabsList>
+                {categories.map(category => (
+                    <TabsTrigger key={category} value={category}>{category}</TabsTrigger>
+                ))}
+            </TabsList>
+            <ScrollBar orientation="horizontal" />
+        </ScrollArea>
       </Tabs>
 
 
