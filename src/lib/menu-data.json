@@ -7,7 +7,7 @@
       "description": "A juicy 1/4 lb beef patty with lettuce, tomato, onion, pickles, and our special sauce on a toasted sesame bun.",
       "price": 8.99,
       "image": "burger",
-      "category": "Burgers & Sandwiches",
+      "category": "Food",
       "rating": 4.5,
       "reviews": 213
     },
@@ -17,7 +17,7 @@
       "description": "Classic 12-inch pizza with a rich tomato sauce, mozzarella cheese, and generous pepperoni slices.",
       "price": 12.5,
       "image": "pizza",
-      "category": "Pizza & Flatbreads",
+      "category": "Food",
       "rating": 4.8,
       "reviews": 432
     },
@@ -27,7 +27,7 @@
       "description": "A large basket of our signature crispy, golden-brown french fries, lightly salted.",
       "price": 3.99,
       "image": "fries",
-      "category": "Appetizers & Sides",
+      "category": "Food",
       "rating": 4.2,
       "reviews": 654
     },
@@ -37,7 +37,7 @@
       "description": "A mix of fresh greens, cherry tomatoes, cucumbers, and carrots, with your choice of dressing.",
       "price": 7.25,
       "image": "salad",
-      "category": "Salads & Soups",
+      "category": "Food",
       "rating": 4.1,
       "reviews": 123
     },
@@ -67,7 +67,7 @@
       "description": "Golden-fried chicken tenders served with your choice of dipping sauce.",
       "price": 7.99,
       "image": "tenders",
-      "category": "Appetizers & Sides",
+      "category": "Food",
       "rating": 4.6,
       "reviews": 289
     },
@@ -77,7 +77,7 @@
       "description": "Delicious steamed dumplings filled with seasoned vegetables, served with a tangy dipping sauce.",
       "price": 6.99,
       "image": "momos",
-      "category": "International",
+      "category": "Food",
       "rating": 4.8,
       "reviews": 189
     },
@@ -87,7 +87,7 @@
       "description": "Fresh tuna, spicy mayo, and cucumber rolled in seaweed and rice.",
       "price": 9.5,
       "image": "sushi-roll",
-      "category": "International",
+      "category": "Food",
       "rating": 4.7,
       "reviews": 240
     },
@@ -97,7 +97,7 @@
       "description": "Crispy flatbread topped with fresh mozzarella, tomato sauce, and basil.",
       "price": 10.25,
       "image": "flatbread",
-      "category": "Pizza & Flatbreads",
+      "category": "Food",
       "rating": 4.5,
       "reviews": 198
     },
@@ -107,7 +107,7 @@
       "description": "Grilled chicken, romaine lettuce, parmesan, and Caesar dressing in a soft tortilla.",
       "price": 9.75,
       "image": "chicken-wrap",
-      "category": "Burgers & Sandwiches",
+      "category": "Food",
       "rating": 4.4,
       "reviews": 178
     },
@@ -117,7 +117,7 @@
       "description": "Three soft tacos with seasoned ground beef, lettuce, cheese, and salsa.",
       "price": 8.5,
       "image": "beef-tacos",
-      "category": "International",
+      "category": "Food",
       "rating": 4.6,
       "reviews": 312
     },
@@ -127,7 +127,7 @@
       "description": "A medley of fresh vegetables stir-fried in a savory sauce, served over rice.",
       "price": 11.99,
       "image": "veggie-stir-fry",
-      "category": "Main Courses",
+      "category": "Food",
       "rating": 4.3,
       "reviews": 156
     },
@@ -137,7 +137,7 @@
       "description": "Creamy macaroni and cheese, breaded and fried until golden.",
       "price": 6.5,
       "image": "mac-cheese-bites",
-      "category": "Appetizers & Sides",
+      "category": "Food",
       "rating": 4.5,
       "reviews": 231
     },
@@ -147,7 +147,7 @@
       "description": "Thick-cut onion rings with a crispy beer batter, served with ranch.",
       "price": 5.99,
       "image": "onion-rings",
-      "category": "Appetizers & Sides",
+      "category": "Food",
       "rating": 4.2,
       "reviews": 345
     },
@@ -157,7 +157,7 @@
       "description": "Creamy and rich tomato soup, served with a side of croutons.",
       "price": 4.99,
       "image": "tomato-soup",
-      "category": "Salads & Soups",
+      "category": "Food",
       "rating": 4.1,
       "reviews": 188
     },
@@ -167,7 +167,7 @@
       "description": "A triple-decker sandwich with turkey, bacon, lettuce, tomato, and mayo.",
       "price": 11.5,
       "image": "club-sandwich",
-      "category": "Burgers & Sandwiches",
+      "category": "Food",
       "rating": 4.6,
       "reviews": 298
     },
@@ -177,7 +177,7 @@
       "description": "A classic New York style cheesecake with a graham cracker crust.",
       "price": 6.75,
       "image": "cheesecake",
-      "category": "Desserts",
+      "category": "Food",
       "rating": 4.9,
       "reviews": 512
     },
@@ -207,7 +207,7 @@
       "description": "Toasted baguette with garlic butter and herbs.",
       "price": 4.25,
       "image": "garlic-bread",
-      "category": "Appetizers & Sides",
+      "category": "Food",
       "rating": 4.3,
       "reviews": 310
     },
@@ -217,7 +217,7 @@
       "description": "Crispy fried rolls filled with vegetables and glass noodles.",
       "price": 5.5,
       "image": "spring-rolls",
-      "category": "Appetizers & Sides",
+      "category": "Food",
       "rating": 4.2,
       "reviews": 215
     },
@@ -227,7 +227,7 @@
       "description": "Stir-fried rice noodles with shrimp, tofu, peanuts, and a tangy sauce.",
       "price": 13.99,
       "image": "pad-thai",
-      "category": "International",
+      "category": "Food",
       "rating": 4.7,
       "reviews": 388
     },
@@ -237,7 +237,7 @@
       "description": "Battered and fried cod served with a generous portion of french fries.",
       "price": 14.5,
       "image": "fish-chips",
-      "category": "Main Courses",
+      "category": "Food",
       "rating": 4.5,
       "reviews": 321
     },
@@ -247,7 +247,7 @@
       "description": "A warm brownie topped with vanilla ice cream, chocolate sauce, and nuts.",
       "price": 7.99,
       "image": "brownie-sundae",
-      "category": "Desserts",
+      "category": "Food",
       "rating": 4.8,
       "reviews": 412
     },
@@ -257,7 +257,7 @@
       "description": "Creamy Arborio rice cooked with wild mushrooms and parmesan cheese.",
       "price": 15.25,
       "image": "mushroom-risotto",
-      "category": "Main Courses",
+      "category": "Food",
       "rating": 4.6,
       "reviews": 210
     },
@@ -267,7 +267,7 @@
       "description": "A half-rack of slow-cooked pork ribs smothered in BBQ sauce.",
       "price": 16.99,
       "image": "bbq-ribs",
-      "category": "Main Courses",
+      "category": "Food",
       "rating": 4.7,
       "reviews": 380
     },
@@ -287,7 +287,7 @@
       "description": "A creamy blend of spinach, artichoke hearts, and cheese, served with tortilla chips.",
       "price": 9.25,
       "image": "spinach-dip",
-      "category": "Appetizers & Sides",
+      "category": "Food",
       "rating": 4.6,
       "reviews": 255
     },
@@ -297,7 +297,7 @@
       "description": "Lightly breaded and fried calamari rings, served with a zesty marinara sauce.",
       "price": 11.75,
       "image": "calamari",
-      "category": "Appetizers & Sides",
+      "category": "Food",
       "rating": 4.4,
       "reviews": 190
     },
@@ -307,7 +307,7 @@
       "description": "A rich beef broth with caramelized onions, topped with a toasted crouton and melted Gruyère cheese.",
       "price": 7.5,
       "image": "french-onion-soup",
-      "category": "Salads & Soups",
+      "category": "Food",
       "rating": 4.7,
       "reviews": 220
     },
@@ -317,7 +317,7 @@
       "description": "Tender shrimp sautéed in a garlic butter and white wine sauce, served over linguine.",
       "price": 17.99,
       "image": "shrimp-scampi",
-      "category": "Main Courses",
+      "category": "Food",
       "rating": 4.8,
       "reviews": 290
     },
@@ -327,7 +327,7 @@
       "description": "Fettuccine pasta tossed in a creamy parmesan sauce with grilled chicken breast.",
       "price": 16.5,
       "image": "chicken-alfredo",
-      "category": "Main Courses",
+      "category": "Food",
       "rating": 4.6,
       "reviews": 350
     },
@@ -337,7 +337,7 @@
       "description": "A 12oz New York strip steak, grilled to your liking and served with a side of mashed potatoes.",
       "price": 28.99,
       "image": "ny-strip-steak",
-      "category": "Main Courses",
+      "category": "Food",
       "rating": 4.9,
       "reviews": 420
     },
@@ -347,7 +347,7 @@
       "description": "A fillet of salmon, grilled to perfection and served with asparagus and lemon.",
       "price": 22.5,
       "image": "grilled-salmon",
-      "category": "Main Courses",
+      "category": "Food",
       "rating": 4.7,
       "reviews": 310
     },
@@ -357,7 +357,7 @@
       "description": "A smooth, creamy soup made with rich lobster stock and a hint of sherry.",
       "price": 9.75,
       "image": "lobster-bisque",
-      "category": "Salads & Soups",
+      "category": "Food",
       "rating": 4.8,
       "reviews": 180
     },
@@ -367,7 +367,7 @@
       "description": "A classic Italian dessert with layers of coffee-soaked ladyfingers and mascarpone cheese.",
       "price": 8.5,
       "image": "tiramisu",
-      "category": "Desserts",
+      "category": "Food",
       "rating": 4.9,
       "reviews": 350
     },
@@ -377,7 +377,7 @@
       "description": "A rich chocolate cake with a molten chocolate center, served with a scoop of vanilla ice cream.",
       "price": 8.99,
       "image": "lava-cake",
-      "category": "Desserts",
+      "category": "Food",
       "rating": 4.8,
       "reviews": 390
     },
@@ -407,7 +407,7 @@
       "description": "A dozen crispy chicken wings tossed in your choice of Buffalo, BBQ, or honey garlic sauce.",
       "price": 13.99,
       "image": "chicken-wings",
-      "category": "Appetizers & Sides",
+      "category": "Food",
       "rating": 4.5,
       "reviews": 450
     },
@@ -417,7 +417,7 @@
       "description": "Slow-smoked pulled pork in a tangy BBQ sauce, served on a brioche bun with coleslaw.",
       "price": 12.75,
       "image": "pulled-pork-sandwich",
-      "category": "Burgers & Sandwiches",
+      "category": "Food",
       "rating": 4.6,
       "reviews": 290
     },
@@ -427,7 +427,7 @@
       "description": "Fresh mozzarella, ripe tomatoes, and basil, drizzled with balsamic glaze.",
       "price": 9.5,
       "image": "caprese-salad",
-      "category": "Salads & Soups",
+      "category": "Food",
       "rating": 4.7,
       "reviews": 150
     },
@@ -437,7 +437,7 @@
       "description": "A hearty bowl of ramen noodles in a savory broth, with pork belly, a soft-boiled egg, and nori.",
       "price": 14.5,
       "image": "ramen",
-      "category": "International",
+      "category": "Food",
       "rating": 4.8,
       "reviews": 410
     },
@@ -447,7 +447,7 @@
       "description": "A Vietnamese noodle soup with a fragrant beef broth, rice noodles, and thinly sliced beef.",
       "price": 13.75,
       "image": "pho",
-      "category": "International",
+      "category": "Food",
       "rating": 4.7,
       "reviews": 320
     },
@@ -457,7 +457,7 @@
       "description": "A breaded and deep-fried chicken cutlet, served with tonkatsu sauce and a side of rice.",
       "price": 15.99,
       "image": "chicken-katsu",
-      "category": "International",
+      "category": "Food",
       "rating": 4.6,
       "reviews": 280
     },
@@ -467,7 +467,7 @@
       "description": "French fries topped with cheese curds and a rich gravy.",
       "price": 8.75,
       "image": "poutine",
-      "category": "Appetizers & Sides",
+      "category": "Food",
       "rating": 4.4,
       "reviews": 210
     },
@@ -477,7 +477,7 @@
       "description": "A classic American dessert. A flaky crust filled with warm, spiced apples.",
       "price": 6.99,
       "image": "apple-pie",
-      "category": "Desserts",
+      "category": "Food",
       "rating": 4.7,
       "reviews": 330
     },
@@ -487,7 +487,7 @@
       "description": "A grilled all-beef hot dog on a soft bun, with your choice of toppings.",
       "price": 5.5,
       "image": "hot-dog",
-      "category": "Burgers & Sandwiches",
+      "category": "Food",
       "rating": 4.2,
       "reviews": 180
     },
@@ -497,7 +497,7 @@
       "description": "A large, soft pretzel served with a side of mustard or cheese sauce.",
       "price": 4.75,
       "image": "pretzel",
-      "category": "Appetizers & Sides",
+      "category": "Food",
       "rating": 4.3,
       "reviews": 150
     },
@@ -507,7 +507,7 @@
       "description": "Two scoops of vanilla ice cream, topped with chocolate sauce, whipped cream, and a cherry.",
       "price": 6.5,
       "image": "ice-cream-sundae",
-      "category": "Desserts",
+      "category": "Food",
       "rating": 4.6,
       "reviews": 280
     },
@@ -517,7 +517,7 @@
       "description": "A stack of three fluffy buttermilk pancakes, served with butter and maple syrup.",
       "price": 8.99,
       "image": "pancakes",
-      "category": "Breakfast",
+      "category": "Food",
       "rating": 4.5,
       "reviews": 320
     },
@@ -527,7 +527,7 @@
       "description": "A golden Belgian waffle, served with fresh berries and whipped cream.",
       "price": 9.5,
       "image": "waffles",
-      "category": "Breakfast",
+      "category": "Food",
       "rating": 4.6,
       "reviews": 290
     },
@@ -537,7 +537,7 @@
       "description": "A three-egg omelette with your choice of fillings, served with toast and home fries.",
       "price": 11.25,
       "image": "omelette",
-      "category": "Breakfast",
+      "category": "Food",
       "rating": 4.4,
       "reviews": 250
     },
@@ -587,7 +587,7 @@
       "description": "A buttery, flaky, and freshly baked croissant.",
       "price": 3.5,
       "image": "croissant",
-      "category": "Breakfast",
+      "category": "Food",
       "rating": 4.7,
       "reviews": 380
     },
@@ -597,7 +597,7 @@
       "description": "A toasted bagel of your choice, served with a generous spread of cream cheese.",
       "price": 4.5,
       "image": "bagel-cream-cheese",
-      "category": "Breakfast",
+      "category": "Food",
       "rating": 4.5,
       "reviews": 280
     },
@@ -607,7 +607,7 @@
       "description": "Toasted artisan bread topped with mashed avocado, red pepper flakes, and a sprinkle of sea salt.",
       "price": 8.75,
       "image": "avocado-toast",
-      "category": "Breakfast",
+      "category": "Food",
       "rating": 4.6,
       "reviews": 310
     },
@@ -617,7 +617,7 @@
       "description": "A freshly baked muffin, available in blueberry, chocolate chip, or bran.",
       "price": 3.75,
       "image": "muffin",
-      "category": "Breakfast",
+      "category": "Food",
       "rating": 4.3,
       "reviews": 180
     },
@@ -627,7 +627,7 @@
       "description": "A warm, gooey cinnamon roll topped with a sweet cream cheese frosting.",
       "price": 4.99,
       "image": "cinnamon-roll",
-      "category": "Desserts",
+      "category": "Food",
       "rating": 4.8,
       "reviews": 350
     },
@@ -637,7 +637,7 @@
       "description": "A classic glazed donut, light and fluffy.",
       "price": 2.5,
       "image": "donut",
-      "category": "Desserts",
+      "category": "Food",
       "rating": 4.4,
       "reviews": 250
     },
@@ -657,7 +657,7 @@
       "description": "Pan-fried Japanese dumplings filled with pork and vegetables.",
       "price": 7.99,
       "image": "gyoza",
-      "category": "International",
+      "category": "Food",
       "rating": 4.6,
       "reviews": 220
     },
@@ -667,7 +667,7 @@
       "description": "Steamed soybeans, lightly salted.",
       "price": 4.99,
       "image": "edamame",
-      "category": "Appetizers & Sides",
+      "category": "Food",
       "rating": 4.3,
       "reviews": 180
     },
@@ -677,7 +677,7 @@
       "description": "A flavorful Indian rice dish with chicken or vegetables, and aromatic spices.",
       "price": 15.5,
       "image": "biryani",
-      "category": "International",
+      "category": "Food",
       "rating": 4.8,
       "reviews": 420
     },
@@ -687,7 +687,7 @@
       "description": "A crispy fried pastry filled with spiced potatoes and peas.",
       "price": 4.5,
       "image": "samosa",
-      "category": "International",
+      "category": "Food",
       "rating": 4.5,
       "reviews": 280
     },
@@ -697,7 +697,7 @@
       "description": "Tender chicken in a creamy, spiced tomato sauce, served with naan bread.",
       "price": 16.75,
       "image": "butter-chicken",
-      "category": "International",
+      "category": "Food",
       "rating": 4.9,
       "reviews": 510
     },
@@ -707,7 +707,7 @@
       "description": "A soft and fluffy Indian flatbread, perfect for dipping.",
       "price": 3,
       "image": "naan-bread",
-      "category": "Appetizers & Sides",
+      "category": "Food",
       "rating": 4.6,
       "reviews": 320
     },
@@ -717,7 +717,7 @@
       "description": "Crispy falafel balls, hummus, and fresh vegetables in a warm pita bread.",
       "price": 9.99,
       "image": "falafel-wrap",
-      "category": "International",
+      "category": "Food",
       "rating": 4.5,
       "reviews": 250
     },
@@ -727,7 +727,7 @@
       "description": "A smooth and creamy hummus, served with warm pita bread.",
       "price": 6.5,
       "image": "hummus-pita",
-      "category": "Appetizers & Sides",
+      "category": "Food",
       "rating": 4.4,
       "reviews": 210
     },
@@ -737,7 +737,7 @@
       "description": "Thinly sliced lamb and beef, served in a pita with tzatziki sauce, tomatoes, and onions.",
       "price": 10.5,
       "image": "gyro",
-      "category": "International",
+      "category": "Food",
       "rating": 4.6,
       "reviews": 290
     },
@@ -747,7 +747,7 @@
       "description": "Grilled skewers of marinated chicken or beef, served with rice and a side salad.",
       "price": 14.99,
       "image": "kebab",
-      "category": "Main Courses",
+      "category": "Food",
       "rating": 4.7,
       "reviews": 310
     },
@@ -757,7 +757,7 @@
       "description": "Layers of pasta, rich meat sauce, and melted cheese, baked to perfection.",
       "price": 15.75,
       "image": "lasagna",
-      "category": "Main Courses",
+      "category": "Food",
       "rating": 4.8,
       "reviews": 380
     },
@@ -767,7 +767,7 @@
       "description": "Classic spaghetti with homemade meatballs in a zesty marinara sauce.",
       "price": 14.5,
       "image": "spaghetti-meatballs",
-      "category": "Main Courses",
+      "category": "Food",
       "rating": 4.5,
       "reviews": 320
     },
@@ -777,7 +777,7 @@
       "description": "A creamy New England-style clam chowder, served in a bread bowl.",
       "price": 8.99,
       "image": "clam-chowder",
-      "category": "Salads & Soups",
+      "category": "Food",
       "rating": 4.6,
       "reviews": 210
     },
@@ -787,7 +787,7 @@
       "description": "A mountain of tortilla chips topped with melted cheese, jalapeños, salsa, and sour cream.",
       "price": 12.5,
       "image": "nachos",
-      "category": "Appetizers & Sides",
+      "category": "Food",
       "rating": 4.4,
       "reviews": 290
     },
@@ -797,7 +797,7 @@
       "description": "A grilled tortilla filled with cheese, and your choice of chicken or beef.",
       "price": 10.99,
       "image": "quesadilla",
-      "category": "International",
+      "category": "Food",
       "rating": 4.5,
       "reviews": 260
     },
@@ -807,7 +807,7 @@
       "description": "A large flour tortilla filled with rice, beans, cheese, and your choice of meat.",
       "price": 11.99,
       "image": "burrito",
-      "category": "International",
+      "category": "Food",
       "rating": 4.6,
       "reviews": 340
     },
@@ -817,7 +817,7 @@
       "description": "Fried dough pastries, coated in cinnamon sugar and served with a chocolate dipping sauce.",
       "price": 6.75,
       "image": "churros",
-      "category": "Desserts",
+      "category": "Food",
       "rating": 4.7,
       "reviews": 310
     },
@@ -827,7 +827,7 @@
       "description": "A scoop of authentic Italian ice cream, available in various flavors.",
       "price": 5.25,
       "image": "gelato",
-      "category": "Desserts",
+      "category": "Food",
       "rating": 4.8,
       "reviews": 280
     },
@@ -837,7 +837,7 @@
       "description": "A selection of delicate French macarons with assorted fillings.",
       "price": 7.5,
       "image": "macarons",
-      "category": "Desserts",
+      "category": "Food",
       "rating": 4.9,
       "reviews": 350
     },
@@ -847,7 +847,7 @@
       "description": "A crispy pastry shell filled with a sweet and creamy ricotta cheese filling.",
       "price": 5.5,
       "image": "cannoli",
-      "category": "Desserts",
+      "category": "Food",
       "rating": 4.7,
       "reviews": 260
     },
@@ -857,7 +857,7 @@
       "description": "Two golden-brown crab cakes, served with a zesty remoulade sauce.",
       "price": 14.75,
       "image": "crab-cakes",
-      "category": "Appetizers & Sides",
+      "category": "Food",
       "rating": 4.6,
       "reviews": 230
     },
@@ -867,7 +867,7 @@
       "description": "Three soft tacos filled with grilled fish, cabbage slaw, and a creamy chipotle sauce.",
       "price": 13.5,
       "image": "fish-tacos",
-      "category": "International",
+      "category": "Food",
       "rating": 4.7,
       "reviews": 290
     },
@@ -877,7 +877,7 @@
       "description": "A toasted roll filled with chilled lobster meat, lightly tossed in mayonnaise.",
       "price": 24.99,
       "image": "lobster-roll",
-      "category": "Burgers & Sandwiches",
+      "category": "Food",
       "rating": 4.8,
       "reviews": 320
     },
@@ -887,7 +887,7 @@
       "description": "A half-dozen fresh oysters, served on the half shell with lemon and cocktail sauce.",
       "price": 18.99,
       "image": "oysters",
-      "category": "Appetizers & Sides",
+      "category": "Food",
       "rating": 4.5,
       "reviews": 180
     },
@@ -897,7 +897,7 @@
       "description": "A refreshing mix of raw fish marinated in lime juice, with onions, cilantro, and chili peppers.",
       "price": 13.25,
       "image": "ceviche",
-      "category": "Appetizers & Sides",
+      "category": "Food",
       "rating": 4.6,
       "reviews": 160
     },
@@ -907,7 +907,7 @@
       "description": "A traditional Spanish rice dish with saffron, seafood, and chorizo.",
       "price": 26.5,
       "image": "paella",
-      "category": "International",
+      "category": "Food",
       "rating": 4.8,
       "reviews": 310
     },
@@ -917,7 +917,7 @@
       "description": "A selection of bite-sized steamed or fried dumplings, buns, and rolls.",
       "price": 12.99,
       "image": "dim-sum",
-      "category": "International",
+      "category": "Food",
       "rating": 4.7,
       "reviews": 280
     },
@@ -927,7 +927,7 @@
       "description": "Thinly sliced marinated beef, grilled at your table and served with a variety of side dishes.",
       "price": 29.99,
       "image": "korean-bbq",
-      "category": "International",
+      "category": "Food",
       "rating": 4.9,
       "reviews": 450
     },
@@ -937,7 +937,7 @@
       "description": "A Korean rice bowl with assorted vegetables, beef, a fried egg, and a spicy gochujang sauce.",
       "price": 15.5,
       "image": "bibimbap",
-      "category": "International",
+      "category": "Food",
       "rating": 4.7,
       "reviews": 320
     },
@@ -947,7 +947,7 @@
       "description": "A savory and spicy fried rice made with kimchi, topped with a fried egg.",
       "price": 13.99,
       "image": "kimchi-fried-rice",
-      "category": "International",
+      "category": "Food",
       "rating": 4.6,
       "reviews": 290
     },
@@ -957,7 +957,7 @@
       "description": "A Vietnamese sandwich on a crispy baguette, with grilled pork, pickled vegetables, and cilantro.",
       "price": 9.75,
       "image": "banh-mi",
-      "category": "International",
+      "category": "Food",
       "rating": 4.7,
       "reviews": 260
     },
@@ -967,7 +967,7 @@
       "description": "A rich and aromatic Thai green curry with chicken or vegetables, served with jasmine rice.",
       "price": 16.25,
       "image": "curry",
-      "category": "International",
+      "category": "Food",
       "rating": 4.8,
       "reviews": 380
     },
@@ -977,7 +977,7 @@
       "description": "A hot and sour Thai soup with shrimp, mushrooms, lemongrass, and galangal.",
       "price": 7.99,
       "image": "tom-yum-soup",
-      "category": "International",
+      "category": "Food",
       "rating": 4.6,
       "reviews": 210
     },
@@ -987,7 +987,7 @@
       "description": "Grilled skewers of marinated chicken or beef, served with a peanut dipping sauce.",
       "price": 9.5,
       "image": "satay",
-      "category": "International",
+      "category": "Food",
       "rating": 4.7,
       "reviews": 240
     },
@@ -997,7 +997,7 @@
       "description": "Baked or fried pastries filled with a savory mixture of beef, chicken, or cheese.",
       "price": 8.5,
       "image": "empanadas",
-      "category": "International",
+      "category": "Food",
       "rating": 4.5,
       "reviews": 220
     },
@@ -1007,7 +1007,7 @@
       "description": "A cornmeal patty, grilled and filled with cheese, avocado, and your choice of meat.",
       "price": 9.25,
       "image": "arepas",
-      "category": "International",
+      "category": "Food",
       "rating": 4.6,
       "reviews": 200
     },
@@ -1017,7 +1017,7 @@
       "description": "Steamed corn dough filled with a savory mixture of meat or cheese, wrapped in a corn husk.",
       "price": 7.75,
       "image": "tamales",
-      "category": "International",
+      "category": "Food",
       "rating": 4.4,
       "reviews": 180
     },
@@ -1027,7 +1027,7 @@
       "description": "A hearty Creole stew with a rich, dark roux, sausage, chicken, and shrimp, served over rice.",
       "price": 17.5,
       "image": "gumbo",
-      "category": "Main Courses",
+      "category": "Food",
       "rating": 4.8,
       "reviews": 350
     },
@@ -1037,7 +1037,7 @@
       "description": "A spicy Louisiana rice dish with chicken, sausage, and shrimp.",
       "price": 16.99,
       "image": "jambalaya",
-      "category": "Main Courses",
+      "category": "Food",
       "rating": 4.7,
       "reviews": 310
     },
@@ -1047,7 +1047,7 @@
       "description": "A sweet and crumbly cornbread, served warm with a side of honey butter.",
       "price": 4.25,
       "image": "cornbread",
-      "category": "Appetizers & Sides",
+      "category": "Food",
       "rating": 4.5,
       "reviews": 250
     },
@@ -1057,7 +1057,7 @@
       "description": "A crispy and juicy piece of fried chicken, seasoned to perfection.",
       "price": 6.99,
       "image": "fried-chicken",
-      "category": "Main Courses",
+      "category": "Food",
       "rating": 4.6,
       "reviews": 420
     },
@@ -1067,7 +1067,7 @@
       "description": "Creamy and buttery mashed potatoes, served with a rich gravy.",
       "price": 4.5,
       "image": "mashed-potatoes",
-      "category": "Appetizers & Sides",
+      "category": "Food",
       "rating": 4.3,
       "reviews": 310
     },
@@ -1077,7 +1077,7 @@
       "description": "A classic side dish of shredded cabbage and carrots in a creamy dressing.",
       "price": 3.75,
       "image": "coleslaw",
-      "category": "Appetizers & Sides",
+      "category": "Food",
       "rating": 4.1,
       "reviews": 190
     },
@@ -1087,7 +1087,7 @@
       "description": "A cold pasta salad with macaroni, mayonnaise, and diced vegetables.",
       "price": 4.25,
       "image": "macaroni-salad",
-      "category": "Salads & Soups",
+      "category": "Food",
       "rating": 4.2,
       "reviews": 160
     },
@@ -1097,7 +1097,7 @@
       "description": "A classic American side dish with boiled potatoes, mayonnaise, and herbs.",
       "price": 4.5,
       "image": "potato-salad",
-      "category": "Salads & Soups",
+      "category": "Food",
       "rating": 4.3,
       "reviews": 180
     },
@@ -1107,7 +1107,7 @@
       "description": "A simple yet satisfying sandwich with melted cheese between two slices of grilled bread.",
       "price": 7.5,
       "image": "grilled-cheese-sandwich",
-      "category": "Burgers & Sandwiches",
+      "category": "Food",
       "rating": 4.5,
       "reviews": 280
     },
@@ -1117,7 +1117,7 @@
       "description": "A classic sandwich with bacon, lettuce, and tomato on toasted bread.",
       "price": 9.25,
       "image": "blt-sandwich",
-      "category": "Burgers & Sandwiches",
+      "category": "Food",
       "rating": 4.6,
       "reviews": 250
     },
@@ -1127,7 +1127,7 @@
       "description": "A warm and cheesy sandwich with tuna salad and melted cheese on grilled bread.",
       "price": 9.75,
       "image": "tuna-melt",
-      "category": "Burgers & Sandwiches",
+      "category": "Food",
       "rating": 4.4,
       "reviews": 210
     },
@@ -1137,7 +1137,7 @@
       "description": "A classic deli sandwich with corned beef, Swiss cheese, sauerkraut, and Russian dressing on rye bread.",
       "price": 12.5,
       "image": "reuben-sandwich",
-      "category": "Burgers & Sandwiches",
+      "category": "Food",
       "rating": 4.7,
       "reviews": 290
     },
@@ -1147,7 +1147,7 @@
       "description": "A sandwich with thinly sliced beef, melted cheese, and grilled onions on a long roll.",
       "price": 13.25,
       "image": "philly-cheesesteak",
-      "category": "Burgers & Sandwiches",
+      "category": "Food",
       "rating": 4.8,
       "reviews": 350
     },
@@ -1157,7 +1157,7 @@
       "description": "A submarine sandwich with meatballs, marinara sauce, and melted mozzarella cheese.",
       "price": 11.99,
       "image": "meatball-sub",
-      "category": "Burgers & Sandwiches",
+      "category": "Food",
       "rating": 4.6,
       "reviews": 280
     },
@@ -1167,7 +1167,7 @@
       "description": "A breaded chicken cutlet topped with marinara sauce and melted cheese, served with a side of pasta.",
       "price": 17.25,
       "image": "chicken-parmesan",
-      "category": "Main Courses",
+      "category": "Food",
       "rating": 4.7,
       "reviews": 390
     },
@@ -1177,7 +1177,7 @@
       "description": "Breaded and fried eggplant slices, topped with marinara sauce and melted cheese.",
       "price": 15.5,
       "image": "eggplant-parmesan",
-      "category": "Main Courses",
+      "category": "Food",
       "rating": 4.5,
       "reviews": 260
     },
@@ -1187,7 +1187,7 @@
       "description": "Bell peppers filled with a savory mixture of rice, ground beef, and spices.",
       "price": 14.75,
       "image": "stuffed-bell-peppers",
-      "category": "Main Courses",
+      "category": "Food",
       "rating": 4.4,
       "reviews": 220
     },
@@ -1197,7 +1197,7 @@
       "description": "A savory pie with a filling of ground lamb and vegetables, topped with a layer of mashed potatoes.",
       "price": 15.99,
       "image": "shepherds-pie",
-      "category": "Main Courses",
+      "category": "Food",
       "rating": 4.6,
       "reviews": 290
     },
@@ -1207,7 +1207,7 @@
       "description": "A creamy filling of chicken and vegetables in a flaky pie crust.",
       "price": 14.5,
       "image": "chicken-pot-pie",
-      "category": "Main Courses",
+      "category": "Food",
       "rating": 4.7,
       "reviews": 310
     },
@@ -1217,7 +1217,7 @@
       "description": "A hearty stew with tender chunks of beef, potatoes, carrots, and a rich gravy.",
       "price": 16.25,
       "image": "beef-stew",
-      "category": "Main Courses",
+      "category": "Food",
       "rating": 4.8,
       "reviews": 340
     },
@@ -1227,7 +1227,7 @@
       "description": "A spicy stew with ground beef, beans, tomatoes, and chili peppers.",
       "price": 13.75,
       "image": "chili",
-      "category": "Main Courses",
+      "category": "Food",
       "rating": 4.5,
       "reviews": 280
     },
@@ -1237,7 +1237,7 @@
       "description": "A thick and hearty soup made from split peas, with chunks of ham.",
       "price": 7.5,
       "image": "split-pea-soup",
-      "category": "Salads & Soups",
+      "category": "Food",
       "rating": 4.3,
       "reviews": 150
     },
@@ -1247,7 +1247,7 @@
       "description": "A hearty Italian soup with a variety of vegetables, beans, and pasta in a tomato-based broth.",
       "price": 7.25,
       "image": "minestrone-soup",
-      "category": "Salads & Soups",
+      "category": "Food",
       "rating": 4.4,
       "reviews": 170
     },
@@ -1257,7 +1257,7 @@
       "description": "A cold Spanish soup made from a blend of fresh vegetables.",
       "price": 6.99,
       "image": "gazpacho",
-      "category": "Salads & Soups",
+      "category": "Food",
       "rating": 4.2,
       "reviews": 120
     },
@@ -1267,7 +1267,7 @@
       "description": "Toasted bread topped with a mixture of fresh tomatoes, garlic, basil, and olive oil.",
       "price": 8.25,
       "image": "bruschetta",
-      "category": "Appetizers & Sides",
+      "category": "Food",
       "rating": 4.6,
       "reviews": 230
     },
@@ -1277,7 +1277,7 @@
       "description": "A beautiful and delicious tart with a pastry crust, a creamy filling, and a colorful arrangement of fresh fruits.",
       "price": 7.99,
       "image": "fruit-tart",
-      "category": "Desserts",
+      "category": "Food",
       "rating": 4.8,
       "reviews": 310
     }
