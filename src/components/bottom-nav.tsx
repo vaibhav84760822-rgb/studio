@@ -21,19 +21,21 @@ export default function BottomNav() {
   const { itemCount, latestOrderId } = useCart();
 
   const handleOrdersClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
     if (!latestOrderId) {
-      e.preventDefault();
       toast({
         title: 'No Orders Yet',
         description: 'You can see your order status here after placing an order.',
       });
       router.push('/cart');
+    } else {
+      router.push(`/order/${latestOrderId}`);
     }
   };
   
   const getHref = (href: string) => {
     if (href === '/order/latest') {
-      return latestOrderId ? `/order/${latestOrderId}` : '/cart';
+      return latestOrderId ? `/order/${latestOrderId}` : '#';
     }
     return href;
   };
@@ -44,7 +46,10 @@ export default function BottomNav() {
         {navItems.map(({ href, icon: Icon, label }) => {
           const finalHref = getHref(href);
           const isOrderLink = href === '/order/latest';
-          const isActive = (href === '/' && pathname === '/') || (href !== '/' && pathname.startsWith(href.split('/latest')[0]));
+          const isActive = 
+            (href === '/' && pathname === '/') ||
+            (href === '/cart' && pathname === '/cart') ||
+            (isOrderLink && pathname.startsWith('/order/'));
 
           return (
             <Link
