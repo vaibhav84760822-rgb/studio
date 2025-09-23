@@ -36,7 +36,7 @@ import { menuData } from '@/lib/menu-data';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { useCart } from '@/context/cart-context';
 import { BiteSizedLogo } from '@/components/icons';
-import { Plus, Minus, ShoppingCart } from 'lucide-react';
+import { Plus, Minus, ShoppingCart, Search } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import type { FoodItem as FoodItemType } from '@/lib/types';
 
@@ -49,6 +49,7 @@ export default function MenuPage() {
   const [loginStep, setLoginStep] = useState<'phone' | 'otp'>('phone');
   const [phoneNumber, setPhoneNumber] = useState('');
   const [otp, setOtp] = useState('');
+  const [searchTerm, setSearchTerm] = useState('');
   const { toast } = useToast();
 
   const handleOpenSheet = (item: FoodItemType) => {
@@ -98,6 +99,11 @@ export default function MenuPage() {
     });
   };
 
+  const filteredMenu = menuData.filter(item =>
+    item.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+    item.description.toLowerCase().includes(searchTerm.toLowerCase())
+  );
+
   return (
     <div className="p-4">
       <header className="flex items-center justify-between mb-6">
@@ -107,13 +113,26 @@ export default function MenuPage() {
         </h1>
         <Button variant="outline" onClick={handleOpenLoginDialog}>Sign In</Button>
       </header>
+
+      <div className="relative mb-6">
+        <Input
+          type="text"
+          placeholder="Search menu..."
+          className="pl-10"
+          value={searchTerm}
+          onChange={(e) => setSearchTerm(e.target.value)}
+        />
+        <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+      </div>
+
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
         <AnimatePresence>
-          {menuData.map((item, index) => {
+          {filteredMenu.map((item, index) => {
             const placeholder = PlaceHolderImages.find(p => p.id === item.image);
             return (
               <motion.div
                 key={item.id}
+                layout
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.3, delay: index * 0.05 }}
@@ -154,6 +173,12 @@ export default function MenuPage() {
           })}
         </AnimatePresence>
       </div>
+
+      {filteredMenu.length === 0 && (
+        <div className="text-center py-12">
+          <p className="text-lg font-semibold text-muted-foreground">No items match your search.</p>
+        </div>
+      )}
 
       <Sheet open={!!selectedItem} onOpenChange={handleCloseSheet}>
         <SheetContent className="flex flex-col">
