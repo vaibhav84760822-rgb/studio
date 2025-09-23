@@ -121,11 +121,22 @@ export default function MenuPage() {
   };
 
   const filteredMenu = menuData.filter(item => {
-    const isInSelectedCategory = activeTab === 'All' || item.category === activeTab || (activeTab === 'Favorites' && isFavorite(item.id));
     const matchesSearchTerm = item.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    item.description.toLowerCase().includes(searchTerm.toLowerCase());
+                              item.description.toLowerCase().includes(searchTerm.toLowerCase());
 
-    return isInSelectedCategory && matchesSearchTerm;
+    if (!matchesSearchTerm) {
+      return false;
+    }
+
+    if (activeTab === 'All') {
+      return true;
+    }
+    
+    if (activeTab === 'Favorites') {
+      return isFavorite(item.id);
+    }
+
+    return item.category === activeTab;
   });
 
   return (
