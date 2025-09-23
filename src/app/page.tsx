@@ -32,6 +32,7 @@ import {
   SheetTitle,
 } from '@/components/ui/sheet';
 import { Textarea } from '@/components/ui/textarea';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { menuData } from '@/lib/menu-data';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { useCart } from '@/context/cart-context';
@@ -39,6 +40,11 @@ import { BiteSizedLogo } from '@/components/icons';
 import { Plus, Minus, ShoppingCart, Search } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import type { FoodItem as FoodItemType } from '@/lib/types';
+
+const categories = [
+  'All',
+  ...new Set(menuData.map(item => item.category)),
+];
 
 export default function MenuPage() {
   const [selectedItem, setSelectedItem] = useState<FoodItemType | null>(null);
@@ -51,6 +57,7 @@ export default function MenuPage() {
   const [otp, setOtp] = useState('');
   const [searchTerm, setSearchTerm] = useState('');
   const { toast } = useToast();
+  const [activeTab, setActiveTab] = useState('All');
 
   const handleOpenSheet = (item: FoodItemType) => {
     setSelectedItem(item);
@@ -100,8 +107,9 @@ export default function MenuPage() {
   };
 
   const filteredMenu = menuData.filter(item =>
-    item.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    item.description.toLowerCase().includes(searchTerm.toLowerCase())
+    (activeTab === 'All' || item.category === activeTab) &&
+    (item.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+    item.description.toLowerCase().includes(searchTerm.toLowerCase()))
   );
 
   return (
@@ -124,6 +132,15 @@ export default function MenuPage() {
         />
         <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
       </div>
+
+      <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full mb-6">
+        <TabsList className="grid w-full grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 xl:grid-cols-7">
+            {categories.map(category => (
+                <TabsTrigger key={category} value={category}>{category}</TabsTrigger>
+            ))}
+        </TabsList>
+      </Tabs>
+
 
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
         <AnimatePresence>

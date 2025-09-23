@@ -1,3 +1,4 @@
+
 {
   "menuData": [
     {
@@ -5,896 +6,1024 @@
       "name": "Classic Burger",
       "description": "A juicy 1/4 lb beef patty with lettuce, tomato, onion, pickles, and our special sauce on a toasted sesame bun.",
       "price": 8.99,
-      "image": "burger"
+      "image": "burger",
+      "category": "Burgers & Sandwiches"
     },
     {
       "id": "2",
       "name": "Pepperoni Pizza",
       "description": "Classic 12-inch pizza with a rich tomato sauce, mozzarella cheese, and generous pepperoni slices.",
       "price": 12.5,
-      "image": "pizza"
+      "image": "pizza",
+      "category": "Pizza & Flatbreads"
     },
     {
       "id": "3",
       "name": "Golden Fries",
       "description": "A large basket of our signature crispy, golden-brown french fries, lightly salted.",
       "price": 3.99,
-      "image": "fries"
+      "image": "fries",
+      "category": "Appetizers & Sides"
     },
     {
       "id": "4",
       "name": "Garden Salad",
       "description": "A mix of fresh greens, cherry tomatoes, cucumbers, and carrots, with your choice of dressing.",
       "price": 7.25,
-      "image": "salad"
+      "image": "salad",
+      "category": "Salads & Soups"
     },
     {
       "id": "5",
       "name": "Fizzy Soda",
       "description": "Choose from a selection of popular sodas to quench your thirst.",
       "price": 1.99,
-      "image": "soda"
+      "image": "soda",
+      "category": "Drinks"
     },
     {
       "id": "6",
       "name": "Chocolate Milkshake",
       "description": "A thick and creamy milkshake made with real ice cream and rich chocolate syrup, topped with whipped cream.",
       "price": 5.49,
-      "image": "milkshake"
+      "image": "milkshake",
+      "category": "Drinks"
     },
     {
       "id": "7",
       "name": "Crispy Chicken Tenders",
       "description": "Golden-fried chicken tenders served with your choice of dipping sauce.",
       "price": 7.99,
-      "image": "tenders"
+      "image": "tenders",
+      "category": "Appetizers & Sides"
     },
     {
       "id": "8",
       "name": "Steamed Momos",
       "description": "Delicious steamed dumplings filled with seasoned vegetables, served with a tangy dipping sauce.",
       "price": 6.99,
-      "image": "momos"
+      "image": "momos",
+      "category": "International"
     },
     {
       "id": "9",
       "name": "Spicy Tuna Roll",
       "description": "Fresh tuna, spicy mayo, and cucumber rolled in seaweed and rice.",
       "price": 9.5,
-      "image": "sushi-roll"
+      "image": "sushi-roll",
+      "category": "International"
     },
     {
       "id": "10",
       "name": "Margherita Flatbread",
       "description": "Crispy flatbread topped with fresh mozzarella, tomato sauce, and basil.",
       "price": 10.25,
-      "image": "flatbread"
+      "image": "flatbread",
+      "category": "Pizza & Flatbreads"
     },
     {
       "id": "11",
       "name": "Chicken Caesar Wrap",
       "description": "Grilled chicken, romaine lettuce, parmesan, and Caesar dressing in a soft tortilla.",
       "price": 9.75,
-      "image": "chicken-wrap"
+      "image": "chicken-wrap",
+      "category": "Burgers & Sandwiches"
     },
     {
       "id": "12",
       "name": "Beef Tacos",
       "description": "Three soft tacos with seasoned ground beef, lettuce, cheese, and salsa.",
       "price": 8.5,
-      "image": "beef-tacos"
+      "image": "beef-tacos",
+      "category": "International"
     },
     {
       "id": "13",
       "name": "Veggie Stir-Fry",
       "description": "A medley of fresh vegetables stir-fried in a savory sauce, served over rice.",
       "price": 11.99,
-      "image": "veggie-stir-fry"
+      "image": "veggie-stir-fry",
+      "category": "Main Courses"
     },
     {
       "id": "14",
       "name": "Mac & Cheese Bites",
       "description": "Creamy macaroni and cheese, breaded and fried until golden.",
       "price": 6.5,
-      "image": "mac-cheese-bites"
+      "image": "mac-cheese-bites",
+      "category": "Appetizers & Sides"
     },
     {
       "id": "15",
       "name": "Onion Rings",
       "description": "Thick-cut onion rings with a crispy beer batter, served with ranch.",
       "price": 5.99,
-      "image": "onion-rings"
+      "image": "onion-rings",
+      "category": "Appetizers & Sides"
     },
     {
       "id": "16",
       "name": "Tomato Soup",
       "description": "Creamy and rich tomato soup, served with a side of croutons.",
       "price": 4.99,
-      "image": "tomato-soup"
+      "image": "tomato-soup",
+      "category": "Salads & Soups"
     },
     {
       "id": "17",
       "name": "Club Sandwich",
       "description": "A triple-decker sandwich with turkey, bacon, lettuce, tomato, and mayo.",
       "price": 11.5,
-      "image": "club-sandwich"
+      "image": "club-sandwich",
+      "category": "Burgers & Sandwiches"
     },
     {
       "id": "18",
       "name": "Cheesecake Slice",
       "description": "A classic New York style cheesecake with a graham cracker crust.",
       "price": 6.75,
-      "image": "cheesecake"
+      "image": "cheesecake",
+      "category": "Desserts"
     },
     {
       "id": "19",
       "name": "Iced Coffee",
       "description": "Chilled coffee served over ice, with your choice of milk and sweetener.",
       "price": 3.5,
-      "image": "iced-coffee"
+      "image": "iced-coffee",
+      "category": "Drinks"
     },
     {
       "id": "20",
       "name": "Mango Lassi",
       "description": "A refreshing yogurt-based drink blended with sweet mangoes.",
       "price": 4.75,
-      "image": "mango-lassi"
+      "image": "mango-lassi",
+      "category": "Drinks"
     },
     {
       "id": "21",
       "name": "Garlic Bread",
       "description": "Toasted baguette with garlic butter and herbs.",
       "price": 4.25,
-      "image": "garlic-bread"
+      "image": "garlic-bread",
+      "category": "Appetizers & Sides"
     },
     {
       "id": "22",
       "name": "Spring Rolls",
       "description": "Crispy fried rolls filled with vegetables and glass noodles.",
       "price": 5.5,
-      "image": "spring-rolls"
+      "image": "spring-rolls",
+      "category": "Appetizers & Sides"
     },
     {
       "id": "23",
       "name": "Pad Thai",
       "description": "Stir-fried rice noodles with shrimp, tofu, peanuts, and a tangy sauce.",
       "price": 13.99,
-      "image": "pad-thai"
+      "image": "pad-thai",
+      "category": "International"
     },
     {
       "id": "24",
       "name": "Fish and Chips",
       "description": "Battered and fried cod served with a generous portion of french fries.",
       "price": 14.5,
-      "image": "fish-chips"
+      "image": "fish-chips",
+      "category": "Main Courses"
     },
     {
       "id": "25",
       "name": "Brownie Sundae",
       "description": "A warm brownie topped with vanilla ice cream, chocolate sauce, and nuts.",
       "price": 7.99,
-      "image": "brownie-sundae"
+      "image": "brownie-sundae",
+      "category": "Desserts"
     },
     {
       "id": "26",
       "name": "Mushroom Risotto",
       "description": "Creamy Arborio rice cooked with wild mushrooms and parmesan cheese.",
       "price": 15.25,
-      "image": "mushroom-risotto"
+      "image": "mushroom-risotto",
+      "category": "Main Courses"
     },
     {
       "id": "27",
       "name": "BBQ Ribs",
       "description": "A half-rack of slow-cooked pork ribs smothered in BBQ sauce.",
       "price": 16.99,
-      "image": "bbq-ribs"
+      "image": "bbq-ribs",
+      "category": "Main Courses"
     },
     {
       "id": "28",
       "name": "Fresh Lemonade",
       "description": "House-made lemonade, perfectly sweet and tart.",
       "price": 2.99,
-      "image": "lemonade"
+      "image": "lemonade",
+      "category": "Drinks"
     },
     {
       "id": "29",
       "name": "Spinach Artichoke Dip",
       "description": "A creamy blend of spinach, artichoke hearts, and cheese, served with tortilla chips.",
       "price": 9.25,
-      "image": "spinach-dip"
+      "image": "spinach-dip",
+      "category": "Appetizers & Sides"
     },
     {
       "id": "30",
       "name": "Calamari",
       "description": "Lightly breaded and fried calamari rings, served with a zesty marinara sauce.",
       "price": 11.75,
-      "image": "calamari"
+      "image": "calamari",
+      "category": "Appetizers & Sides"
     },
     {
       "id": "31",
       "name": "French Onion Soup",
       "description": "A rich beef broth with caramelized onions, topped with a toasted crouton and melted Gruyère cheese.",
       "price": 7.5,
-      "image": "french-onion-soup"
+      "image": "french-onion-soup",
+      "category": "Salads & Soups"
     },
     {
       "id": "32",
       "name": "Shrimp Scampi",
       "description": "Tender shrimp sautéed in a garlic butter and white wine sauce, served over linguine.",
       "price": 17.99,
-      "image": "shrimp-scampi"
+      "image": "shrimp-scampi",
+      "category": "Main Courses"
     },
     {
       "id": "33",
       "name": "Chicken Alfredo",
       "description": "Fettuccine pasta tossed in a creamy parmesan sauce with grilled chicken breast.",
       "price": 16.5,
-      "image": "chicken-alfredo"
+      "image": "chicken-alfredo",
+      "category": "Main Courses"
     },
     {
       "id": "34",
       "name": "New York Strip Steak",
       "description": "A 12oz New York strip steak, grilled to your liking and served with a side of mashed potatoes.",
       "price": 28.99,
-      "image": "ny-strip-steak"
+      "image": "ny-strip-steak",
+      "category": "Main Courses"
     },
     {
       "id": "35",
       "name": "Grilled Salmon",
       "description": "A fillet of salmon, grilled to perfection and served with asparagus and lemon.",
       "price": 22.5,
-      "image": "grilled-salmon"
+      "image": "grilled-salmon",
+      "category": "Main Courses"
     },
     {
       "id": "36",
       "name": "Lobster Bisque",
       "description": "A smooth, creamy soup made with rich lobster stock and a hint of sherry.",
       "price": 9.75,
-      "image": "lobster-bisque"
+      "image": "lobster-bisque",
+      "category": "Salads & Soups"
     },
     {
       "id": "37",
       "name": "Tiramisu",
       "description": "A classic Italian dessert with layers of coffee-soaked ladyfingers and mascarpone cheese.",
       "price": 8.5,
-      "image": "tiramisu"
+      "image": "tiramisu",
+      "category": "Desserts"
     },
     {
       "id": "38",
       "name": "Lava Cake",
       "description": "A rich chocolate cake with a molten chocolate center, served with a scoop of vanilla ice cream.",
       "price": 8.99,
-      "image": "lava-cake"
+      "image": "lava-cake",
+      "category": "Desserts"
     },
     {
       "id": "39",
       "name": "Mojito",
       "description": "A refreshing cocktail made with white rum, fresh mint, lime juice, sugar, and soda water.",
       "price": 10.5,
-      "image": "mojito"
+      "image": "mojito",
+      "category": "Drinks"
     },
     {
       "id": "40",
       "name": "Margarita",
       "description": "A classic cocktail with tequila, lime juice, and triple sec, served in a salt-rimmed glass.",
       "price": 11,
-      "image": "margarita"
+      "image": "margarita",
+      "category": "Drinks"
     },
     {
       "id": "41",
       "name": "Chicken Wings",
       "description": "A dozen crispy chicken wings tossed in your choice of Buffalo, BBQ, or honey garlic sauce.",
       "price": 13.99,
-      "image": "chicken-wings"
+      "image": "chicken-wings",
+      "category": "Appetizers & Sides"
     },
     {
       "id": "42",
       "name": "Pulled Pork Sandwich",
       "description": "Slow-smoked pulled pork in a tangy BBQ sauce, served on a brioche bun with coleslaw.",
       "price": 12.75,
-      "image": "pulled-pork-sandwich"
+      "image": "pulled-pork-sandwich",
+      "category": "Burgers & Sandwiches"
     },
     {
       "id": "43",
       "name": "Caprese Salad",
       "description": "Fresh mozzarella, ripe tomatoes, and basil, drizzled with balsamic glaze.",
       "price": 9.5,
-      "image": "caprese-salad"
+      "image": "caprese-salad",
+      "category": "Salads & Soups"
     },
     {
       "id": "44",
       "name": "Ramen",
       "description": "A hearty bowl of ramen noodles in a savory broth, with pork belly, a soft-boiled egg, and nori.",
       "price": 14.5,
-      "image": "ramen"
+      "image": "ramen",
+      "category": "International"
     },
     {
       "id": "45",
       "name": "Pho",
       "description": "A Vietnamese noodle soup with a fragrant beef broth, rice noodles, and thinly sliced beef.",
       "price": 13.75,
-      "image": "pho"
+      "image": "pho",
+      "category": "International"
     },
     {
       "id": "46",
       "name": "Chicken Katsu",
       "description": "A breaded and deep-fried chicken cutlet, served with tonkatsu sauce and a side of rice.",
       "price": 15.99,
-      "image": "chicken-katsu"
+      "image": "chicken-katsu",
+      "category": "International"
     },
     {
       "id": "47",
       "name": "Poutine",
       "description": "French fries topped with cheese curds and a rich gravy.",
       "price": 8.75,
-      "image": "poutine"
+      "image": "poutine",
+      "category": "Appetizers & Sides"
     },
     {
       "id": "48",
       "name": "Apple Pie",
       "description": "A classic American dessert. A flaky crust filled with warm, spiced apples.",
       "price": 6.99,
-      "image": "apple-pie"
+      "image": "apple-pie",
+      "category": "Desserts"
     },
     {
       "id": "49",
       "name": "Hot Dog",
       "description": "A grilled all-beef hot dog on a soft bun, with your choice of toppings.",
       "price": 5.5,
-      "image": "hot-dog"
+      "image": "hot-dog",
+      "category": "Burgers & Sandwiches"
     },
     {
       "id": "50",
       "name": "Pretzel",
       "description": "A large, soft pretzel served with a side of mustard or cheese sauce.",
       "price": 4.75,
-      "image": "pretzel"
+      "image": "pretzel",
+      "category": "Appetizers & Sides"
     },
     {
       "id": "51",
       "name": "Ice Cream Sundae",
       "description": "Two scoops of vanilla ice cream, topped with chocolate sauce, whipped cream, and a cherry.",
       "price": 6.5,
-      "image": "ice-cream-sundae"
+      "image": "ice-cream-sundae",
+      "category": "Desserts"
     },
     {
       "id": "52",
       "name": "Pancakes",
       "description": "A stack of three fluffy buttermilk pancakes, served with butter and maple syrup.",
       "price": 8.99,
-      "image": "pancakes"
+      "image": "pancakes",
+      "category": "Breakfast"
     },
     {
       "id": "53",
       "name": "Waffles",
       "description": "A golden Belgian waffle, served with fresh berries and whipped cream.",
       "price": 9.5,
-      "image": "waffles"
+      "image": "waffles",
+      "category": "Breakfast"
     },
     {
       "id": "54",
       "name": "Omelette",
       "description": "A three-egg omelette with your choice of fillings, served with toast and home fries.",
       "price": 11.25,
-      "image": "omelette"
+      "image": "omelette",
+      "category": "Breakfast"
     },
     {
       "id": "55",
       "name": "Espresso",
       "description": "A single or double shot of rich, concentrated coffee.",
       "price": 3.25,
-      "image": "espresso"
+      "image": "espresso",
+      "category": "Drinks"
     },
     {
       "id": "56",
       "name": "Latte",
       "description": "A coffee drink made with espresso and steamed milk.",
       "price": 4.5,
-      "image": "latte"
+      "image": "latte",
+      "category": "Drinks"
     },
     {
       "id": "57",
       "name": "Green Tea",
       "description": "A soothing cup of Japanese green tea.",
       "price": 2.75,
-      "image": "green-tea"
+      "image": "green-tea",
+      "category": "Drinks"
     },
     {
       "id": "58",
       "name": "Orange Juice",
       "description": "Freshly squeezed orange juice.",
       "price": 4.25,
-      "image": "orange-juice"
+      "image": "orange-juice",
+      "category": "Drinks"
     },
     {
       "id": "59",
       "name": "Croissant",
       "description": "A buttery, flaky, and freshly baked croissant.",
       "price": 3.5,
-      "image": "croissant"
+      "image": "croissant",
+      "category": "Breakfast"
     },
     {
       "id": "60",
       "name": "Bagel with Cream Cheese",
       "description": "A toasted bagel of your choice, served with a generous spread of cream cheese.",
       "price": 4.5,
-      "image": "bagel-cream-cheese"
+      "image": "bagel-cream-cheese",
+      "category": "Breakfast"
     },
     {
       "id": "61",
       "name": "Avocado Toast",
       "description": "Toasted artisan bread topped with mashed avocado, red pepper flakes, and a sprinkle of sea salt.",
       "price": 8.75,
-      "image": "avocado-toast"
+      "image": "avocado-toast",
+      "category": "Breakfast"
     },
     {
       "id": "62",
       "name": "Muffin",
       "description": "A freshly baked muffin, available in blueberry, chocolate chip, or bran.",
       "price": 3.75,
-      "image": "muffin"
+      "image": "muffin",
+      "category": "Breakfast"
     },
     {
       "id": "63",
       "name": "Cinnamon Roll",
       "description": "A warm, gooey cinnamon roll topped with a sweet cream cheese frosting.",
       "price": 4.99,
-      "image": "cinnamon-roll"
+      "image": "cinnamon-roll",
+      "category": "Desserts"
     },
     {
       "id": "64",
       "name": "Donut",
       "description": "A classic glazed donut, light and fluffy.",
       "price": 2.5,
-      "image": "donut"
+      "image": "donut",
+      "category": "Desserts"
     },
     {
       "id": "65",
       "name": "Smoothie",
       "description": "A refreshing smoothie made with your choice of fruits and yogurt.",
       "price": 6.75,
-      "image": "smoothie"
+      "image": "smoothie",
+      "category": "Drinks"
     },
     {
       "id": "66",
       "name": "Gyoza",
       "description": "Pan-fried Japanese dumplings filled with pork and vegetables.",
       "price": 7.99,
-      "image": "gyoza"
+      "image": "gyoza",
+      "category": "International"
     },
     {
       "id": "67",
       "name": "Edamame",
       "description": "Steamed soybeans, lightly salted.",
       "price": 4.99,
-      "image": "edamame"
+      "image": "edamame",
+      "category": "Appetizers & Sides"
     },
     {
       "id": "68",
       "name": "Biryani",
       "description": "A flavorful Indian rice dish with chicken or vegetables, and aromatic spices.",
       "price": 15.5,
-      "image": "biryani"
+      "image": "biryani",
+      "category": "International"
     },
     {
       "id": "69",
       "name": "Samosa",
       "description": "A crispy fried pastry filled with spiced potatoes and peas.",
       "price": 4.5,
-      "image": "samosa"
+      "image": "samosa",
+      "category": "International"
     },
     {
       "id": "70",
       "name": "Butter Chicken",
       "description": "Tender chicken in a creamy, spiced tomato sauce, served with naan bread.",
       "price": 16.75,
-      "image": "butter-chicken"
+      "image": "butter-chicken",
+      "category": "International"
     },
     {
       "id": "71",
       "name": "Naan Bread",
       "description": "A soft and fluffy Indian flatbread, perfect for dipping.",
       "price": 3,
-      "image": "naan-bread"
+      "image": "naan-bread",
+      "category": "Appetizers & Sides"
     },
     {
       "id": "72",
       "name": "Falafel Wrap",
       "description": "Crispy falafel balls, hummus, and fresh vegetables in a warm pita bread.",
       "price": 9.99,
-      "image": "falafel-wrap"
+      "image": "falafel-wrap",
+      "category": "International"
     },
     {
       "id": "73",
       "name": "Hummus with Pita",
       "description": "A smooth and creamy hummus, served with warm pita bread.",
       "price": 6.5,
-      "image": "hummus-pita"
+      "image": "hummus-pita",
+      "category": "Appetizers & Sides"
     },
     {
       "id": "74",
       "name": "Gyro",
       "description": "Thinly sliced lamb and beef, served in a pita with tzatziki sauce, tomatoes, and onions.",
       "price": 10.5,
-      "image": "gyro"
+      "image": "gyro",
+      "category": "International"
     },
     {
       "id": "75",
       "name": "Kebab",
       "description": "Grilled skewers of marinated chicken or beef, served with rice and a side salad.",
       "price": 14.99,
-      "image": "kebab"
+      "image": "kebab",
+      "category": "Main Courses"
     },
     {
       "id": "76",
       "name": "Lasagna",
       "description": "Layers of pasta, rich meat sauce, and melted cheese, baked to perfection.",
       "price": 15.75,
-      "image": "lasagna"
+      "image": "lasagna",
+      "category": "Main Courses"
     },
     {
       "id": "77",
       "name": "Spaghetti and Meatballs",
       "description": "Classic spaghetti with homemade meatballs in a zesty marinara sauce.",
       "price": 14.5,
-      "image": "spaghetti-meatballs"
+      "image": "spaghetti-meatballs",
+      "category": "Main Courses"
     },
     {
       "id": "78",
       "name": "Clam Chowder",
       "description": "A creamy New England-style clam chowder, served in a bread bowl.",
       "price": 8.99,
-      "image": "clam-chowder"
+      "image": "clam-chowder",
+      "category": "Salads & Soups"
     },
     {
       "id": "79",
       "name": "Nachos",
       "description": "A mountain of tortilla chips topped with melted cheese, jalapeños, salsa, and sour cream.",
       "price": 12.5,
-      "image": "nachos"
+      "image": "nachos",
+      "category": "Appetizers & Sides"
     },
     {
       "id": "80",
       "name": "Quesadilla",
       "description": "A grilled tortilla filled with cheese, and your choice of chicken or beef.",
       "price": 10.99,
-      "image": "quesadilla"
+      "image": "quesadilla",
+      "category": "International"
     },
     {
       "id": "81",
       "name": "Burrito",
       "description": "A large flour tortilla filled with rice, beans, cheese, and your choice of meat.",
       "price": 11.99,
-      "image": "burrito"
+      "image": "burrito",
+      "category": "International"
     },
     {
       "id": "82",
       "name": "Churros",
       "description": "Fried dough pastries, coated in cinnamon sugar and served with a chocolate dipping sauce.",
       "price": 6.75,
-      "image": "churros"
+      "image": "churros",
+      "category": "Desserts"
     },
     {
       "id": "83",
       "name": "Gelato",
       "description": "A scoop of authentic Italian ice cream, available in various flavors.",
       "price": 5.25,
-      "image": "gelato"
+      "image": "gelato",
+      "category": "Desserts"
     },
     {
       "id": "84",
       "name": "Macarons",
       "description": "A selection of delicate French macarons with assorted fillings.",
       "price": 7.5,
-      "image": "macarons"
+      "image": "macarons",
+      "category": "Desserts"
     },
     {
       "id": "85",
       "name": "Cannoli",
       "description": "A crispy pastry shell filled with a sweet and creamy ricotta cheese filling.",
       "price": 5.5,
-      "image": "cannoli"
+      "image": "cannoli",
+      "category": "Desserts"
     },
     {
       "id": "86",
       "name": "Crab Cakes",
       "description": "Two golden-brown crab cakes, served with a zesty remoulade sauce.",
       "price": 14.75,
-      "image": "crab-cakes"
+      "image": "crab-cakes",
+      "category": "Appetizers & Sides"
     },
     {
       "id": "87",
       "name": "Fish Tacos",
       "description": "Three soft tacos filled with grilled fish, cabbage slaw, and a creamy chipotle sauce.",
       "price": 13.5,
-      "image": "fish-tacos"
+      "image": "fish-tacos",
+      "category": "International"
     },
     {
       "id": "88",
       "name": "Lobster Roll",
       "description": "A toasted roll filled with chilled lobster meat, lightly tossed in mayonnaise.",
       "price": 24.99,
-      "image": "lobster-roll"
+      "image": "lobster-roll",
+      "category": "Burgers & Sandwiches"
     },
     {
       "id": "89",
       "name": "Oysters",
       "description": "A half-dozen fresh oysters, served on the half shell with lemon and cocktail sauce.",
       "price": 18.99,
-      "image": "oysters"
+      "image": "oysters",
+      "category": "Appetizers & Sides"
     },
     {
       "id": "90",
       "name": "Ceviche",
       "description": "A refreshing mix of raw fish marinated in lime juice, with onions, cilantro, and chili peppers.",
       "price": 13.25,
-      "image": "ceviche"
+      "image": "ceviche",
+      "category": "Appetizers & Sides"
     },
     {
       "id": "91",
       "name": "Paella",
       "description": "A traditional Spanish rice dish with saffron, seafood, and chorizo.",
       "price": 26.5,
-      "image": "paella"
+      "image": "paella",
+      "category": "International"
     },
     {
       "id": "92",
       "name": "Dim Sum",
       "description": "A selection of bite-sized steamed or fried dumplings, buns, and rolls.",
       "price": 12.99,
-      "image": "dim-sum"
+      "image": "dim-sum",
+      "category": "International"
     },
     {
       "id": "93",
       "name": "Korean BBQ",
       "description": "Thinly sliced marinated beef, grilled at your table and served with a variety of side dishes.",
       "price": 29.99,
-      "image": "korean-bbq"
+      "image": "korean-bbq",
+      "category": "International"
     },
     {
       "id": "94",
       "name": "Bibimbap",
       "description": "A Korean rice bowl with assorted vegetables, beef, a fried egg, and a spicy gochujang sauce.",
       "price": 15.5,
-      "image": "bibimbap"
+      "image": "bibimbap",
+      "category": "International"
     },
     {
       "id": "95",
       "name": "Kimchi Fried Rice",
       "description": "A savory and spicy fried rice made with kimchi, topped with a fried egg.",
       "price": 13.99,
-      "image": "kimchi-fried-rice"
+      "image": "kimchi-fried-rice",
+      "category": "International"
     },
     {
       "id": "96",
       "name": "Banh Mi",
       "description": "A Vietnamese sandwich on a crispy baguette, with grilled pork, pickled vegetables, and cilantro.",
       "price": 9.75,
-      "image": "banh-mi"
+      "image": "banh-mi",
+      "category": "International"
     },
     {
       "id": "97",
       "name": "Curry",
       "description": "A rich and aromatic Thai green curry with chicken or vegetables, served with jasmine rice.",
       "price": 16.25,
-      "image": "curry"
+      "image": "curry",
+      "category": "International"
     },
     {
       "id": "98",
       "name": "Tom Yum Soup",
       "description": "A hot and sour Thai soup with shrimp, mushrooms, lemongrass, and galangal.",
       "price": 7.99,
-      "image": "tom-yum-soup"
+      "image": "tom-yum-soup",
+      "category": "International"
     },
     {
       "id": "99",
       "name": "Satay",
       "description": "Grilled skewers of marinated chicken or beef, served with a peanut dipping sauce.",
       "price": 9.5,
-      "image": "satay"
+      "image": "satay",
+      "category": "International"
     },
     {
       "id": "100",
       "name": "Empanadas",
       "description": "Baked or fried pastries filled with a savory mixture of beef, chicken, or cheese.",
       "price": 8.5,
-      "image": "empanadas"
+      "image": "empanadas",
+      "category": "International"
     },
     {
       "id": "101",
       "name": "Arepas",
       "description": "A cornmeal patty, grilled and filled with cheese, avocado, and your choice of meat.",
       "price": 9.25,
-      "image": "arepas"
+      "image": "arepas",
+      "category": "International"
     },
     {
       "id": "102",
       "name": "Tamales",
       "description": "Steamed corn dough filled with a savory mixture of meat or cheese, wrapped in a corn husk.",
       "price": 7.75,
-      "image": "tamales"
+      "image": "tamales",
+      "category": "International"
     },
     {
       "id": "103",
       "name": "Gumbo",
       "description": "A hearty Creole stew with a rich, dark roux, sausage, chicken, and shrimp, served over rice.",
       "price": 17.5,
-      "image": "gumbo"
+      "image": "gumbo",
+      "category": "Main Courses"
     },
     {
       "id": "104",
       "name": "Jambalaya",
       "description": "A spicy Louisiana rice dish with chicken, sausage, and shrimp.",
       "price": 16.99,
-      "image": "jambalaya"
+      "image": "jambalaya",
+      "category": "Main Courses"
     },
     {
       "id": "105",
       "name": "Cornbread",
       "description": "A sweet and crumbly cornbread, served warm with a side of honey butter.",
       "price": 4.25,
-      "image": "cornbread"
+      "image": "cornbread",
+      "category": "Appetizers & Sides"
     },
     {
       "id": "106",
       "name": "Fried Chicken",
       "description": "A crispy and juicy piece of fried chicken, seasoned to perfection.",
       "price": 6.99,
-      "image": "fried-chicken"
+      "image": "fried-chicken",
+      "category": "Main Courses"
     },
     {
       "id": "107",
       "name": "Mashed Potatoes",
       "description": "Creamy and buttery mashed potatoes, served with a rich gravy.",
       "price": 4.5,
-      "image": "mashed-potatoes"
+      "image": "mashed-potatoes",
+      "category": "Appetizers & Sides"
     },
     {
       "id": "108",
       "name": "Coleslaw",
       "description": "A classic side dish of shredded cabbage and carrots in a creamy dressing.",
       "price": 3.75,
-      "image": "coleslaw"
+      "image": "coleslaw",
+      "category": "Appetizers & Sides"
     },
     {
       "id": "109",
       "name": "Macaroni Salad",
       "description": "A cold pasta salad with macaroni, mayonnaise, and diced vegetables.",
       "price": 4.25,
-      "image": "macaroni-salad"
+      "image": "macaroni-salad",
+      "category": "Salads & Soups"
     },
     {
       "id": "110",
       "name": "Potato Salad",
       "description": "A classic American side dish with boiled potatoes, mayonnaise, and herbs.",
       "price": 4.5,
-      "image": "potato-salad"
+      "image": "potato-salad",
+      "category": "Salads & Soups"
     },
     {
       "id": "111",
       "name": "Grilled Cheese Sandwich",
       "description": "A simple yet satisfying sandwich with melted cheese between two slices of grilled bread.",
       "price": 7.5,
-      "image": "grilled-cheese-sandwich"
+      "image": "grilled-cheese-sandwich",
+      "category": "Burgers & Sandwiches"
     },
     {
       "id": "112",
       "name": "BLT Sandwich",
       "description": "A classic sandwich with bacon, lettuce, and tomato on toasted bread.",
       "price": 9.25,
-      "image": "blt-sandwich"
+      "image": "blt-sandwich",
+      "category": "Burgers & Sandwiches"
     },
     {
       "id": "113",
       "name": "Tuna Melt",
       "description": "A warm and cheesy sandwich with tuna salad and melted cheese on grilled bread.",
       "price": 9.75,
-      "image": "tuna-melt"
+      "image": "tuna-melt",
+      "category": "Burgers & Sandwiches"
     },
     {
       "id": "114",
       "name": "Reuben Sandwich",
       "description": "A classic deli sandwich with corned beef, Swiss cheese, sauerkraut, and Russian dressing on rye bread.",
       "price": 12.5,
-      "image": "reuben-sandwich"
+      "image": "reuben-sandwich",
+      "category": "Burgers & Sandwiches"
     },
     {
       "id": "115",
       "name": "Philly Cheesesteak",
       "description": "A sandwich with thinly sliced beef, melted cheese, and grilled onions on a long roll.",
       "price": 13.25,
-      "image": "philly-cheesesteak"
+      "image": "philly-cheesesteak",
+      "category": "Burgers & Sandwiches"
     },
     {
       "id": "116",
       "name": "Meatball Sub",
       "description": "A submarine sandwich with meatballs, marinara sauce, and melted mozzarella cheese.",
       "price": 11.99,
-      "image": "meatball-sub"
+      "image": "meatball-sub",
+      "category": "Burgers & Sandwiches"
     },
     {
       "id": "117",
       "name": "Chicken Parmesan",
       "description": "A breaded chicken cutlet topped with marinara sauce and melted cheese, served with a side of pasta.",
       "price": 17.25,
-      "image": "chicken-parmesan"
+      "image": "chicken-parmesan",
+      "category": "Main Courses"
     },
     {
       "id": "118",
       "name": "Eggplant Parmesan",
       "description": "Breaded and fried eggplant slices, topped with marinara sauce and melted cheese.",
       "price": 15.5,
-      "image": "eggplant-parmesan"
+      "image": "eggplant-parmesan",
+      "category": "Main Courses"
     },
     {
       "id": "119",
       "name": "Stuffed Bell Peppers",
       "description": "Bell peppers filled with a savory mixture of rice, ground beef, and spices.",
       "price": 14.75,
-      "image": "stuffed-bell-peppers"
+      "image": "stuffed-bell-peppers",
+      "category": "Main Courses"
     },
     {
       "id": "120",
       "name": "Shepherd's Pie",
       "description": "A savory pie with a filling of ground lamb and vegetables, topped with a layer of mashed potatoes.",
       "price": 15.99,
-      "image": "shepherds-pie"
+      "image": "shepherds-pie",
+      "category": "Main Courses"
     },
     {
       "id": "121",
       "name": "Chicken Pot Pie",
       "description": "A creamy filling of chicken and vegetables in a flaky pie crust.",
       "price": 14.5,
-      "image": "chicken-pot-pie"
+      "image": "chicken-pot-pie",
+      "category": "Main Courses"
     },
     {
       "id": "122",
       "name": "Beef Stew",
       "description": "A hearty stew with tender chunks of beef, potatoes, carrots, and a rich gravy.",
       "price": 16.25,
-      "image": "beef-stew"
+      "image": "beef-stew",
+      "category": "Main Courses"
     },
     {
       "id": "123",
       "name": "Chili",
       "description": "A spicy stew with ground beef, beans, tomatoes, and chili peppers.",
       "price": 13.75,
-      "image": "chili"
+      "image": "chili",
+      "category": "Main Courses"
     },
     {
       "id": "124",
       "name": "Split Pea Soup",
       "description": "A thick and hearty soup made from split peas, with chunks of ham.",
       "price": 7.5,
-      "image": "split-pea-soup"
+      "image": "split-pea-soup",
+      "category": "Salads & Soups"
     },
     {
       "id": "125",
       "name": "Minestrone Soup",
       "description": "A hearty Italian soup with a variety of vegetables, beans, and pasta in a tomato-based broth.",
       "price": 7.25,
-      "image": "minestrone-soup"
+      "image": "minestrone-soup",
+      "category": "Salads & Soups"
     },
     {
       "id": "126",
       "name": "Gazpacho",
       "description": "A cold Spanish soup made from a blend of fresh vegetables.",
       "price": 6.99,
-      "image": "gazpacho"
+      "image": "gazpacho",
+      "category": "Salads & Soups"
     },
     {
       "id": "127",
       "name": "Bruschetta",
       "description": "Toasted bread topped with a mixture of fresh tomatoes, garlic, basil, and olive oil.",
       "price": 8.25,
-      "image": "bruschetta"
+      "image": "bruschetta",
+      "category": "Appetizers & Sides"
     },
     {
       "id": "128",
       "name": "Fruit Tart",
       "description": "A beautiful and delicious tart with a pastry crust, a creamy filling, and a colorful arrangement of fresh fruits.",
       "price": 7.99,
-      "image": "fruit-tart"
+      "image": "fruit-tart",
+      "category": "Desserts"
     }
   ]
 }

@@ -5,6 +5,7 @@ export interface FoodItem {
   description: string;
   price: number;
   image: string;
+  category: string;
 }
 
 export interface CartItem extends FoodItem {
