@@ -14,6 +14,16 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import {
   Sheet,
   SheetContent,
   SheetDescription,
@@ -35,6 +45,7 @@ export default function MenuPage() {
   const { addItem } = useCart();
   const [quantity, setQuantity] = useState(1);
   const [specialInstructions, setSpecialInstructions] = useState('');
+  const [isLoginDialogOpen, setIsLoginDialogOpen] = useState(false);
   const { toast } = useToast();
 
   const handleOpenSheet = (item: FoodItemType) => {
@@ -57,6 +68,15 @@ export default function MenuPage() {
       handleCloseSheet();
     }
   };
+  
+  const handleLogin = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setIsLoginDialogOpen(false);
+    toast({
+      title: 'Login Successful',
+      description: 'Welcome back!',
+    });
+  };
 
   return (
     <div className="p-4">
@@ -65,7 +85,7 @@ export default function MenuPage() {
         <h1 className="text-2xl font-bold font-headline text-foreground">
           Today's Menu
         </h1>
-        <Button variant="outline">Login</Button>
+        <Button variant="outline" onClick={() => setIsLoginDialogOpen(true)}>Login</Button>
       </header>
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
         <AnimatePresence>
@@ -162,6 +182,37 @@ export default function MenuPage() {
           )}
         </SheetContent>
       </Sheet>
+
+      <Dialog open={isLoginDialogOpen} onOpenChange={setIsLoginDialogOpen}>
+        <DialogContent className="sm:max-w-[425px]">
+            <form onSubmit={handleLogin}>
+                <DialogHeader>
+                    <DialogTitle>Login</DialogTitle>
+                    <DialogDescription>
+                    Enter your credentials to access your account.
+                    </DialogDescription>
+                </DialogHeader>
+                <div className="grid gap-4 py-4">
+                    <div className="grid grid-cols-4 items-center gap-4">
+                    <Label htmlFor="username" className="text-right">
+                        Username
+                    </Label>
+                    <Input id="username" value="user" className="col-span-3" />
+                    </div>
+                    <div className="grid grid-cols-4 items-center gap-4">
+                    <Label htmlFor="password_id" className="text-right">
+                        Password
+                    </Label>
+                    <Input id="password_id" type="password" value="password" className="col-span-3" />
+                    </div>
+                </div>
+                <DialogFooter>
+                    <Button type="submit" className="w-full bg-accent text-accent-foreground hover:bg-accent/90">Login</Button>
+                </DialogFooter>
+            </form>
+        </DialogContent>
+      </Dialog>
+
     </div>
   );
 }
