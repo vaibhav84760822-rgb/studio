@@ -46,6 +46,9 @@ export default function MenuPage() {
   const [quantity, setQuantity] = useState(1);
   const [specialInstructions, setSpecialInstructions] = useState('');
   const [isLoginDialogOpen, setIsLoginDialogOpen] = useState(false);
+  const [loginStep, setLoginStep] = useState<'phone' | 'otp'>('phone');
+  const [phoneNumber, setPhoneNumber] = useState('');
+  const [otp, setOtp] = useState('');
   const { toast } = useToast();
 
   const handleOpenSheet = (item: FoodItemType) => {
@@ -69,8 +72,25 @@ export default function MenuPage() {
     }
   };
   
-  const handleLogin = (event: React.FormEvent<HTMLFormElement>) => {
+  const handleOpenLoginDialog = () => {
+    setLoginStep('phone');
+    setPhoneNumber('');
+    setOtp('');
+    setIsLoginDialogOpen(true);
+  }
+
+  const handleSendOtp = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    setLoginStep('otp');
+    toast({
+      title: 'OTP Sent',
+      description: 'A one-time password has been sent to your phone.',
+    });
+  };
+
+  const handleVerifyOtp = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    // In a real app, you'd verify the OTP here.
     setIsLoginDialogOpen(false);
     toast({
       title: 'Sign In Successful',
@@ -85,7 +105,7 @@ export default function MenuPage() {
         <h1 className="text-2xl font-bold font-headline text-foreground">
           Today's Menu
         </h1>
-        <Button variant="outline" onClick={() => setIsLoginDialogOpen(true)}>Sign In</Button>
+        <Button variant="outline" onClick={handleOpenLoginDialog}>Sign In</Button>
       </header>
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
         <AnimatePresence>
@@ -185,43 +205,65 @@ export default function MenuPage() {
 
       <Dialog open={isLoginDialogOpen} onOpenChange={setIsLoginDialogOpen}>
         <DialogContent className="sm:max-w-[425px]">
-            <form onSubmit={handleLogin}>
+          {loginStep === 'phone' && (
+            <form onSubmit={handleSendOtp}>
+              <DialogHeader>
+                <DialogTitle>Sign In</DialogTitle>
+                <DialogDescription>
+                  Enter your phone number to receive a one-time password.
+                </DialogDescription>
+              </DialogHeader>
+              <div className="grid gap-4 py-4">
+                <div className="grid grid-cols-4 items-center gap-4">
+                  <Label htmlFor="phone" className="text-right">
+                    Phone
+                  </Label>
+                  <Input 
+                    id="phone" 
+                    type="tel" 
+                    placeholder="123-456-7890" 
+                    className="col-span-3"
+                    value={phoneNumber}
+                    onChange={(e) => setPhoneNumber(e.target.value)}
+                    required
+                  />
+                </div>
+              </div>
+              <DialogFooter>
+                <Button type="submit" className="w-full bg-accent text-accent-foreground hover:bg-accent/90">Send OTP</Button>
+              </DialogFooter>
+            </form>
+          )}
+           {loginStep === 'otp' && (
+            <form onSubmit={handleVerifyOtp}>
                 <DialogHeader>
-                    <DialogTitle>Sign In</DialogTitle>
+                    <DialogTitle>Verify OTP</DialogTitle>
                     <DialogDescription>
-                    Enter your credentials to access your account.
+                    Enter the 6-digit code sent to {phoneNumber}.
                     </DialogDescription>
                 </DialogHeader>
                 <div className="grid gap-4 py-4">
                     <div className="grid grid-cols-4 items-center gap-4">
-                      <Label htmlFor="phone" className="text-right">
-                          Phone
+                      <Label htmlFor="otp" className="text-right">
+                          OTP
                       </Label>
-                      <Input id="phone" type="tel" placeholder="123-456-7890" className="col-span-3" />
-                    </div>
-                    <div className="grid grid-cols-4 items-center gap-4">
-                      <Label htmlFor="email" className="text-right">
-                          Email
-                      </Label>
-                      <Input id="email" type="email" placeholder="user@example.com" className="col-span-3" />
-                    </div>
-                    <div className="grid grid-cols-4 items-center gap-4">
-                    <Label htmlFor="username" className="text-right">
-                        Username
-                    </Label>
-                    <Input id="username" placeholder="Your username" className="col-span-3" />
-                    </div>
-                    <div className="grid grid-cols-4 items-center gap-4">
-                    <Label htmlFor="password_id" className="text-right">
-                        Password
-                    </Label>
-                    <Input id="password_id" type="password" placeholder="Your password" className="col-span-3" />
+                      <Input 
+                        id="otp" 
+                        type="text" 
+                        placeholder="123456" 
+                        className="col-span-3" 
+                        maxLength={6}
+                        value={otp}
+                        onChange={(e) => setOtp(e.target.value)}
+                        required
+                      />
                     </div>
                 </div>
                 <DialogFooter>
-                    <Button type="submit" className="w-full bg-accent text-accent-foreground hover:bg-accent/90">Login</Button>
+                    <Button type="submit" className="w-full bg-accent text-accent-foreground hover:bg-accent/90">Verify & Sign In</Button>
                 </DialogFooter>
             </form>
+          )}
         </DialogContent>
       </Dialog>
 
