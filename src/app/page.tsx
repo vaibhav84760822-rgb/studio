@@ -65,6 +65,7 @@ export default function MenuPage() {
         <h1 className="text-2xl font-bold font-headline text-foreground">
           Today's Menu
         </h1>
+        <Button variant="outline">Login</Button>
       </header>
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
         <AnimatePresence>
