@@ -7,6 +7,7 @@ import { Home, ShoppingCart, Receipt } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useCart } from '@/context/cart-context';
 import { useToast } from '@/hooks/use-toast';
+import { useEffect, useState } from 'react';
 
 const navItems = [
   { href: '/', icon: Home, label: 'Menu' },
@@ -19,6 +20,11 @@ export default function BottomNav() {
   const router = useRouter();
   const { toast } = useToast();
   const { itemCount, latestOrderId } = useCart();
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
 
   const handleOrdersClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
@@ -35,6 +41,10 @@ export default function BottomNav() {
   
   const getHref = (href: string) => {
     if (href === '/order/latest') {
+      if (!isClient) {
+        // Return a safe default for server-side rendering
+        return '#';
+      }
       return latestOrderId ? `/order/${latestOrderId}` : '#';
     }
     return href;
