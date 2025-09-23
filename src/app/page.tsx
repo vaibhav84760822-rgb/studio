@@ -37,7 +37,7 @@ import { menuData } from '@/lib/menu-data';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { useCart } from '@/context/cart-context';
 import { BiteSizedLogo } from '@/components/icons';
-import { Plus, Minus, ShoppingCart, Search } from 'lucide-react';
+import { Plus, Minus, ShoppingCart, Search, Star } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import type { FoodItem as FoodItemType } from '@/lib/types';
 import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area';
@@ -178,6 +178,14 @@ export default function MenuPage() {
                   </CardHeader>
                   <CardContent className="p-4">
                     <CardTitle className="font-headline text-lg">{item.name}</CardTitle>
+                    <div className="flex items-center gap-2 mt-1">
+                      <div className="flex items-center">
+                        {[...Array(5)].map((_, i) => (
+                          <Star key={i} className={`w-4 h-4 ${i < Math.round(item.rating) ? 'text-primary fill-primary' : 'text-muted-foreground/50'}`} />
+                        ))}
+                      </div>
+                       <span className="text-xs text-muted-foreground font-medium">({item.reviews} reviews)</span>
+                    </div>
                     <CardDescription className="mt-1 text-sm h-10 overflow-hidden">
                       {item.description}
                     </CardDescription>
@@ -219,6 +227,14 @@ export default function MenuPage() {
                   </div>
                 )}
                 <SheetTitle className="font-headline text-2xl mt-4">{selectedItem.name}</SheetTitle>
+                <div className="flex items-center gap-2 mt-1">
+                    <div className="flex items-center">
+                    {[...Array(5)].map((_, i) => (
+                        <Star key={i} className={`w-5 h-5 ${i < Math.round(selectedItem.rating) ? 'text-primary fill-primary' : 'text-muted-foreground/50'}`} />
+                    ))}
+                    </div>
+                    <span className="text-sm text-muted-foreground font-medium">({selectedItem.reviews} reviews)</span>
+                </div>
                 <SheetDescription>{selectedItem.description}</SheetDescription>
               </SheetHeader>
               <div className="flex-grow py-4">
