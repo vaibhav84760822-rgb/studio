@@ -24,7 +24,6 @@
     --border: 40 20% 82%;
     --input: 40 30% 97%;
     --ring: 24 95% 65%;
-    --radius: 0.5rem;
   }
  
   .dark {
@@ -38,7 +37,7 @@
     --primary-foreground: 20 15% 5%;
     --secondary: 210 10% 25%;
     --secondary-foreground: 60 30% 96%;
-    --muted: 210 10% 25%;
+    --muted: 21_10% 25%;
     --muted-foreground: 60 20% 65%;
     --accent: 180 100% 35%;
     --accent-foreground: 60 30% 96%;
