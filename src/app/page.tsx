@@ -194,20 +194,32 @@ export default function MenuPage() {
                 </DialogHeader>
                 <div className="grid gap-4 py-4">
                     <div className="grid grid-cols-4 items-center gap-4">
+                      <Label htmlFor="phone" className="text-right">
+                          Phone
+                      </Label>
+                      <Input id="phone" type="tel" placeholder="123-456-7890" className="col-span-3" />
+                    </div>
+                    <div className="grid grid-cols-4 items-center gap-4">
+                      <Label htmlFor="email" className="text-right">
+                          Email
+                      </Label>
+                      <Input id="email" type="email" placeholder="user@example.com" className="col-span-3" />
+                    </div>
+                    <div className="grid grid-cols-4 items-center gap-4">
                     <Label htmlFor="username" className="text-right">
                         Username
                     </Label>
-                    <Input id="username" value="user" className="col-span-3" />
+                    <Input id="username" placeholder="Your username" className="col-span-3" />
                     </div>
                     <div className="grid grid-cols-4 items-center gap-4">
                     <Label htmlFor="password_id" className="text-right">
                         Password
                     </Label>
-                    <Input id="password_id" type="password" value="password" className="col-span-3" />
+                    <Input id="password_id" type="password" placeholder="Your password" className="col-span-3" />
                     </div>
                 </div>
                 <DialogFooter>
-                    <Button type="submit" className="w-full bg-accent text-accent-foreground hover:bg-accent/90">Sign In</Button>
+                    <Button type="submit" className="w-full bg-accent text-accent-foreground hover:bg-accent/90">Login</Button>
                 </DialogFooter>
             </form>
         </DialogContent>
