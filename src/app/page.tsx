@@ -134,6 +134,9 @@ export default function MenuPage() {
       <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full mb-6">
         <ScrollArea className="w-full whitespace-nowrap">
             <TabsList>
+                <TabsTrigger key="Favorites" value="Favorites">
+                    <Heart className="w-4 h-4 mr-2" /> Favorites
+                </TabsTrigger>
                 {categories.map(category => (
                     <TabsTrigger key={category} value={category}>{category}</TabsTrigger>
                 ))}
