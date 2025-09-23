@@ -3,7 +3,7 @@
 
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { Home, ShoppingCart, Receipt } from 'lucide-react';
+import { Home, ShoppingCart, Receipt, BarChart } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useCart } from '@/context/cart-context';
 import { useToast } from '@/hooks/use-toast';
@@ -13,6 +13,7 @@ const navItems = [
   { href: '/', icon: Home, label: 'Menu' },
   { href: '/cart', icon: ShoppingCart, label: 'Cart' },
   { href: '/order/latest', icon: Receipt, label: 'Orders' },
+  { href: '/analytics', icon: BarChart, label: 'Analytics' },
 ];
 
 export default function BottomNav() {
@@ -58,7 +59,7 @@ export default function BottomNav() {
           const isOrderLink = href === '/order/latest';
           const isActive = 
             (href === '/' && pathname === '/') ||
-            (href === '/cart' && pathname === '/cart') ||
+            (href !== '/' && href !== '/order/latest' && pathname.startsWith(href)) ||
             (isOrderLink && pathname.startsWith('/order/'));
 
           return (
