@@ -131,6 +131,7 @@ export default function MenuPage() {
                           height={300}
                           data-ai-hint={placeholder.imageHint}
                           className="object-cover w-full h-full transition-transform duration-300 group-hover:scale-105"
+                          priority={index < 4}
                         />
                       </div>
                     )}
