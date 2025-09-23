@@ -59,7 +59,19 @@ export default function CartPage() {
     },
   });
 
+  const subtotal = totalPrice;
+  const taxesAndFees = subtotal * 0.1;
+  const finalTotal = subtotal + taxesAndFees - (appliedPromo?.discount || 0);
+
   const handlePlaceOrder = (values: z.infer<typeof deliverySchema>) => {
+    if (finalTotal <= 0 && !appliedPromo) {
+      toast({
+        title: 'Error',
+        description: 'Cannot place an order with zero total without a promo code.',
+        variant: 'destructive'
+      });
+      return;
+    }
     const orderId = Date.now().toString();
     // In a real app, you would save the delivery and payment info with the order
     console.log('Order placed for:', values);
@@ -96,9 +108,6 @@ export default function CartPage() {
     setPromoError('');
   };
 
-  const subtotal = totalPrice;
-  const taxesAndFees = subtotal * 0.1;
-  const finalTotal = subtotal + taxesAndFees - (appliedPromo?.discount || 0);
 
   return (
     <div className="p-4">
@@ -322,5 +331,3 @@ export default function CartPage() {
     </div>
   );
 }
-
-    
