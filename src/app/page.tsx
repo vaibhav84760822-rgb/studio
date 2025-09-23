@@ -114,28 +114,28 @@ export default function MenuPage() {
   );
 
   return (
-    <div class="p-4">
-      <header class="flex items-center justify-between mb-6">
-        <BiteSizedLogo class="h-8 w-auto text-primary" />
-        <h1 class="text-2xl font-bold font-headline text-foreground">
+    <div className="p-4">
+      <header className="flex items-center justify-between mb-6">
+        <BiteSizedLogo className="h-8 w-auto text-primary" />
+        <h1 className="text-2xl font-bold font-headline text-foreground">
           Today's Menu
         </h1>
         <Button variant="outline" onClick={handleOpenLoginDialog}>Sign In</Button>
       </header>
 
-      <div class="relative mb-6">
+      <div className="relative mb-6">
         <Input
           type="text"
           placeholder="Search menu..."
-          class="pl-10"
+          className="pl-10"
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
         />
-        <Search class="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+        <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
       </div>
 
-      <Tabs value={activeTab} onValueChange={setActiveTab} class="w-full mb-6">
-        <ScrollArea class="w-full whitespace-nowrap">
+      <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full mb-6">
+        <ScrollArea className="w-full whitespace-nowrap">
             <TabsList>
                 {categories.map(category => (
                     <TabsTrigger key={category} value={category}>{category}</TabsTrigger>
@@ -146,7 +146,7 @@ export default function MenuPage() {
       </Tabs>
 
 
-      <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
         <AnimatePresence>
           {filteredMenu.map((item, index) => {
             const placeholder = PlaceHolderImages.find(p => p.id === item.image);
@@ -158,42 +158,42 @@ export default function MenuPage() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.3, delay: index * 0.05 }}
                 onClick={() => handleOpenSheet(item)}
-                class="cursor-pointer"
+                className="cursor-pointer"
               >
-                <Card class="overflow-hidden transition-all duration-300 ease-in-out hover:shadow-xl hover:scale-[1.02]">
-                  <CardHeader class="p-0">
+                <Card className="overflow-hidden transition-all duration-300 ease-in-out hover:shadow-xl hover:scale-[1.02]">
+                  <CardHeader className="p-0">
                     {placeholder && (
-                      <div class="aspect-[4/3] w-full overflow-hidden">
+                      <div className="aspect-[4/3] w-full overflow-hidden">
                         <Image
                           src={placeholder.imageUrl}
                           alt={item.name}
                           width={400}
                           height={300}
                           data-ai-hint={placeholder.imageHint}
-                          class="object-cover w-full h-full transition-transform duration-300 group-hover:scale-105"
+                          className="object-cover w-full h-full transition-transform duration-300 group-hover:scale-105"
                           priority={index < 4}
                         />
                       </div>
                     )}
                   </CardHeader>
-                  <CardContent class="p-4">
-                    <CardTitle class="font-headline text-lg">{item.name}</CardTitle>
-                    <div class="flex items-center gap-2 mt-1">
-                      <div class="flex items-center">
+                  <CardContent className="p-4">
+                    <CardTitle className="font-headline text-lg">{item.name}</CardTitle>
+                    <div className="flex items-center gap-2 mt-1">
+                      <div className="flex items-center">
                         {[...Array(5)].map((_, i) => (
-                          <Star key={i} class={`w-4 h-4 ${i < Math.round(item.rating) ? 'text-primary fill-primary' : 'text-muted-foreground/50'}`} />
+                          <Star key={i} className={`w-4 h-4 ${i < Math.round(item.rating) ? 'text-primary fill-primary' : 'text-muted-foreground/50'}`} />
                         ))}
                       </div>
-                       <span class="text-xs text-muted-foreground font-medium">({item.reviews} reviews)</span>
+                       <span className="text-xs text-muted-foreground font-medium">({item.reviews} reviews)</span>
                     </div>
-                    <CardDescription class="mt-1 text-sm h-10 overflow-hidden">
+                    <CardDescription className="mt-1 text-sm h-10 overflow-hidden">
                       {item.description}
                     </CardDescription>
                   </CardContent>
-                  <CardFooter class="flex items-center justify-between p-4 pt-0">
-                    <p class="text-lg font-bold text-primary">${item.price.toFixed(2)}</p>
-                    <Button variant="ghost" size="icon" class="text-accent hover:bg-accent/10">
-                        <ShoppingCart class="w-5 h-5"/>
+                  <CardFooter className="flex items-center justify-between p-4 pt-0">
+                    <p className="text-lg font-bold text-primary">${item.price.toFixed(2)}</p>
+                    <Button variant="ghost" size="icon" className="text-accent hover:bg-accent/10">
+                        <ShoppingCart className="w-5 h-5"/>
                     </Button>
                   </CardFooter>
                 </Card>
@@ -204,59 +204,59 @@ export default function MenuPage() {
       </div>
 
       {filteredMenu.length === 0 && (
-        <div class="text-center py-12">
-          <p class="text-lg font-semibold text-muted-foreground">No items match your search.</p>
+        <div className="text-center py-12">
+          <p className="text-lg font-semibold text-muted-foreground">No items match your search.</p>
         </div>
       )}
 
       <Sheet open={!!selectedItem} onOpenChange={handleCloseSheet}>
-        <SheetContent class="flex flex-col">
+        <SheetContent className="flex flex-col">
           {selectedItem && (
             <>
               <SheetHeader>
                 {PlaceHolderImages.find(p => p.id === selectedItem.image) && (
-                   <div class="aspect-[4/3] w-full overflow-hidden rounded-lg">
+                   <div className="aspect-[4/3] w-full overflow-hidden rounded-lg">
                     <Image
                       src={PlaceHolderImages.find(p => p.id === selectedItem.image)!.imageUrl}
                       alt={selectedItem.name}
                       width={400}
                       height={300}
                       data-ai-hint={PlaceHolderImages.find(p => p.id === selectedItem.image)!.imageHint}
-                      class="object-cover w-full h-full"
+                      className="object-cover w-full h-full"
                     />
                   </div>
                 )}
-                <SheetTitle class="font-headline text-2xl mt-4">{selectedItem.name}</SheetTitle>
-                <div class="flex items-center gap-2 mt-1">
-                    <div class="flex items-center">
+                <SheetTitle className="font-headline text-2xl mt-4">{selectedItem.name}</SheetTitle>
+                <div className="flex items-center gap-2 mt-1">
+                    <div className="flex items-center">
                     {[...Array(5)].map((_, i) => (
-                        <Star key={i} class={`w-5 h-5 ${i < Math.round(selectedItem.rating) ? 'text-primary fill-primary' : 'text-muted-foreground/50'}`} />
+                        <Star key={i} className={`w-5 h-5 ${i < Math.round(selectedItem.rating) ? 'text-primary fill-primary' : 'text-muted-foreground/50'}`} />
                     ))}
                     </div>
-                    <span class="text-sm text-muted-foreground font-medium">({selectedItem.reviews} reviews)</span>
+                    <span className="text-sm text-muted-foreground font-medium">({selectedItem.reviews} reviews)</span>
                 </div>
                 <SheetDescription>{selectedItem.description}</SheetDescription>
               </SheetHeader>
-              <div class="flex-grow py-4">
-                <h3 class="mb-2 font-medium text-foreground">Special Instructions</h3>
+              <div className="flex-grow py-4">
+                <h3 className="mb-2 font-medium text-foreground">Special Instructions</h3>
                 <Textarea
                   placeholder="e.g. no onions, extra pickles"
                   value={specialInstructions}
                   onChange={(e) => setSpecialInstructions(e.target.value)}
                 />
               </div>
-              <SheetFooter class="mt-auto">
-                 <div class="flex items-center justify-between w-full gap-4">
-                    <div class="flex items-center gap-2">
+              <SheetFooter className="mt-auto">
+                 <div className="flex items-center justify-between w-full gap-4">
+                    <div className="flex items-center gap-2">
                         <Button variant="outline" size="icon" onClick={() => setQuantity(q => Math.max(1, q-1))}>
-                            <Minus class="h-4 w-4" />
+                            <Minus className="h-4 w-4" />
                         </Button>
-                        <span class="text-lg font-bold w-10 text-center">{quantity}</span>
+                        <span className="text-lg font-bold w-10 text-center">{quantity}</span>
                         <Button variant="outline" size="icon" onClick={() => setQuantity(q => q+1)}>
-                            <Plus class="h-4 w-4" />
+                            <Plus className="h-4 w-4" />
                         </Button>
                     </div>
-                    <Button onClick={handleAddToCart} class="flex-grow bg-accent text-accent-foreground hover:bg-accent/90">
+                    <Button onClick={handleAddToCart} className="flex-grow bg-accent text-accent-foreground hover:bg-accent/90">
                         Add to Cart - ${(selectedItem.price * quantity).toFixed(2)}
                     </Button>
                  </div>
@@ -267,7 +267,7 @@ export default function MenuPage() {
       </Sheet>
 
       <Dialog open={isLoginDialogOpen} onOpenChange={setIsLoginDialogOpen}>
-        <DialogContent class="sm:max-w-[425px]">
+        <DialogContent className="sm:max-w-[425px]">
           {loginStep === 'phone' && (
             <form onSubmit={handleSendOtp}>
               <DialogHeader>
@@ -276,16 +276,16 @@ export default function MenuPage() {
                   Enter your phone number to receive a one-time password.
                 </DialogDescription>
               </DialogHeader>
-              <div class="grid gap-4 py-4">
-                <div class="grid grid-cols-4 items-center gap-4">
-                  <Label htmlFor="phone" class="text-right">
+              <div className="grid gap-4 py-4">
+                <div className="grid grid-cols-4 items-center gap-4">
+                  <Label htmlFor="phone" className="text-right">
                     Phone
                   </Label>
                   <Input 
                     id="phone" 
                     type="tel" 
                     placeholder="123-456-7890" 
-                    class="col-span-3"
+                    className="col-span-3"
                     value={phoneNumber}
                     onChange={(e) => setPhoneNumber(e.target.value)}
                     required
@@ -293,7 +293,7 @@ export default function MenuPage() {
                 </div>
               </div>
               <DialogFooter>
-                <Button type="submit" class="w-full bg-accent text-accent-foreground hover:bg-accent/90">Send OTP</Button>
+                <Button type="submit" className="w-full bg-accent text-accent-foreground hover:bg-accent/90">Send OTP</Button>
               </DialogFooter>
             </form>
           )}
@@ -305,16 +305,16 @@ export default function MenuPage() {
                     Enter the 6-digit code sent to {phoneNumber}.
                     </DialogDescription>
                 </DialogHeader>
-                <div class="grid gap-4 py-4">
-                    <div class="grid grid-cols-4 items-center gap-4">
-                      <Label htmlFor="otp" class="text-right">
+                <div className="grid gap-4 py-4">
+                    <div className="grid grid-cols-4 items-center gap-4">
+                      <Label htmlFor="otp" className="text-right">
                           OTP
                       </Label>
                       <Input 
                         id="otp" 
                         type="text" 
                         placeholder="123456" 
-                        class="col-span-3" 
+                        className="col-span-3" 
                         maxLength={6}
                         value={otp}
                         onChange={(e) => setOtp(e.target.value)}
@@ -323,7 +323,7 @@ export default function MenuPage() {
                     </div>
                 </div>
                 <DialogFooter>
-                    <Button type="submit" class="w-full bg-accent text-accent-foreground hover:bg-accent/90">Verify & Sign In</Button>
+                    <Button type="submit" className="w-full bg-accent text-accent-foreground hover:bg-accent/90">Verify & Sign In</Button>
                 </DialogFooter>
             </form>
           )}
@@ -333,3 +333,5 @@ export default function MenuPage() {
     </div>
   );
 }
+
+    
