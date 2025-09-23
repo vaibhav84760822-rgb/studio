@@ -7,8 +7,8 @@ import type { CartItem, FoodItem } from '@/lib/types';
 interface CartContextType {
   items: CartItem[];
   addItem: (item: FoodItem & { quantity: number; specialInstructions?: string }) => void;
-  removeItem: (itemId: string) => void;
-  updateQuantity: (itemId: string, quantity: number) => void;
+  removeItem: (itemId: string, specialInstructions?: string) => void;
+  updateQuantity: (itemId: string, quantity: number, specialInstructions?: string) => void;
   clearCart: () => void;
   totalPrice: number;
   itemCount: number;
@@ -65,27 +65,31 @@ export const CartProvider = ({ children }: { children: React.ReactNode }) => {
 
   const addItem = useCallback((itemToAdd: FoodItem & { quantity: number; specialInstructions?: string }) => {
     setItems((prevItems) => {
-      const existingItemIndex = prevItems.findIndex((item) => item.id === itemToAdd.id && item.specialInstructions === itemToAdd.specialInstructions);
+      const uniqueItemId = `${itemToAdd.id}-${itemToAdd.specialInstructions || ''}`;
+      const existingItemIndex = prevItems.findIndex(item => `${item.id}-${item.specialInstructions || ''}` === uniqueItemId);
+
       if (existingItemIndex > -1) {
         const newItems = [...prevItems];
         newItems[existingItemIndex].quantity += itemToAdd.quantity;
         return newItems;
       }
-      return [...prevItems, itemToAdd];
+      return [...prevItems, { ...itemToAdd, cartItemId: uniqueItemId }];
     });
   }, []);
 
-  const removeItem = useCallback((itemId: string) => {
-    setItems((prevItems) => prevItems.filter((item) => item.id !== itemId));
+  const removeItem = useCallback((itemId: string, specialInstructions: string = '') => {
+    const uniqueItemId = `${itemId}-${specialInstructions}`;
+    setItems((prevItems) => prevItems.filter((item) => `${item.id}-${item.specialInstructions || ''}` !== uniqueItemId));
   }, []);
 
-  const updateQuantity = useCallback((itemId: string, quantity: number) => {
+  const updateQuantity = useCallback((itemId: string, quantity: number, specialInstructions: string = '') => {
+    const uniqueItemId = `${itemId}-${specialInstructions}`;
     if (quantity <= 0) {
-      removeItem(itemId);
+      removeItem(itemId, specialInstructions);
     } else {
       setItems((prevItems) =>
         prevItems.map((item) =>
-          item.id === itemId ? { ...item, quantity } : item
+          `${item.id}-${item.specialInstructions || ''}` === uniqueItemId ? { ...item, quantity } : item
         )
       );
     }

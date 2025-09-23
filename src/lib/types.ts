@@ -13,4 +13,5 @@ export interface FoodItem {
 export interface CartItem extends FoodItem {
   quantity: number;
   specialInstructions?: string;
+  cartItemId?: string;
 }

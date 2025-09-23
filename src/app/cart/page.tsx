@@ -101,65 +101,65 @@ export default function CartPage() {
   const finalTotal = subtotal + taxesAndFees - (appliedPromo?.discount || 0);
 
   return (
-    <div className="p-4">
-      <header className="mb-6">
-        <h1 className="text-2xl font-bold font-headline text-foreground">
+    <div class="p-4">
+      <header class="mb-6">
+        <h1 class="text-2xl font-bold font-headline text-foreground">
           Your Cart
         </h1>
       </header>
 
       {itemCount === 0 ? (
-        <div className="flex flex-col items-center justify-center text-center h-96">
-          <ShoppingCart className="w-16 h-16 text-muted-foreground mb-4" />
-          <h2 className="text-xl font-semibold text-foreground">Your cart is empty</h2>
-          <p className="text-muted-foreground mt-2">Looks like you haven't added anything to your cart yet.</p>
-          <Button onClick={() => router.push('/')} className="mt-6 bg-accent text-accent-foreground hover:bg-accent/90">
+        <div class="flex flex-col items-center justify-center text-center h-96">
+          <ShoppingCart class="w-16 h-16 text-muted-foreground mb-4" />
+          <h2 class="text-xl font-semibold text-foreground">Your cart is empty</h2>
+          <p class="text-muted-foreground mt-2">Looks like you haven't added anything to your cart yet.</p>
+          <Button onClick={() => router.push('/')} class="mt-6 bg-accent text-accent-foreground hover:bg-accent/90">
             Start Ordering
           </Button>
         </div>
       ) : (
         <>
           <Card>
-            <CardContent className="p-0">
+            <CardContent class="p-0">
               <AnimatePresence>
                 {items.map((item, index) => {
                   const placeholder = PlaceHolderImages.find(p => p.id === item.image);
                   return (
                     <motion.div
-                      key={item.id + item.specialInstructions}
+                      key={item.cartItemId}
                       layout
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
                       exit={{ opacity: 0, x: -20 }}
                       transition={{ duration: 0.2 }}
                     >
-                      <div className="flex items-center gap-4 p-4">
+                      <div class="flex items-center gap-4 p-4">
                         {placeholder && (
                           <Image
                             src={placeholder.imageUrl}
                             alt={item.name}
                             width={80}
                             height={80}
-                            className="rounded-lg object-cover aspect-square"
+                            class="rounded-lg object-cover aspect-square"
                           />
                         )}
-                        <div className="flex-grow">
-                          <h3 className="font-semibold">{item.name}</h3>
-                          {item.specialInstructions && <p className="text-xs text-muted-foreground italic mt-1">"{item.specialInstructions}"</p>}
-                          <div className="flex items-center gap-2 mt-2">
-                            <Button variant="outline" size="icon" className="h-7 w-7" onClick={() => updateQuantity(item.id, item.quantity - 1)}>
-                                <Minus className="h-4 w-4" />
+                        <div class="flex-grow">
+                          <h3 class="font-semibold">{item.name}</h3>
+                          {item.specialInstructions && <p class="text-xs text-muted-foreground italic mt-1">"{item.specialInstructions}"</p>}
+                          <div class="flex items-center gap-2 mt-2">
+                            <Button variant="outline" size="icon" class="h-7 w-7" onClick={() => updateQuantity(item.id, item.quantity - 1, item.specialInstructions)}>
+                                <Minus class="h-4 w-4" />
                             </Button>
-                            <span className="font-bold text-center w-5">{item.quantity}</span>
-                            <Button variant="outline" size="icon" className="h-7 w-7" onClick={() => updateQuantity(item.id, item.quantity + 1)}>
-                                <Plus className="h-4 w-4" />
+                            <span class="font-bold text-center w-5">{item.quantity}</span>
+                            <Button variant="outline" size="icon" class="h-7 w-7" onClick={() => updateQuantity(item.id, item.quantity + 1, item.specialInstructions)}>
+                                <Plus class="h-4 w-4" />
                             </Button>
                           </div>
                         </div>
-                        <div className="text-right">
-                          <p className="font-bold text-lg">${(item.price * item.quantity).toFixed(2)}</p>
-                          <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-destructive h-7 w-7 mt-1" onClick={() => removeItem(item.id)}>
-                            <Trash2 className="h-4 w-4" />
+                        <div class="text-right">
+                          <p class="font-bold text-lg">${(item.price * item.quantity).toFixed(2)}</p>
+                          <Button variant="ghost" size="icon" class="text-muted-foreground hover:text-destructive h-7 w-7 mt-1" onClick={() => removeItem(item.id, item.specialInstructions)}>
+                            <Trash2 class="h-4 w-4" />
                           </Button>
                         </div>
                       </div>
@@ -171,22 +171,22 @@ export default function CartPage() {
             </CardContent>
           </Card>
           
-          <div className="mt-8">
-            <h2 className="text-lg font-semibold font-headline mb-2">Promo Code</h2>
+          <div class="mt-8">
+            <h2 class="text-lg font-semibold font-headline mb-2">Promo Code</h2>
             {appliedPromo ? (
-              <div className="flex items-center justify-between p-3 rounded-md bg-green-100 dark:bg-green-900/30 border border-green-200 dark:border-green-800">
-                <div className="flex items-center gap-2">
-                  <Tag className="h-5 w-5 text-green-600 dark:text-green-400" />
-                   <p className="text-sm font-medium text-green-800 dark:text-green-300">
-                      Code <span className="font-bold">{appliedPromo.code}</span> applied!
+              <div class="flex items-center justify-between p-3 rounded-md bg-green-100 dark:bg-green-900/30 border border-green-200 dark:border-green-800">
+                <div class="flex items-center gap-2">
+                  <Tag class="h-5 w-5 text-green-600 dark:text-green-400" />
+                   <p class="text-sm font-medium text-green-800 dark:text-green-300">
+                      Code <span class="font-bold">{appliedPromo.code}</span> applied!
                    </p>
                 </div>
-                <Button onClick={handleRemovePromo} variant="ghost" size="icon" className="h-7 w-7 text-green-600 hover:bg-green-200 dark:text-green-400 dark:hover:bg-green-800">
-                    <X className="h-4 w-4" />
+                <Button onClick={handleRemovePromo} variant="ghost" size="icon" class="h-7 w-7 text-green-600 hover:bg-green-200 dark:text-green-400 dark:hover:bg-green-800">
+                    <X class="h-4 w-4" />
                 </Button>
               </div>
             ) : (
-              <div className="flex gap-2">
+              <div class="flex gap-2">
                 <Input
                   placeholder="Enter code"
                   value={promoCode}
@@ -194,46 +194,46 @@ export default function CartPage() {
                     setPromoCode(e.target.value);
                     setPromoError('');
                   }}
-                  className="flex-grow"
+                  class="flex-grow"
                 />
-                <Button onClick={handleApplyPromo} className="bg-primary/20 text-primary-foreground hover:bg-primary/30">Apply</Button>
+                <Button onClick={handleApplyPromo} class="bg-primary/20 text-primary-foreground hover:bg-primary/30">Apply</Button>
               </div>
             )}
-            {promoError && <p className="text-sm text-destructive mt-2">{promoError}</p>}
+            {promoError && <p class="text-sm text-destructive mt-2">{promoError}</p>}
           </div>
 
-          <div className="mt-6 space-y-2">
-             <div className="flex justify-between text-lg font-medium">
+          <div class="mt-6 space-y-2">
+             <div class="flex justify-between text-lg font-medium">
                 <span>Subtotal</span>
                 <span>${subtotal.toFixed(2)}</span>
             </div>
-             <div className="flex justify-between text-muted-foreground">
+             <div class="flex justify-between text-muted-foreground">
                 <span>Taxes & Fees</span>
                 <span>${taxesAndFees.toFixed(2)}</span>
             </div>
             {appliedPromo && (
-              <div className="flex justify-between text-green-600 dark:text-green-400 font-medium">
+              <div class="flex justify-between text-green-600 dark:text-green-400 font-medium">
                 <span>Discount ({appliedPromo.code})</span>
                 <span>-${appliedPromo.discount.toFixed(2)}</span>
               </div>
             )}
-            <Separator className="my-2"/>
-             <div className="flex justify-between text-xl font-bold">
+            <Separator class="my-2"/>
+             <div class="flex justify-between text-xl font-bold">
                 <span>Total</span>
                 <span>${finalTotal > 0 ? finalTotal.toFixed(2) : '0.00'}</span>
             </div>
           </div>
 
-          <div className="mt-6">
+          <div class="mt-6">
             <AiRecommendations />
           </div>
 
-          <Card className="mt-8">
-            <CardContent className="p-6">
-              <h2 className="text-xl font-bold font-headline mb-4">Checkout</h2>
+          <Card class="mt-8">
+            <CardContent class="p-6">
+              <h2 class="text-xl font-bold font-headline mb-4">Checkout</h2>
               <Form {...form}>
-                <form onSubmit={form.handleSubmit(handlePlaceOrder)} className="space-y-6">
-                  <div className="space-y-4">
+                <form onSubmit={form.handleSubmit(handlePlaceOrder)} class="space-y-6">
+                  <div class="space-y-4">
                     <FormField
                       control={form.control}
                       name="fullName"
@@ -254,10 +254,10 @@ export default function CartPage() {
                         <FormItem>
                           <FormLabel>Full Address</FormLabel>
                           <FormControl>
-                            <div className="relative">
-                              <Textarea placeholder="123 Main St, Anytown, USA" {...field} className="pr-10" />
-                               <Button type="button" variant="ghost" size="icon" className="absolute top-2 right-2 text-muted-foreground h-7 w-7">
-                                  <LocateFixed className="h-4 w-4" />
+                            <div class="relative">
+                              <Textarea placeholder="123 Main St, Anytown, USA" {...field} class="pr-10" />
+                               <Button type="button" variant="ghost" size="icon" class="absolute top-2 right-2 text-muted-foreground h-7 w-7">
+                                  <LocateFixed class="h-4 w-4" />
                                </Button>
                             </div>
                           </FormControl>
@@ -271,36 +271,36 @@ export default function CartPage() {
                     control={form.control}
                     name="paymentMethod"
                     render={({ field }) => (
-                      <FormItem className="space-y-3">
+                      <FormItem class="space-y-3">
                         <FormLabel>Payment Method</FormLabel>
                         <FormControl>
                           <RadioGroup
                             onValueChange={field.onChange}
                             defaultValue={field.value}
-                            className="flex flex-col space-y-1"
+                            class="flex flex-col space-y-1"
                           >
-                            <FormItem className="flex items-center space-x-3 space-y-0 p-3 rounded-md border has-[:checked]:border-primary">
+                            <FormItem class="flex items-center space-x-3 space-y-0 p-3 rounded-md border has-[:checked]:border-primary">
                               <FormControl>
                                 <RadioGroupItem value="card" />
                               </FormControl>
-                              <FormLabel className="font-normal flex items-center gap-3">
-                                <CreditCard className="w-5 h-5"/> Credit/Debit Card
+                              <FormLabel class="font-normal flex items-center gap-3">
+                                <CreditCard class="w-5 h-5"/> Credit/Debit Card
                               </FormLabel>
                             </FormItem>
-                            <FormItem className="flex items-center space-x-3 space-y-0 p-3 rounded-md border has-[:checked]:border-primary">
+                            <FormItem class="flex items-center space-x-3 space-y-0 p-3 rounded-md border has-[:checked]:border-primary">
                               <FormControl>
                                 <RadioGroupItem value="paypal" />
                               </FormControl>
-                              <FormLabel className="font-normal flex items-center gap-3">
-                                <Wallet className="w-5 h-5"/> PayPal
+                              <FormLabel class="font-normal flex items-center gap-3">
+                                <Wallet class="w-5 h-5"/> PayPal
                               </FormLabel>
                             </FormItem>
-                            <FormItem className="flex items-center space-x-3 space-y-0 p-3 rounded-md border has-[:checked]:border-primary">
+                            <FormItem class="flex items-center space-x-3 space-y-0 p-3 rounded-md border has-[:checked]:border-primary">
                               <FormControl>
                                 <RadioGroupItem value="cod" />
                               </FormControl>
-                              <FormLabel className="font-normal flex items-center gap-3">
-                                <Landmark className="w-5 h-5"/> Cash on Delivery
+                              <FormLabel class="font-normal flex items-center gap-3">
+                                <Landmark class="w-5 h-5"/> Cash on Delivery
                               </FormLabel>
                             </FormItem>
                           </RadioGroup>
@@ -310,7 +310,7 @@ export default function CartPage() {
                     )}
                   />
 
-                  <Button type="submit" size="lg" className="w-full bg-accent text-accent-foreground hover:bg-accent/90 text-lg py-6 mt-4" disabled={finalTotal <= 0 && appliedPromo !== null}>
+                  <Button type="submit" size="lg" class="w-full bg-accent text-accent-foreground hover:bg-accent/90 text-lg py-6 mt-4" disabled={finalTotal <= 0 && appliedPromo !== null}>
                     {finalTotal <= 0 && appliedPromo !== null ? 'Enjoy your free meal!' : 'Place Order' }
                   </Button>
                 </form>
@@ -322,5 +322,3 @@ export default function CartPage() {
     </div>
   );
 }
-
-    
