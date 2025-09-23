@@ -51,4 +51,11 @@ export const menuData: FoodItem[] = [
     price: 7.99,
     image: 'tenders',
   },
+  {
+    id: '8',
+    name: 'Steamed Momos',
+    description: 'Delicious steamed dumplings filled with seasoned vegetables, served with a tangy dipping sauce.',
+    price: 6.99,
+    image: 'momos',
+  },
 ];
