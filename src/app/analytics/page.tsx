@@ -12,9 +12,9 @@ export default function AnalyticsPage() {
 
   const topSellingItems = useMemo(() => {
     return [...menuData]
-      .sort((a, b) => b.reviews - a.reviews)
+      .sort((a, b) => b.sales - a.sales)
       .slice(0, 5)
-      .map(item => ({ name: item.name, 'Number of Reviews': item.reviews }));
+      .map(item => ({ name: item.name, 'Units Sold': item.sales }));
   }, []);
 
   const ratingDistribution = useMemo(() => {
@@ -60,17 +60,17 @@ export default function AnalyticsPage() {
         <Card>
           <CardHeader>
             <CardTitle>Top 5 Most Popular Items</CardTitle>
-            <CardDescription>Based on the number of reviews.</CardDescription>
+            <CardDescription>Based on the number of units sold.</CardDescription>
           </CardHeader>
           <CardContent>
             <ResponsiveContainer width="100%" height={300}>
-              <BarChart data={topSellingItems} layout="vertical" margin={{ left: 30 }}>
+              <BarChart data={topSellingItems} layout="vertical" margin={{ left: 100 }}>
                 <CartesianGrid strokeDasharray="3 3" />
                 <XAxis type="number" />
                 <YAxis dataKey="name" type="category" width={100} tick={{ fontSize: 12 }} />
                 <Tooltip cursor={{fill: 'hsl(var(--muted))'}} contentStyle={{backgroundColor: 'hsl(var(--card))'}}/>
                 <Legend />
-                <Bar dataKey="Number of Reviews" fill="hsl(var(--primary))" />
+                <Bar dataKey="Units Sold" fill="hsl(var(--primary))" />
               </BarChart>
             </ResponsiveContainer>
           </CardContent>

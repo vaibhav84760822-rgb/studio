@@ -8,6 +8,7 @@ export interface FoodItem {
   category: string;
   rating: number;
   reviews: number;
+  sales: number;
   nutrition: {
     calories: number;
     protein: string;
