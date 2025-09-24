@@ -30,7 +30,7 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { useCart } from '@/context/cart-context';
 import { useFavorites } from '@/context/favorites-context';
 import { BiteSizedLogo } from '@/components/icons';
-import { Search, Heart, Plus } from 'lucide-react';
+import { Search, Heart, Plus, QrCode } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import type { FoodItem as FoodItemType } from '@/lib/types';
 import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area';
@@ -116,6 +116,11 @@ export default function MenuPage() {
         </h1>
         <div className="flex items-center gap-2">
             <ThemeToggle />
+            <Button variant="outline" size="icon" asChild>
+              <Link href="/share">
+                <QrCode />
+              </Link>
+            </Button>
             <Button variant="outline" onClick={handleOpenLoginDialog}>Sign In</Button>
         </div>
       </header>
